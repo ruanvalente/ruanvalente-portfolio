@@ -11,8 +11,8 @@ const REAL_LINK =
   /^https:\/\/(github\.com\/ruanvalente\/|ruanvalente-portfolio\.vercel\.app|daisy-ui-nuxt\.vercel\.app)/;
 
 describe("project curation", () => {
-  it("shows 4 showcase items and 9 curated list items", () => {
-    expect(SHOWCASE).toHaveLength(4);
+  it("shows 5 showcase items and 9 curated list items", () => {
+    expect(SHOWCASE).toHaveLength(5);
     expect(PROJECT_LIST).toHaveLength(9);
     expect(PROJECT_LIST).toHaveLength(CURATED_TOTAL);
     expect(CURATED_TOTAL).toBe(9);
@@ -24,25 +24,33 @@ describe("project curation", () => {
       ...PROJECT_LIST.map((project) => project.title),
     ];
     expect(new Set(titles).size).toBe(titles.length);
-    expect(titles).toHaveLength(13);
-    expect(titles).not.toContain("DiaBemApp");
+    expect(titles).toHaveLength(14);
+    expect(titles).toContain("DiaBemApp");
   });
 
-  it("fuses DiaBem into one entry with both real repository links", () => {
+  it("lists DiaBem and DiaBemApp separately with their own real repositories", () => {
     const diabem = SHOWCASE.find((item) => item.id === "diabem");
+    const diabemApp = SHOWCASE.find((item) => item.id === "diabem-app");
+
     expect(diabem?.title).toBe("DiaBem");
     expect(diabem?.links?.map((link) => link.href)).toEqual([
       "https://github.com/ruanvalente/diabem",
+    ]);
+    expect(diabem?.descriptionKey).toBe("projects.descriptions.diabem_pwa");
+
+    expect(diabemApp?.title).toBe("DiaBemApp");
+    expect(diabemApp?.links?.map((link) => link.href)).toEqual([
       "https://github.com/ruanvalente/diabemapp",
     ]);
-    expect(diabem?.descriptionKey).toBe("projects.descriptions.diabem_fused");
+    expect(diabemApp?.descriptionKey).toBe("projects.descriptions.diabem_app");
   });
 
-  it("keeps the showcase ids unchanged", () => {
+  it("keeps the showcase ids in their curated order", () => {
     expect(SHOWCASE.map((item) => item.id)).toEqual([
       "vero-preco",
       "ninho",
       "diabem",
+      "diabem-app",
       "image-compressor",
     ]);
   });

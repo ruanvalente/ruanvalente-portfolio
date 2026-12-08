@@ -31,8 +31,8 @@ drop from bold to semibold, card radius becomes 22px (`1.375rem`), and
 and bar `#9c6b4a`. One custom breakpoint is added: `wide: 920px`, used
 only by the hero, showcase and navigation. The pure clay tones `#9c6b4a` /
 `#7d5439` stay decoration or large-text only, never body text or button
-fills. ADR 0001 is superseded in its tokens; its dark-only decision
-stands.
+fills. ADR 0001 is superseded in its tokens; its dark-only decision was
+later superseded by ADR 0007.
 
 ## Consequences
 

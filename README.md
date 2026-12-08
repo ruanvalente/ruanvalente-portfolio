@@ -21,7 +21,7 @@ Personal portfolio website built with Next.js (App Router), TypeScript, and Tail
 
 ## 🔧 Getting Started
 
-Prerequisites: Node.js (see `.tool-versions`) and yarn.
+Prerequisites: Node.js 22 or later and Bun 1.3.6 (pinned in `package.json`).
 
 1. Clone the repository:
 
@@ -33,25 +33,27 @@ cd ruanvalente-portfolio
 2. Install dependencies:
 
 ```bash
-yarn install
+bun install
 ```
 
 3. Run the development server:
 
 ```bash
-yarn dev
+bun run dev
 ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 📝 Scripts
 
-- `yarn dev` - Starts development server
-- `yarn build` - Creates production build
-- `yarn start` - Starts production server
-- `yarn lint` - Runs ESLint (flat config, `--max-warnings=0`)
-- `yarn format` - Formats code with Prettier
-- `yarn format:check` - Checks formatting with Prettier
+- `bun run dev` - Starts development server
+- `bun run build` - Creates production build
+- `bun run start` - Starts production server
+- `bun run lint` - Runs ESLint (flat config, `--max-warnings=0`)
+- `bun run format` - Formats code with Prettier
+- `bun run format:check` - Checks formatting with Prettier
+- `bun run typecheck` - Runs TypeScript without emitting files
+- `bun run test` - Runs Vitest
 
 ## 📂 Project Structure
 

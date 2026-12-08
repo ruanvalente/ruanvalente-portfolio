@@ -1,11 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { DownloadCloudIcon, Menu, X } from "lucide-react";
 import { LanguageToggle } from "@/components/ui/language-toggle";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { getResumePath } from "@/lib/getResume";
 
 const NAV_MENU = [
@@ -21,7 +34,7 @@ function NavList({
   onNavigate,
   mobile = false,
 }: {
-  onNavigate?: () => void;
+  onNavigate?: (event: ReactMouseEvent<HTMLAnchorElement>) => void;
   mobile?: boolean;
 }) {
   const { t } = useLanguage();
@@ -59,6 +72,40 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  function handleMobileNavigate(event: ReactMouseEvent<HTMLAnchorElement>) {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const href = event.currentTarget.getAttribute("href");
+    const target = href?.startsWith("#")
+      ? document.getElementById(href.slice(1))
+      : null;
+
+    if (href?.startsWith("#") && target) {
+      event.preventDefault();
+      window.location.hash = href;
+      setMenuOpen(false);
+      // Let the menu's exit animation finish before scrolling the page.
+      window.setTimeout(
+        () => {
+          target.scrollIntoView({ behavior: "auto", block: "start" });
+        },
+        shouldReduceMotion ? 0 : 200
+      );
+      return;
+    }
+
+    setMenuOpen(false);
+  }
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -72,11 +119,15 @@ export function Header() {
 
     function onPointerDown(event: MouseEvent) {
       const target = event.target as Node;
+      const clickedDropdownMenu =
+        target instanceof Element &&
+        target.closest("[data-language-menu], [data-theme-menu]");
       if (
         panelRef.current &&
         !panelRef.current.contains(target) &&
         triggerRef.current &&
-        !triggerRef.current.contains(target)
+        !triggerRef.current.contains(target) &&
+        !clickedDropdownMenu
       ) {
         setMenuOpen(false);
       }
@@ -126,6 +177,7 @@ export function Header() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 wide:flex">
+          <ThemeToggle />
           <LanguageToggle />
           {resumeLink}
         </div>
@@ -147,23 +199,43 @@ export function Header() {
         </button>
       </div>
 
-      {menuOpen ? (
-        <div
-          ref={panelRef}
-          id="mobile-menu"
-          className="absolute inset-x-0 top-full border-b border-border/60 bg-surface-dim wide:hidden"
-        >
-          <div className="wrap py-space-md">
-            <div className="flex flex-wrap items-center gap-3">
-              <LanguageToggle />
-              {resumeLink}
-            </div>
-            <nav aria-label={t("nav.mobile")}>
-              <NavList mobile onNavigate={() => setMenuOpen(false)} />
-            </nav>
-          </div>
-        </div>
-      ) : null}
+      <div
+        ref={panelRef}
+        id="mobile-menu"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        className="absolute inset-x-0 top-full wide:hidden"
+      >
+        <LazyMotion features={domAnimation}>
+          <AnimatePresence initial={false}>
+            {menuOpen ? (
+              <m.div
+                key="mobile-menu-panel"
+                initial={{ height: 0, opacity: 0, y: -4 }}
+                animate={{ height: "auto", opacity: 1, y: 0 }}
+                exit={{ height: 0, opacity: 0, y: -4 }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : { duration: 0.18, ease: "easeOut" }
+                }
+                className="overflow-hidden border-b border-border/60 bg-surface-dim"
+              >
+                <div className="wrap py-space-md">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <ThemeToggle />
+                    <LanguageToggle />
+                    {resumeLink}
+                  </div>
+                  <nav aria-label={t("nav.mobile")}>
+                    <NavList mobile onNavigate={handleMobileNavigate} />
+                  </nav>
+                </div>
+              </m.div>
+            ) : null}
+          </AnimatePresence>
+        </LazyMotion>
+      </div>
     </header>
   );
 }

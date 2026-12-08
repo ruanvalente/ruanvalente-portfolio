@@ -236,10 +236,10 @@ export const PROJECT_LIST: Project[] = [
 ];
 
 export type ShowcaseMock =
-  "veropreco" | "ninho" | "diabem" | "image-compressor";
+  "veropreco" | "ninho" | "diabem" | "diabem-app" | "image-compressor";
 
 export interface ShowcaseItem {
-  id: "vero-preco" | "ninho" | "diabem" | "image-compressor";
+  id: "vero-preco" | "ninho" | "diabem" | "diabem-app" | "image-compressor";
   title: string;
   descriptionKey: string;
   tags: string[];
@@ -267,13 +267,18 @@ export const SHOWCASE: ShowcaseItem[] = [
   {
     id: "diabem",
     title: "DiaBem",
-    descriptionKey: "projects.descriptions.diabem_fused",
+    descriptionKey: "projects.descriptions.diabem_pwa",
     tags: ["Next.js", "TypeScript", "Tailwind", "PWA"],
-    links: [
-      { href: "https://github.com/ruanvalente/diabem" },
-      { href: "https://github.com/ruanvalente/diabemapp" },
-    ],
+    links: [{ href: "https://github.com/ruanvalente/diabem" }],
     mock: "diabem",
+  },
+  {
+    id: "diabem-app",
+    title: "DiaBemApp",
+    descriptionKey: "projects.descriptions.diabem_app",
+    tags: ["SwiftUI", "SwiftData", "iOS", "iPadOS"],
+    links: [{ href: "https://github.com/ruanvalente/diabemapp" }],
+    mock: "diabem-app",
   },
   {
     id: "image-compressor",

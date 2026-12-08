@@ -41,7 +41,7 @@ describe("ShowcaseSection", () => {
     expect(
       screen.queryByRole("link", { name: /Ninho/ })
     ).not.toBeInTheDocument();
-    expect(container.querySelectorAll("a")).toHaveLength(7);
+    expect(container.querySelectorAll("a")).toHaveLength(8);
   });
 
   it("renders a white View Project pill on every visual with a real link", () => {
@@ -49,7 +49,7 @@ describe("ShowcaseSection", () => {
     const pills = screen.getAllByRole("link", {
       name: /— View Project$/,
     });
-    expect(pills).toHaveLength(3);
+    expect(pills).toHaveLength(4);
     expect(pills[0]).toHaveAttribute(
       "href",
       "https://github.com/ruanvalente/ver-o-preco-marketplace"
@@ -59,6 +59,10 @@ describe("ShowcaseSection", () => {
       "https://github.com/ruanvalente/diabem"
     );
     expect(pills[2]).toHaveAttribute(
+      "href",
+      "https://github.com/ruanvalente/diabemapp"
+    );
+    expect(pills[3]).toHaveAttribute(
       "href",
       "https://github.com/ruanvalente/image-compressor"
     );
@@ -70,7 +74,8 @@ describe("ShowcaseSection", () => {
     expect(screen.getAllByText("R$ --")).toHaveLength(4);
     expect(screen.getByText("Routines")).toBeInTheDocument();
     expect(screen.getByText("Find the Pairs")).toBeInTheDocument();
-    expect(screen.getAllByText("Glucose")).toHaveLength(2);
+    expect(screen.getByText("Daily timeline")).toBeInTheDocument();
+    expect(screen.getByText("Note")).toBeInTheDocument();
     expect(screen.getByText("Drop images here")).toBeInTheDocument();
   });
 
@@ -86,14 +91,24 @@ describe("ShowcaseSection", () => {
     );
   });
 
-  it("links DiaBem to both real repositories", () => {
+  it("links DiaBem and DiaBemApp to their own real repositories", () => {
     render(<ShowcaseSection t={t} />);
     expect(
       screen.getByRole("link", { name: "DiaBem — diabem" })
     ).toHaveAttribute("href", "https://github.com/ruanvalente/diabem");
     expect(
-      screen.getByRole("link", { name: "DiaBem — diabemapp" })
+      screen.getByRole("link", { name: "DiaBemApp — diabemapp" })
     ).toHaveAttribute("href", "https://github.com/ruanvalente/diabemapp");
+  });
+
+  it("translates DiaBemApp copy and mock into pt-BR", () => {
+    render(<ShowcaseSection t={createTranslator("pt-BR")} />);
+
+    expect(
+      screen.getByText(/Aplicativo iOS\/iPadOS para acompanhar a rotina/)
+    ).toBeInTheDocument();
+    expect(screen.getByText("Linha do tempo diária")).toBeInTheDocument();
+    expect(screen.getByText("Anotação")).toBeInTheDocument();
   });
   it("renders a malformed link href as-is instead of crashing", () => {
     const item: ShowcaseItem = {

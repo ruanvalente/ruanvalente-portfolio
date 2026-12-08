@@ -44,11 +44,9 @@ describe("CtaSection", () => {
 });
 
 describe("Footer", () => {
-  it("renders the giant author name above the copyright", () => {
+  it("renders a compact footer without a giant author name", () => {
     const { container } = renderWithLanguage(<Footer />);
-    const name = container.querySelector("p[aria-hidden='true']");
-    expect(name?.textContent).toBe("Ruan Valente");
-    expect(name?.className).toContain("clamp(3rem,12vw,9rem)");
+    expect(container.querySelector("p[aria-hidden='true']")).toBeNull();
     expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument();
   });
 });

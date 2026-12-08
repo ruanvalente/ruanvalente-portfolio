@@ -161,6 +161,48 @@ function DiabemMock({ t }: { t: Translator }) {
   );
 }
 
+function DiabemAppMock({ t }: { t: Translator }) {
+  const timeline = [
+    t("showcase.mock.diabem.glucose"),
+    t("showcase.mock.diabem.meal"),
+    t("showcase.mock.diabem.medication"),
+    t("showcase.mock.diabemapp.note"),
+  ];
+
+  return (
+    <div className="flex items-start justify-center gap-3 sm:gap-4">
+      <Phone label={t("showcase.mock.diabemapp.timeline")}>
+        <ul className="space-y-2 px-0.5 pb-1">
+          {timeline.map((entry) => (
+            <li key={entry} className="flex items-center gap-1.5">
+              <span className="size-2 shrink-0 rounded-full bg-[#9c6b4a]" />
+              <span className="text-[9px] font-medium">{entry}</span>
+            </li>
+          ))}
+        </ul>
+      </Phone>
+      <Phone label={t("showcase.mock.diabem.glucose")}>
+        <div className="px-0.5 pb-1">
+          <p className="text-[10px] text-[#101010]/60">mg/dL</p>
+          <svg viewBox="0 0 100 48" className="mt-1 h-12 w-full">
+            <polyline
+              points={GLUCOSE_POINTS.map(([x, y]) => `${x},${y}`).join(" ")}
+              fill="none"
+              stroke="#9c6b4a"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {GLUCOSE_POINTS.map(([x, y]) => (
+              <circle key={x} cx={x} cy={y} r="2.5" fill="#9c6b4a" />
+            ))}
+          </svg>
+        </div>
+      </Phone>
+    </div>
+  );
+}
+
 const COMPRESSOR_BARS: { format: string; width: number }[] = [
   { format: "JPEG", width: 80 },
   { format: "PNG", width: 60 },
@@ -216,5 +258,6 @@ export function ShowcaseMock({
   if (mock === "veropreco") return <VeroprecoMock t={t} />;
   if (mock === "ninho") return <NinhoMock t={t} />;
   if (mock === "diabem") return <DiabemMock t={t} />;
+  if (mock === "diabem-app") return <DiabemAppMock t={t} />;
   return <CompressorMock t={t} />;
 }

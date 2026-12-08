@@ -127,7 +127,7 @@ export function HeroSection({ t }: { t: Translator }) {
 
             <figure
               data-ui="portrait"
-              className="relative aspect-[4/4.4] w-full overflow-hidden rounded-photo border border-border/80 bg-surface-container max-wide:mx-auto max-wide:max-w-[430px] max-md:order-4 max-md:mt-space-md"
+              className="relative mx-auto aspect-[4/4.4] w-full max-w-[300px] overflow-hidden rounded-full border border-border/80 bg-surface-container max-md:order-4 max-md:mt-space-md max-md:max-w-[300px]"
             >
               <Image
                 src="/ruanvalente-avatar.jpg"

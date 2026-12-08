@@ -10,6 +10,8 @@ import { Footer } from "@/components/shared/footer";
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
 import { getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
+import { ThemeProvider } from "@/context/theme-context";
+import { getTheme, THEME_COLORS, THEME_COOKIE } from "@/lib/theme";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const fontSans = Archivo({
@@ -34,11 +36,28 @@ const fontSerif = Playfair_Display({
   display: "swap",
 });
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#101010",
-};
+export async function generateViewport(): Promise<Viewport> {
+  const cookieStore = await cookies();
+  const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
+
+  return {
+    width: "device-width",
+    initialScale: 1,
+    themeColor:
+      theme === "system"
+        ? [
+            {
+              media: "(prefers-color-scheme: light)",
+              color: THEME_COLORS.light,
+            },
+            {
+              media: "(prefers-color-scheme: dark)",
+              color: THEME_COLORS.dark,
+            },
+          ]
+        : THEME_COLORS[theme],
+  };
+}
 
 const JSON_LD_PERSON = {
   "@context": "https://schema.org",
@@ -148,10 +167,12 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const lang = getLanguage(cookieStore.get(LANGUAGE_COOKIE)?.value);
+  const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
 
   return (
     <html
       lang={lang}
+      data-theme={theme}
       data-type="service"
       data-site-kind="other"
       data-kind="service"
@@ -169,11 +190,13 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_PERSON) }}
         />
-        <LanguageProvider initialLanguage={lang}>
-          <Header />
-          {children}
-          <Footer />
-        </LanguageProvider>
+        <ThemeProvider initialTheme={theme}>
+          <LanguageProvider initialLanguage={lang}>
+            <Header />
+            {children}
+            <Footer />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

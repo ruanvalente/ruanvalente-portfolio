@@ -16,6 +16,10 @@ export const TRANSLATIONS = {
     "toggle.language": "Change language",
     "language.english": "English",
     "language.portuguese": "Portuguese",
+    "theme.select": "Choose theme",
+    "theme.system": "System",
+    "theme.light": "Light",
+    "theme.dark": "Dark",
 
     // Hero
     "hero.hello": "Hello, I'm",
@@ -109,6 +113,8 @@ export const TRANSLATIONS = {
     "showcase.noLink": "Repository not public yet",
     "showcase.mock.search": "Search the marketplace",
     "showcase.mock.today": "Today",
+    "showcase.mock.diabemapp.timeline": "Daily timeline",
+    "showcase.mock.diabemapp.note": "Note",
     "showcase.mock.used": "Used",
     "showcase.mock.new": "New",
     "showcase.mock.ninho.routines": "Routines",
@@ -142,8 +148,10 @@ export const TRANSLATIONS = {
       "Backend challenge: a bookstore REST API built with Nest.js and TDD. CRUD for books, authors and orders, filtered search, automatic stock control, JWT authentication with admin/customer roles and automated tests.",
     "projects.descriptions.vero_preco":
       "Regional marketplace connecting local buyers and sellers in Pará. Discover used items by category and location, manage listings and favorites, with Supabase auth and server-side authorization.",
-    "projects.descriptions.diabem_fused":
-      "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience. Also available as an iOS/iPadOS app: a single timeline for glucose, meals, medication and notes, with charts and local JSON/CSV/ZIP import and export — no servers involved.",
+    "projects.descriptions.diabem_pwa":
+      "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience.",
+    "projects.descriptions.diabem_app":
+      "iOS/iPadOS app for tracking daily diabetes care. DiaBemApp brings glucose readings, meals, medications and notes together in a single timeline, offers progress charts, and supports local data export and import without relying on servers.",
     "projects.descriptions.image_compressor":
       "Next.js web app that compresses images while preserving quality. Drag-and-drop upload, adjustable quality, JPEG/PNG/WebP/AVIF output, PDF merging, live statistics and an accessible interface.",
     "projects.descriptions.contaai_rails":
@@ -200,6 +208,10 @@ export const TRANSLATIONS = {
     "toggle.language": "Alterar idioma",
     "language.english": "Inglês",
     "language.portuguese": "Português",
+    "theme.select": "Escolher tema",
+    "theme.system": "Sistema",
+    "theme.light": "Claro",
+    "theme.dark": "Escuro",
 
     // Hero
     "hero.hello": "Olá, eu sou",
@@ -291,6 +303,8 @@ export const TRANSLATIONS = {
     "showcase.noLink": "Repositório ainda não público",
     "showcase.mock.search": "Buscar no marketplace",
     "showcase.mock.today": "Hoje",
+    "showcase.mock.diabemapp.timeline": "Linha do tempo diária",
+    "showcase.mock.diabemapp.note": "Anotação",
     "showcase.mock.used": "Usado",
     "showcase.mock.new": "Novo",
     "showcase.mock.ninho.routines": "Rotinas",
@@ -324,8 +338,10 @@ export const TRANSLATIONS = {
       "Desafio backend: API REST de uma livraria com Nest.js e TDD. CRUD de livros, autores e pedidos, busca filtrada, atualização automática de estoque, autenticação JWT com papéis de admin/cliente e testes automatizados.",
     "projects.descriptions.vero_preco":
       "Marketplace regional que conecta compradores e vendedores locais no Pará. Descubra itens usados por categoria e localização, gerencie anúncios e favoritos, com autenticação Supabase e autorização aplicada no servidor.",
-    "projects.descriptions.diabem_fused":
-      "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular. Também disponível como aplicativo iOS/iPadOS: uma linha do tempo única para glicemia, refeições, medicamentos e anotações, com gráficos e exportação/importação local em JSON, CSV e ZIP — sem servidores.",
+    "projects.descriptions.diabem_pwa":
+      "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular.",
+    "projects.descriptions.diabem_app":
+      "Aplicativo iOS/iPadOS para acompanhar a rotina de cuidados com diabetes. O DiaBemApp reúne glicemia, refeições, medicamentos e anotações em uma linha do tempo única, oferece gráficos de acompanhamento e permite exportar e importar os dados localmente, sem depender de servidores.",
     "projects.descriptions.image_compressor":
       "Aplicação Next.js que comprime imagens preservando a qualidade. Upload por arrastar e soltar, qualidade ajustável, saída em JPEG/PNG/WebP/AVIF, união em PDF, estatísticas em tempo real e interface acessível.",
     "projects.descriptions.contaai_rails":

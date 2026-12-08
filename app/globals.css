@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --background: 0 0% 6.3%;
   --foreground: 37 27% 94.1%;
   --card: 0 0% 10.6%;
@@ -11,6 +12,8 @@
   --popover-foreground: 37 27% 94.1%;
   --primary: 29 41% 60.8%;
   --primary-foreground: 0 0% 6.3%;
+  --button: 0 0% 100%;
+  --button-foreground: 0 0% 6.7%;
   --secondary: 0 0% 10.6%;
   --secondary-foreground: 37 27% 94.1%;
   --muted: 0 0% 10.6%;
@@ -60,6 +63,100 @@
   --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+[data-theme="system"] {
+  color-scheme: light dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: 40 30% 97%;
+  --foreground: 25 15% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 25 15% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 25 15% 13%;
+  --primary: 21 53% 34%;
+  --primary-foreground: 0 0% 100%;
+  --button: 25 15% 13%;
+  --button-foreground: 40 30% 97%;
+  --secondary: 36 25% 92%;
+  --secondary-foreground: 25 15% 13%;
+  --muted: 36 25% 92%;
+  --muted-foreground: 24 12% 37%;
+  --accent: 36 25% 92%;
+  --accent-foreground: 25 15% 13%;
+  --destructive: 0 67% 43%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 15% 75%;
+  --input: 30 15% 68%;
+  --ring: 21 53% 34%;
+
+  --clay: 24 41% 42%;
+  --clay-deep: 24 42% 32%;
+
+  --surface: 40 30% 97%;
+  --surface-dim: 35 25% 94%;
+  --surface-bright: 0 0% 100%;
+  --surface-container-lowest: 0 0% 100%;
+  --surface-container-low: 38 30% 98%;
+  --surface-container: 35 25% 94%;
+  --surface-container-high: 35 22% 91%;
+  --surface-container-highest: 32 18% 87%;
+  --on-surface: 25 15% 13%;
+  --on-surface-variant: 24 12% 37%;
+  --inverse-surface: 25 15% 13%;
+  --inverse-on-surface: 40 30% 97%;
+  --outline: 24 12% 37%;
+  --outline-variant: 30 15% 75%;
+  --surface-tint: 21 53% 34%;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    color-scheme: light;
+    --background: 40 30% 97%;
+    --foreground: 25 15% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 25 15% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 15% 13%;
+    --primary: 21 53% 34%;
+    --primary-foreground: 0 0% 100%;
+    --button: 25 15% 13%;
+    --button-foreground: 40 30% 97%;
+    --secondary: 36 25% 92%;
+    --secondary-foreground: 25 15% 13%;
+    --muted: 36 25% 92%;
+    --muted-foreground: 24 12% 37%;
+    --accent: 36 25% 92%;
+    --accent-foreground: 25 15% 13%;
+    --destructive: 0 67% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 75%;
+    --input: 30 15% 68%;
+    --ring: 21 53% 34%;
+
+    --clay: 24 41% 42%;
+    --clay-deep: 24 42% 32%;
+
+    --surface: 40 30% 97%;
+    --surface-dim: 35 25% 94%;
+    --surface-bright: 0 0% 100%;
+    --surface-container-lowest: 0 0% 100%;
+    --surface-container-low: 38 30% 98%;
+    --surface-container: 35 25% 94%;
+    --surface-container-high: 35 22% 91%;
+    --surface-container-highest: 32 18% 87%;
+    --on-surface: 25 15% 13%;
+    --on-surface-variant: 24 12% 37%;
+    --inverse-surface: 25 15% 13%;
+    --inverse-on-surface: 40 30% 97%;
+    --outline: 24 12% 37%;
+    --outline-variant: 30 15% 75%;
+    --surface-tint: 21 53% 34%;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -73,7 +170,7 @@ body {
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
 }
 
@@ -232,6 +329,11 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,

@@ -11,6 +11,7 @@ import { TechChallengeSection } from "@/components/shared/tech-challenge-section
 import { PrinciplesSection } from "@/components/shared/principles-section";
 import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
+import { SectionReveal } from "@/components/shared/section-reveal";
 import { createTranslator, getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
 
 export default async function Home() {
@@ -21,16 +22,36 @@ export default async function Home() {
   return (
     <main id="main" className="bg-background text-foreground">
       <HeroSection t={t} />
-      <MarqueeSection t={t} />
-      <ShowcaseSection t={t} />
-      <ProjectsSection t={t} />
-      <AboutSection t={t} />
-      <ExperiencesSection t={t} />
-      <SkillsSection t={t} />
-      <PrinciplesSection t={t} />
-      <TechChallengeSection t={t} />
-      <CtaSection t={t} />
-      <ContactSection t={t} />
+      <SectionReveal>
+        <MarqueeSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <ShowcaseSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <ProjectsSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <AboutSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <ExperiencesSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <SkillsSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <PrinciplesSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <TechChallengeSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <CtaSection t={t} />
+      </SectionReveal>
+      <SectionReveal>
+        <ContactSection t={t} />
+      </SectionReveal>
     </main>
   );
 }

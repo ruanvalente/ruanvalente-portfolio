@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { describe, expect, it } from "vitest";
 import userEvent from "@testing-library/user-event";
@@ -18,10 +18,15 @@ import { PrinciplesSection } from "@/components/shared/principles-section";
 import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
 import { LanguageProvider } from "@/context/language-context";
+import { ThemeProvider } from "@/context/theme-context";
 import { createTranslator } from "@/lib/i18n";
 
 function wrap(ui: React.ReactElement) {
-  return <LanguageProvider initialLanguage="en">{ui}</LanguageProvider>;
+  return (
+    <ThemeProvider initialTheme="dark">
+      <LanguageProvider initialLanguage="en">{ui}</LanguageProvider>
+    </ThemeProvider>
+  );
 }
 
 const t = createTranslator("en");
@@ -100,16 +105,17 @@ describe("header mobile menu", () => {
     const trigger = container.querySelector(
       "button[aria-controls='mobile-menu']"
     );
+    const mobileMenu = container.querySelector("#mobile-menu");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(container.querySelector("#mobile-menu")).not.toBeInTheDocument();
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "true");
 
     await user.click(trigger as Element);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(container.querySelector("#mobile-menu")).toBeInTheDocument();
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "false");
 
     await user.keyboard("{Escape}");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(container.querySelector("#mobile-menu")).not.toBeInTheDocument();
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "true");
     expect(document.activeElement).toBe(trigger);
   });
 
@@ -119,10 +125,13 @@ describe("header mobile menu", () => {
     const trigger = container.querySelector(
       "button[aria-controls='mobile-menu']"
     );
+    const mobileMenu = container.querySelector("#mobile-menu");
     await user.click(trigger as Element);
-    expect(container.querySelector("#mobile-menu")).toBeInTheDocument();
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "false");
 
     await user.click(container.querySelector("#mobile-menu nav a") as Element);
-    expect(container.querySelector("#mobile-menu")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(mobileMenu).toHaveAttribute("aria-hidden", "true")
+    );
   });
 });
