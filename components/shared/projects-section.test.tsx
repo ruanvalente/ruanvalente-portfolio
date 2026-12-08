@@ -48,7 +48,7 @@ describe("ProjectsSection", () => {
 
   it("shows all projects by default", () => {
     renderProjects();
-    expect(visibleProjectLinks()).toBe(6);
+    expect(visibleProjectLinks()).toBe(12);
   });
 
   it("filters projects by category when a tab is clicked", async () => {
@@ -56,7 +56,7 @@ describe("ProjectsSection", () => {
     renderProjects();
 
     await user.click(screen.getByRole("tab", { name: "React" }));
-    expect(visibleProjectLinks()).toBe(2);
+    expect(visibleProjectLinks()).toBe(6);
 
     await user.click(screen.getByRole("tab", { name: "Vue" }));
     expect(visibleProjectLinks()).toBe(1);
@@ -65,7 +65,7 @@ describe("ProjectsSection", () => {
     expect(visibleProjectLinks()).toBe(2);
 
     await user.click(screen.getByRole("tab", { name: "Other" }));
-    expect(visibleProjectLinks()).toBe(1);
+    expect(visibleProjectLinks()).toBe(3);
   });
 
   it("translates tab labels and the view-more link in pt-BR", () => {
@@ -73,7 +73,7 @@ describe("ProjectsSection", () => {
     expect(screen.getByRole("tab", { name: "Todos" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Outros" })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Ver Projeto$/ }).length).toBe(
-      6
+      12
     );
     expect(
       screen.getAllByRole("link", { name: "Ver mais no GitHub" }).length

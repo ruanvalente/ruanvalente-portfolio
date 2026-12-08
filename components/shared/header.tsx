@@ -12,11 +12,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { DownloadCloudIcon, Menu } from "lucide-react";
 import { LanguageToggle } from "@/components/ui/language-toggle";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { getResumePath } from "@/lib/getResume";
 
 const NAV_MENU = [
   { key: "nav.about", href: "#about" },
+  { key: "nav.showcase", href: "#showcase" },
   { key: "nav.skills", href: "#skills" },
   { key: "nav.experience", href: "#experience" },
   { key: "nav.projects", href: "#projects" },
@@ -81,14 +81,12 @@ export function Header() {
 
   return (
     <header className="nav fixed top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur-md">
-      <nav aria-label={t("nav.skip")} className="contents">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-primary-foreground focus:shadow-lg"
-        >
-          {t("nav.skip")}
-        </a>
-      </nav>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-primary-foreground focus:shadow-lg"
+      >
+        {t("nav.skip")}
+      </a>
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <a
           href="#top"
@@ -103,7 +101,6 @@ export function Header() {
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageToggle />
-          <ThemeToggle />
           {resumeLink}
         </div>
 
@@ -128,7 +125,6 @@ export function Header() {
             <div className="pt-4">
               <div className="flex flex-wrap items-center gap-3">
                 <LanguageToggle />
-                <ThemeToggle />
                 {resumeLink}
               </div>
             </div>

@@ -5,7 +5,7 @@ Personal portfolio website built with Next.js (App Router), TypeScript, and Tail
 ## 🚀 Features
 
 - Responsive design
-- Dark/Light theme support
+- Dark-only design with terracotta accents
 - Internationalization (PT-BR/EN)
 - Modern UI components with Radix UI
 - Type-safe with TypeScript
@@ -18,8 +18,6 @@ Personal portfolio website built with Next.js (App Router), TypeScript, and Tail
 - TypeScript
 - Tailwind CSS
 - Radix UI (shadcn/ui)
-- framer-motion
-- next-themes
 
 ## 🔧 Getting Started
 

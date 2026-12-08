@@ -5,14 +5,16 @@ import { ExternalLink } from "lucide-react";
 import { ProjectCard } from "./project-card";
 import { SectionHeader } from "./section-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
-import { PROJECTS, TABS } from "@/constants/config";
+import { PROJECTS, RECENT_PROJECTS, TABS } from "@/constants/config";
 import { useLanguage } from "@/context/language-context";
+
+const ALL_PROJECTS = [...PROJECTS, ...RECENT_PROJECTS];
 
 export function ProjectsSection() {
   const { t } = useLanguage();
   const [filter, setFilter] = useState("all");
 
-  const filtered = PROJECTS.filter((project) =>
+  const filtered = ALL_PROJECTS.filter((project) =>
     project.category.includes(filter)
   );
   const firstRow = filtered.slice(0, 3);
@@ -31,7 +33,7 @@ export function ProjectsSection() {
             project.category.find((value) => value !== "all") ?? "other"
           }`
         )}
-        featured={"featured" in project && project.featured}
+        featured={project.featured}
       />
     ));
 

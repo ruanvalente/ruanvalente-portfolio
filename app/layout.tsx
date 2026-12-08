@@ -1,13 +1,15 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { cookies } from "next/headers";
 
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
-import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
@@ -28,13 +30,18 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
+const fontSerif = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf8ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b12" },
-  ],
+  themeColor: "#040404",
 };
 
 const JSON_LD_PERSON = {
@@ -152,30 +159,10 @@ export default async function RootLayout({
       data-type="service"
       data-site-kind="other"
       data-kind="service"
-      suppressHydrationWarning
     >
-      <head>
-        <link rel="modulepreload" href="/moments/moments.js" />
-        <link rel="modulepreload" href="/moments/lib.js" />
-        <link rel="modulepreload" href="/moments/picture-develops/moment.js" />
-        <Script
-          id="moments-loader"
-          strategy="afterInteractive"
-          src="/moments/moments.js"
-          type="module"
-        />
-        <Script
-          id="motion-head"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('m-enter','mo-js');setTimeout(()=>document.documentElement.classList.add('m-enter-done','mo-safe'),700)",
-          }}
-        />
-      </head>
       <body
         id="top"
-        className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased`}
+        className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} font-sans antialiased`}
       >
         <script
           dangerouslySetInnerHTML={{
@@ -186,18 +173,11 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_PERSON) }}
         />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <LanguageProvider initialLanguage={lang}>
-            <Header />
-            {children}
-            <Footer />
-          </LanguageProvider>
-        </ThemeProvider>
+        <LanguageProvider initialLanguage={lang}>
+          <Header />
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

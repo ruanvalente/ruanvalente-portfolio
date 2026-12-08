@@ -22,12 +22,7 @@ const ICON_MAP: Record<string, React.ReactElement> = {
     <SiTypescript aria-hidden="true" className="w-4 h-4 text-blue-600" />
   ),
   React: <SiReact aria-hidden="true" className="w-4 h-4 text-cyan-400" />,
-  "Next.js": (
-    <SiNextdotjs
-      aria-hidden="true"
-      className="w-4 h-4 text-black dark:text-white"
-    />
-  ),
+  "Next.js": <SiNextdotjs aria-hidden="true" className="w-4 h-4 text-white" />,
   "Vue.js": (
     <SiVuedotjs aria-hidden="true" className="w-4 h-4 text-green-500" />
   ),

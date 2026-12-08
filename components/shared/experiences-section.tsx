@@ -76,6 +76,7 @@ export function ExperiencesSection({ t }: { t: Translator }) {
                       technologies={item.technologies}
                       isCurrent={item.index === 0}
                       currentLabel={t("experience.current")}
+                      detailsLabel={t("experience.details")}
                     />
                   </div>
                 </li>

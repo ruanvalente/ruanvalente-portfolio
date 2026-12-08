@@ -10,6 +10,55 @@ export const TECH_BADGE = [
   { name: "Node.js" },
 ];
 
+export const SKILL_CATEGORIES: { key: string; items: string[] }[] = [
+  {
+    key: "skills.frontend",
+    items: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "Responsive Design",
+      "Accessibility",
+    ],
+  },
+  {
+    key: "skills.frameworks",
+    items: ["React", "Next.js", "Vue.js", "Angular", "Quasar"],
+  },
+  {
+    key: "skills.ai",
+    items: [
+      "LLM Integration",
+      "AI Agents",
+      "Prompt Engineering",
+      "RAG",
+      "MCP",
+      "Ollama",
+    ],
+  },
+  {
+    key: "skills.design",
+    items: [
+      "UI/UX",
+      "Design Systems",
+      "Design Tokens",
+      "Component Architecture",
+      "Product Thinking",
+      "User-Centered Development",
+      "Figma",
+    ],
+  },
+  {
+    key: "skills.tools",
+    items: ["Git", "Vite", "Webpack", "Jest", "Testing Library", "Docker"],
+  },
+  {
+    key: "skills.other",
+    items: ["Performance", "SEO", "Clean Code", "Agile (Scrum/Kanban)"],
+  },
+];
+
 export const EXPERIENCES = [
   {
     title: "Desenvolvedor FrontEnd Pleno",
@@ -122,7 +171,16 @@ export const TABS = [
   { value: "other", label: "Other" },
 ];
 
-export const PROJECTS = [
+export interface Project {
+  title: string;
+  descriptionKey: string;
+  tags: string[];
+  link: string;
+  category: string[];
+  featured?: boolean;
+}
+
+export const PROJECTS: Project[] = [
   {
     title: "Yube Challenge",
     descriptionKey: "projects.descriptions.yube",
@@ -173,7 +231,7 @@ export const PROJECTS = [
   },
 ];
 
-export const RECENT_PROJECTS = [
+export const RECENT_PROJECTS: Project[] = [
   {
     title: "Ver-o-Preço Marketplace",
     descriptionKey: "projects.descriptions.vero_preco",
@@ -215,6 +273,55 @@ export const RECENT_PROJECTS = [
     tags: ["Bun", "Elysia", "React", "TypeScript"],
     link: "https://github.com/ruanvalente/bunstack-playground",
     category: ["all", "react"],
+  },
+];
+
+export type ShowcaseMock = "browser" | "phone";
+
+export interface ShowcaseItem {
+  id: "vero-preco" | "ninho" | "diabem" | "image-compressor";
+  title: string;
+  descriptionKey: string;
+  tags: string[];
+  links: { href: string }[] | null;
+  mock: ShowcaseMock;
+}
+
+export const SHOWCASE: ShowcaseItem[] = [
+  {
+    id: "vero-preco",
+    title: "Ver-o-Preço Marketplace",
+    descriptionKey: "projects.descriptions.vero_preco",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+    links: [{ href: "https://github.com/ruanvalente/ver-o-preco-marketplace" }],
+    mock: "browser",
+  },
+  {
+    id: "ninho",
+    title: "Ninho",
+    descriptionKey: "showcase.ninho.description",
+    tags: ["Flutter", "Dart"],
+    links: null,
+    mock: "phone",
+  },
+  {
+    id: "diabem",
+    title: "DiaBem",
+    descriptionKey: "projects.descriptions.diabem",
+    tags: ["Next.js", "TypeScript", "Tailwind", "PWA"],
+    links: [
+      { href: "https://github.com/ruanvalente/diabem" },
+      { href: "https://github.com/ruanvalente/diabemapp" },
+    ],
+    mock: "phone",
+  },
+  {
+    id: "image-compressor",
+    title: "Image Compressor",
+    descriptionKey: "projects.descriptions.image_compressor",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Sharp"],
+    links: [{ href: "https://github.com/ruanvalente/image-compressor" }],
+    mock: "browser",
   },
 ];
 

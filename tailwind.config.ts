@@ -3,7 +3,6 @@ import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 
 const config = {
-  darkMode: ["class"],
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -72,6 +71,8 @@ const config = {
         "inverse-on-surface": "hsl(var(--inverse-on-surface))",
         "outline-variant": "hsl(var(--outline-variant))",
         "surface-tint": "hsl(var(--surface-tint))",
+        clay: "hsl(var(--clay))",
+        "clay-deep": "hsl(var(--clay-deep))",
       },
       fontSize: {
         display: [
@@ -136,6 +137,13 @@ const config = {
           "ui-monospace",
           "monospace",
         ],
+        serif: [
+          "var(--font-serif)",
+          "Playfair Display",
+          "Georgia",
+          "Times New Roman",
+          "serif",
+        ],
       },
       borderRadius: {
         sm: "0.25rem",
@@ -143,6 +151,7 @@ const config = {
         md: "0.75rem",
         lg: "1rem",
         xl: "1.5rem",
+        photo: "40px",
         full: "9999px",
       },
       spacing: {
@@ -166,10 +175,15 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee 30s linear infinite",
       },
     },
   },

@@ -7,26 +7,18 @@ import { ProjectsSection } from "@/components/shared/projects-section";
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
 import { HeroSection } from "@/components/shared/hero-section";
+import { MarqueeSection } from "@/components/shared/marquee-section";
+import { ShowcaseSection } from "@/components/shared/showcase-section";
 import { AboutSection } from "@/components/shared/about-section";
 import { SkillsSection } from "@/components/shared/skills-section";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
 import { TechChallengeSection } from "@/components/shared/tech-challenge-section";
 import { ContactSection } from "@/components/shared/contact-section";
-import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/context/language-context";
 import { createTranslator } from "@/lib/i18n";
 
 function wrap(ui: React.ReactElement) {
-  return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <LanguageProvider initialLanguage="en">{ui}</LanguageProvider>
-    </ThemeProvider>
-  );
+  return <LanguageProvider initialLanguage="en">{ui}</LanguageProvider>;
 }
 
 const t = createTranslator("en");
@@ -44,6 +36,16 @@ describe("axe accessibility audit", () => {
 
   it("hero section has no accessibility violations", async () => {
     const { container } = render(wrap(<HeroSection t={t} />));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("marquee section has no accessibility violations", async () => {
+    const { container } = render(wrap(<MarqueeSection t={t} />));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("showcase section has no accessibility violations", async () => {
+    const { container } = render(wrap(<ShowcaseSection t={t} />));
     expect(await axe(container)).toHaveNoViolations();
   });
 
