@@ -12,7 +12,7 @@ import { LanguageProvider } from "@/context/language-context";
 import { getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
 import { ThemeProvider } from "@/context/theme-context";
 import { getTheme, THEME_COLORS, THEME_COOKIE } from "@/lib/theme";
-import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const fontSans = Archivo({
   subsets: ["latin"],
@@ -72,6 +72,7 @@ const JSON_LD_PERSON = {
   sameAs: [
     "https://github.com/ruanvalente",
     "https://www.linkedin.com/in/ruan-valente",
+    INSTAGRAM_URL,
   ],
 };
 

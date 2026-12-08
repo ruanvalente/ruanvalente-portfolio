@@ -1,5 +1,6 @@
 import { EXPERIENCES } from "@/constants/config";
 import { ExperienceCard } from "./experience-card";
+import { SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
 
 function getTranslatedExperience(index: number, t: Translator) {
@@ -50,7 +51,10 @@ export function ExperiencesSection({ t }: { t: Translator }) {
                   {t("experience.eyebrow")}
                 </p>
                 <h2 className="mt-space-sm text-headline-lg-mobile font-semibold md:text-headline-lg">
-                  {t("experience.title")}
+                  <SectionTitle
+                    sans={t("experience.titleSans")}
+                    serif={t("experience.titleSerif")}
+                  />
                 </h2>
               </header>
             ) : null}

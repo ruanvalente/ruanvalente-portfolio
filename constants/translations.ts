@@ -43,14 +43,16 @@ export const TRANSLATIONS = {
     "hero.metrics.specialty.label": "Specialization",
 
     // About
-    "about.title": "The engineer behind the work",
+    "about.titleSans": "The engineer behind the",
+    "about.titleSerif": "work",
     "about.eyebrow": "About",
     "about.whoiam.title": "Who I Am",
     "about.whoiam.p1":
       "I'm a Frontend Engineer based in Belém-PA, Brazil with over 5 years of experience in web development. My journey is driven by a passion for transforming digital experiences through clean, accessible, and high-performance code.",
     "about.whoiam.p2":
       "Currently working at Compass UOL, collaborating on large-impact projects and continuously improving my skills in modern frontend technologies.",
-    "about.focus.title": "My Focus & Principles",
+    "about.focus.titleSans": "My Focus &",
+    "about.focus.titleSerif": "Principles",
     "about.focus.item1":
       "Working with modern frameworks like React, Next.js, Vue.js, Quasar and Angular",
     "about.focus.item2": "Focusing on performance and scalability",
@@ -64,7 +66,20 @@ export const TRANSLATIONS = {
       "Systems Analysis and Development by FACINT College",
 
     // Skills
-    "skills.title": "Skills for product teams",
+    "skills.titleSans": "Skills for product",
+    "skills.titleSerif": "teams",
+    "skills.pill": "✦ skills & expertise",
+    "skills.subtitle":
+      "The full toolkit from my portfolio — no percentages, just the tools I actually build with, grouped the way I use them.",
+    "skills.description.frontend":
+      "Frontend fundamentals: markup, styling and TypeScript, with responsive, accessible interfaces.",
+    "skills.description.frameworks":
+      "Frameworks used day to day to build web applications.",
+    "skills.description.ai": "LLM integration and AI agents in the product.",
+    "skills.description.design":
+      "Interfaces as systems: tokens, components and user-centered decisions.",
+    "skills.description.tools": "Build, test and delivery tools for the work.",
+    "skills.description.other": "Performance, SEO, clean code and agile work.",
     "skills.eyebrow": "Skills",
     "skills.frontend": "Frontend Core",
     "skills.frameworks": "Frameworks",
@@ -75,7 +90,8 @@ export const TRANSLATIONS = {
     "skills.stack": "Frontend tools I use daily",
 
     // Experience
-    "experience.title": "Frontend engineering experience",
+    "experience.titleSans": "Frontend engineering",
+    "experience.titleSerif": "experience",
     "experience.eyebrow": "Career Path",
     "experience.current": "Current",
     "experience.details": "Contributions and technologies",
@@ -107,7 +123,8 @@ export const TRANSLATIONS = {
 
     // Showcase
     "showcase.eyebrow": "Selected work",
-    "showcase.title": "Featured builds",
+    "showcase.titleSans": "Featured",
+    "showcase.titleSerif": "builds",
     "showcase.ninho.description":
       "Flutter app that helps families organize routines and follow their child's progress, with a calm, low-stimulation interface — including the 'Encontre os Pares' matching game.",
     "showcase.noLink": "Repository not public yet",
@@ -126,7 +143,8 @@ export const TRANSLATIONS = {
     "showcase.mock.compressor.formats": "JPEG · PNG · WebP · AVIF",
 
     // Projects
-    "projects.title": "Featured Projects",
+    "projects.titleSans": "Featured",
+    "projects.titleSerif": "Projects",
     "projects.eyebrow": "Portfolio",
     "projects.view": "View Project",
     "projects.viewmore": "View more on GitHub",
@@ -160,20 +178,23 @@ export const TRANSLATIONS = {
       "Full-stack Bun playground with a clean-architecture Elysia API and a React 19 web app. Task management, authentication, dashboard, SQLite/Supabase and typed validation end to end.",
 
     // Challenges
-    "challenges.title": "Technical challenges solved",
+    "challenges.titleSans": "Technical challenges",
+    "challenges.titleSerif": "solved",
     "challenges.eyebrow": "Challenges",
     "challenges.view": "View on GitHub",
     "challenges.category.frontend": "Frontend",
     "challenges.category.backend": "Backend",
     // Challenges Descriptions
     // Contact
-    "contact.title": "Contact to build frontend products",
+    "contact.titleSans": "Contact to build frontend",
+    "contact.titleSerif": "products",
     "contact.eyebrow": "Contact",
     "contact.subtitle": "Interested in working together or have any questions?",
     "contact.subtitle2": "Feel free to reach out.",
     "contact.email": "Email",
     "contact.linkedin": "LinkedIn",
     "contact.github": "GitHub",
+    "contact.instagram": "Instagram",
     "contact.form.name": "Name",
     "contact.form.email": "Email",
     "contact.form.message": "Message",
@@ -185,7 +206,13 @@ export const TRANSLATIONS = {
     "contact.copied": "Email copied",
 
     // CTA
-    "cta.title": "That wasn't everything yet",
+    "cta.titleSans": "Let's build something",
+    "cta.titleSerif": "amazing together",
+    "cta.subtitle":
+      "Belém-PA, Brazil · Feel free to reach out — frontend, design systems and accessibility are where I can help most.",
+    "cta.about": "More about me",
+    "cta.copy": "Copy my email",
+    "cta.copied": "Email copied",
 
     // Footer
     "footer.rights": "All rights reserved.",
@@ -235,14 +262,16 @@ export const TRANSLATIONS = {
     "hero.metrics.specialty.label": "Especialização",
 
     // About
-    "about.title": "O engenheiro por trás do trabalho",
+    "about.titleSans": "O engenheiro por trás do",
+    "about.titleSerif": "trabalho",
     "about.eyebrow": "Sobre",
     "about.whoiam.title": "Quem Sou",
     "about.whoiam.p1":
       "Sou um Engenheiro Frontend baseado em Belém-PA, Brasil, com mais de 5 anos de experiência em desenvolvimento web. Minha jornada é impulsionada pela paixão em transformar experiências digitais através de código limpo, acessível e de alta performance.",
     "about.whoiam.p2":
       "Atualmente trabalho na Compass UOL, colaborando em projetos de grande impacto e continuamente aprimorando minhas habilidades em tecnologias frontend modernas.",
-    "about.focus.title": "Meu Foco & Princípios",
+    "about.focus.titleSans": "Meu Foco &",
+    "about.focus.titleSerif": "Princípios",
     "about.focus.item1":
       "Trabalhar com frameworks modernos como React, Next.js, Vue.js, Quasar e Angular",
     "about.focus.item2": "Foco em performance e escalabilidade",
@@ -256,7 +285,22 @@ export const TRANSLATIONS = {
       "Análise e Desenvolvimento de Sistemas pela Faculdade FACINT",
 
     // Skills
-    "skills.title": "Habilidades para times de produto",
+    "skills.titleSans": "Habilidades para times de",
+    "skills.titleSerif": "produto",
+    "skills.pill": "✦ habilidades e expertise",
+    "skills.subtitle":
+      "O kit completo do meu portfólio — sem porcentagens, só as ferramentas com as quais eu realmente construo, agrupadas do jeito que eu as uso.",
+    "skills.description.frontend":
+      "Base do frontend: marcação, estilo e TypeScript, com interfaces responsivas e acessíveis.",
+    "skills.description.frameworks":
+      "Frameworks usados no dia a dia para construir aplicações web.",
+    "skills.description.ai": "Integração de LLMs e agentes de IA no produto.",
+    "skills.description.design":
+      "Interfaces como sistemas: tokens, componentes e decisões centradas no usuário.",
+    "skills.description.tools":
+      "Ferramentas de build, testes e entrega do trabalho.",
+    "skills.description.other":
+      "Performance, SEO, código limpo e trabalho ágil.",
     "skills.eyebrow": "Habilidades",
     "skills.frontend": "Frontend Core",
     "skills.frameworks": "Frameworks",
@@ -267,7 +311,8 @@ export const TRANSLATIONS = {
     "skills.stack": "Ferramentas frontend que uso diariamente",
 
     // Experience
-    "experience.title": "Experiência frontend em design systems",
+    "experience.titleSans": "Experiência frontend em",
+    "experience.titleSerif": "design systems",
     "experience.eyebrow": "Trajetória",
     "experience.current": "Atual",
     "experience.details": "Contribuições e tecnologias",
@@ -297,7 +342,8 @@ export const TRANSLATIONS = {
 
     // Showcase
     "showcase.eyebrow": "Trabalhos selecionados",
-    "showcase.title": "Projetos em destaque",
+    "showcase.titleSans": "Projetos em",
+    "showcase.titleSerif": "destaque",
     "showcase.ninho.description":
       "Aplicativo Flutter que ajuda famílias a organizar rotinas e acompanhar o progresso da criança, com uma interface calma e de baixo estímulo — incluindo o jogo de memória 'Encontre os Pares'.",
     "showcase.noLink": "Repositório ainda não público",
@@ -316,7 +362,8 @@ export const TRANSLATIONS = {
     "showcase.mock.compressor.formats": "JPEG · PNG · WebP · AVIF",
 
     // Projects
-    "projects.title": "Projetos em Destaque",
+    "projects.titleSans": "Projetos em",
+    "projects.titleSerif": "Destaque",
     "projects.eyebrow": "Portfólio",
     "projects.view": "Ver Projeto",
     "projects.viewmore": "Ver mais no GitHub",
@@ -350,14 +397,16 @@ export const TRANSLATIONS = {
       "Playground fullstack com Bun, API Elysia em clean architecture e aplicação React 19. Gerenciamento de tarefas, autenticação, dashboard, SQLite/Supabase e validação tipada de ponta a ponta.",
 
     // Challenges
-    "challenges.title": "Desafios técnicos resolvidos",
+    "challenges.titleSans": "Desafios técnicos",
+    "challenges.titleSerif": "resolvidos",
     "challenges.eyebrow": "Desafios",
     "challenges.view": "Ver no GitHub",
     "challenges.category.frontend": "Frontend",
     "challenges.category.backend": "Backend",
 
     // Contact
-    "contact.title": "Vamos construir projetos frontend",
+    "contact.titleSans": "Vamos construir projetos",
+    "contact.titleSerif": "frontend",
     "contact.eyebrow": "Contato",
     "contact.subtitle":
       "Interessado em trabalharmos juntos ou tem alguma pergunta?",
@@ -365,6 +414,7 @@ export const TRANSLATIONS = {
     "contact.email": "Email",
     "contact.linkedin": "LinkedIn",
     "contact.github": "GitHub",
+    "contact.instagram": "Instagram",
     "contact.form.name": "Nome",
     "contact.form.email": "Email",
     "contact.form.message": "Mensagem",
@@ -376,7 +426,13 @@ export const TRANSLATIONS = {
     "contact.copied": "E-mail copiado",
 
     // CTA
-    "cta.title": "Isso ainda não é tudo",
+    "cta.titleSans": "Vamos construir algo",
+    "cta.titleSerif": "incrível juntos",
+    "cta.subtitle":
+      "Belém-PA, Brasil · Fique à vontade para entrar em contato — frontend, design systems e acessibilidade são onde eu mais posso ajudar.",
+    "cta.about": "Mais sobre mim",
+    "cta.copy": "Copiar meu e-mail",
+    "cta.copied": "E-mail copiado",
 
     // Footer
     "footer.rights": "Todos os direitos reservados.",

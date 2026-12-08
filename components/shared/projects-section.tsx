@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { SectionHeader } from "./section-header";
+import { SectionHeader, SectionTitle } from "./section-header";
 import { repoName } from "./showcase-card";
 import { PROJECT_LIST } from "@/constants/config";
 import type { Translator } from "@/lib/i18n";
@@ -12,8 +12,12 @@ export function ProjectsSection({ t }: { t: Translator }) {
       <div className="wrap">
         <SectionHeader
           eyebrow={t("projects.eyebrow")}
-          title={t("projects.title")}
-          accent
+          title={
+            <SectionTitle
+              sans={t("projects.titleSans")}
+              serif={t("projects.titleSerif")}
+            />
+          }
           align="left"
           className="mb-space-lg"
         />

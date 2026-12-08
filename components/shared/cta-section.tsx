@@ -1,26 +1,60 @@
+import { ArrowUpRight } from "lucide-react";
+
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { CopyEmailButton } from "./copy-email-button";
 import { SITE_EMAIL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
 
 export function CtaSection({ t }: { t: Translator }) {
   return (
-    <section id="cta" className="section scroll-mt-16 py-20 lg:py-24">
+    <section
+      id="cta"
+      className="section relative scroll-mt-16 overflow-hidden py-20 lg:py-24"
+    >
+      <div className="cta-pattern tri-pattern" aria-hidden="true" />
       <div className="wrap text-center">
         <h2 className="text-headline-lg-mobile font-semibold md:text-headline-lg">
-          {t("cta.title")}
+          <span className="block">{t("cta.titleSans")}</span>{" "}
+          <span className="block font-serif font-medium italic">
+            {t("cta.titleSerif")}
+          </span>
         </h2>
-        <div className="mt-space-lg flex flex-wrap items-center justify-center gap-space-sm">
+        <p className="mx-auto mt-space-md max-w-[52ch] text-body-md text-muted-foreground md:text-body-lg">
+          {t("cta.subtitle")}
+        </p>
+        <div className="mx-auto mt-space-lg flex max-w-md flex-col items-center gap-space-sm">
           <a
-            href="#contact"
-            className={buttonVariants({ variant: "default", size: "lg" })}
+            href="#about"
+            className={buttonVariants({
+              variant: "default",
+              size: "lg",
+              className: "w-full sm:w-auto",
+            })}
           >
-            {t("hero.cta.contact")}
+            {t("cta.about")}
           </a>
+          <span className="flex w-full flex-col items-center gap-space-xs sm:w-auto">
+            <CopyEmailButton
+              size="lg"
+              labelKey="cta.copy"
+              copiedKey="cta.copied"
+              statusFeedback
+              className="bg-card"
+            />
+          </span>
           <a
             href={`mailto:${SITE_EMAIL}`}
-            className={buttonVariants({ variant: "outline", size: "lg" })}
+            className={cn(
+              buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className: "w-full break-all bg-card sm:w-auto sm:break-normal",
+              })
+            )}
           >
             {SITE_EMAIL}
+            <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </div>

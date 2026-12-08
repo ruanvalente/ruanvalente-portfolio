@@ -41,6 +41,7 @@ describe("translate", () => {
 describe("createTranslator", () => {
   it("creates a translator bound to a language", () => {
     const t = createTranslator("pt-BR");
-    expect(t("skills.title")).toBe("Habilidades para times de produto");
+    expect(t("skills.titleSans")).toBe("Habilidades para times de");
+    expect(t("skills.titleSerif")).toBe("produto");
   });
 });

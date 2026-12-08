@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 
-import { SectionHeader } from "./section-header";
+import { SectionHeader, SectionTitle } from "./section-header";
 import { CHALLENGES } from "@/constants/config";
 import type { Translator } from "@/lib/i18n";
 
@@ -10,8 +10,12 @@ export function TechChallengeSection({ t }: { t: Translator }) {
       <div className="wrap">
         <SectionHeader
           eyebrow={t("challenges.eyebrow")}
-          title={t("challenges.title")}
-          accent
+          title={
+            <SectionTitle
+              sans={t("challenges.titleSans")}
+              serif={t("challenges.titleSerif")}
+            />
+          }
           align="left"
           className="mb-space-lg"
         />

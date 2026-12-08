@@ -1,6 +1,6 @@
 import { BookOpen, Briefcase, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SectionHeader } from "./section-header";
+import { SectionHeader, SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
 
 export function AboutSection({ t }: { t: Translator }) {
@@ -18,8 +18,12 @@ export function AboutSection({ t }: { t: Translator }) {
       <div className="wrap">
         <SectionHeader
           eyebrow={t("about.eyebrow")}
-          title={t("about.title")}
-          accent
+          title={
+            <SectionTitle
+              sans={t("about.titleSans")}
+              serif={t("about.titleSerif")}
+            />
+          }
           align="left"
         />
 
