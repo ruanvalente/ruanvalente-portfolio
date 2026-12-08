@@ -89,11 +89,11 @@ export function ExperienceCard({
         )}
 
         {responsibilities.length > 0 || shownTechnologies.length > 0 ? (
-          <details className="exp-details mt-space-md">
-            <summary className="cursor-pointer text-label-md font-medium text-primary lg:hidden">
+          <details className="mt-space-md">
+            <summary className="cursor-pointer text-label-md font-medium text-primary">
               {detailsLabel}
             </summary>
-            <div className="exp-details-body">
+            <div className="mt-space-sm">
               {responsibilities.length > 0 && (
                 <ul className="space-y-space-sm">
                   {shownResponsibilities.map((item) => (

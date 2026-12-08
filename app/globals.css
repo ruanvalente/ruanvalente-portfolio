@@ -251,12 +251,6 @@ html {
   animation-play-state: paused;
 }
 
-@media (min-width: 1024px) {
-  details.exp-details:not([open]) > .exp-details-body {
-    display: block;
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .btn,
   [class*="buttonVariants"] {
@@ -332,7 +326,6 @@ html {
   }
 
   [data-scroll-reveal] {
-    opacity: 1 !important;
     transform: none !important;
   }
 

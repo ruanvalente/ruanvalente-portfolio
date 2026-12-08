@@ -10,9 +10,9 @@ export function SectionReveal({ children }: { children: ReactNode }) {
     <LazyMotion features={domAnimation}>
       <m.div
         data-scroll-reveal
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
+        initial={shouldReduceMotion ? false : { y: 20 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true, amount: "some" }}
         transition={
           shouldReduceMotion
             ? { duration: 0 }
