@@ -41,7 +41,37 @@ describe("ShowcaseSection", () => {
     expect(
       screen.queryByRole("link", { name: /Ninho/ })
     ).not.toBeInTheDocument();
-    expect(container.querySelectorAll("a")).toHaveLength(4);
+    expect(container.querySelectorAll("a")).toHaveLength(7);
+  });
+
+  it("renders a white View Project pill on every visual with a real link", () => {
+    render(<ShowcaseSection t={t} />);
+    const pills = screen.getAllByRole("link", {
+      name: /— View Project$/,
+    });
+    expect(pills).toHaveLength(3);
+    expect(pills[0]).toHaveAttribute(
+      "href",
+      "https://github.com/ruanvalente/ver-o-preco-marketplace"
+    );
+    expect(pills[1]).toHaveAttribute(
+      "href",
+      "https://github.com/ruanvalente/diabem"
+    );
+    expect(pills[2]).toHaveAttribute(
+      "href",
+      "https://github.com/ruanvalente/image-compressor"
+    );
+  });
+
+  it("renders one mock per showcase item", () => {
+    render(<ShowcaseSection t={t} />);
+    expect(screen.getByText("Search the marketplace")).toBeInTheDocument();
+    expect(screen.getAllByText("R$ --")).toHaveLength(4);
+    expect(screen.getByText("Routines")).toBeInTheDocument();
+    expect(screen.getByText("Find the Pairs")).toBeInTheDocument();
+    expect(screen.getAllByText("Glucose")).toHaveLength(2);
+    expect(screen.getByText("Drop images here")).toBeInTheDocument();
   });
 
   it("links Ver-o-Preço to its real GitHub repository", () => {
@@ -72,7 +102,7 @@ describe("ShowcaseSection", () => {
       descriptionKey: "projects.descriptions.vero_preco",
       tags: ["Next.js"],
       links: [{ href: "not a url" }],
-      mock: "browser",
+      mock: "veropreco",
     };
     render(<ShowcaseCard item={item} t={t} />);
     expect(

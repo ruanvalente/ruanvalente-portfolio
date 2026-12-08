@@ -1,94 +1,76 @@
-"use client";
-
-import { useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { ProjectCard } from "./project-card";
+
+import { Badge } from "@/components/ui/badge";
 import { SectionHeader } from "./section-header";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
-import { PROJECTS, RECENT_PROJECTS, TABS } from "@/constants/config";
-import { useLanguage } from "@/context/language-context";
+import { repoName } from "./showcase-card";
+import { PROJECT_LIST } from "@/constants/config";
+import type { Translator } from "@/lib/i18n";
 
-const ALL_PROJECTS = [...PROJECTS, ...RECENT_PROJECTS];
-
-export function ProjectsSection() {
-  const { t } = useLanguage();
-  const [filter, setFilter] = useState("all");
-
-  const filtered = ALL_PROJECTS.filter((project) =>
-    project.category.includes(filter)
-  );
-  const firstRow = filtered.slice(0, 3);
-  const secondRow = filtered.slice(3);
-
-  const cards = (items: typeof filtered) =>
-    items.map((project) => (
-      <ProjectCard
-        key={project.title}
-        title={project.title}
-        description={t(project.descriptionKey)}
-        tags={project.tags}
-        link={project.link}
-        category={t(
-          `projects.filter.${
-            project.category.find((value) => value !== "all") ?? "other"
-          }`
-        )}
-        featured={project.featured}
-      />
-    ));
-
+export function ProjectsSection({ t }: { t: Translator }) {
   return (
-    <section
-      id="projects"
-      data-screen="free"
-      className="section g2 projects scroll-mt-16 py-20 lg:py-24"
-    >
+    <section id="projects" className="section scroll-mt-16 py-20 lg:py-24">
       <div className="wrap">
-        <Tabs
-          value={filter}
-          onValueChange={setFilter}
-          className="flex min-h-0 flex-1 flex-col"
-        >
-          <TabsContent
-            value={filter}
-            data-ui="project-gallery"
-            className="g2-grid min-h-0 flex-1"
-          >
-            <div className="screen-group">
-              <SectionHeader
-                eyebrow={t("projects.eyebrow")}
-                title={t("projects.title")}
-                accent
-                align="left"
-                className="mb-space-md"
-              />
+        <SectionHeader
+          eyebrow={t("projects.eyebrow")}
+          title={t("projects.title")}
+          accent
+          align="left"
+          className="mb-space-lg"
+        />
 
-              <TabsList className="mb-space-md flex h-auto flex-wrap items-center justify-start gap-2 rounded-none bg-transparent p-0">
-                {TABS.map((tab) => (
-                  <TabsTrigger
-                    key={tab.value}
-                    value={tab.value}
-                    className="rounded-none px-space-md"
-                  >
-                    {t(`projects.filter.${tab.value}`)}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-
-              <div className="grid auto-rows-fr gap-space-md md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-                {cards(firstRow)}
-              </div>
-            </div>
-
-            {secondRow.length > 0 ? (
-              <div className="screen-group">
-                <div className="grid auto-rows-fr gap-space-md md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-                  {cards(secondRow)}
+        <ol>
+          {PROJECT_LIST.map((project, index) => (
+            <li
+              key={project.title}
+              className="border-t border-border/60 py-space-md first:border-t-0 first:pt-0 md:py-space-lg"
+            >
+              <div className="flex flex-col gap-space-sm md:flex-row md:items-baseline md:gap-space-md">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-label-sm text-primary"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-headline-sm font-semibold text-foreground">
+                    {project.title}
+                  </h3>
+                  <p className="mt-space-xs text-body-sm text-muted-foreground">
+                    {t(project.descriptionKey)}
+                  </p>
+                  <ul className="mt-space-sm flex flex-wrap gap-space-xs">
+                    {project.tags.map((tag) => (
+                      <li key={tag}>
+                        <Badge
+                          variant="outline"
+                          className="rounded-full border-border/80 text-on-surface-variant"
+                        >
+                          {tag}
+                        </Badge>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+                <ul className="flex shrink-0 flex-wrap gap-space-md">
+                  {project.links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} — ${repoName(link.href)}`}
+                        className="inline-flex min-h-11 items-center gap-1 rounded-sm font-medium text-primary transition-colors hover:underline"
+                      >
+                        {t("projects.view")}
+                        <ExternalLink size={16} aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ) : null}
-          </TabsContent>
-        </Tabs>
+            </li>
+          ))}
+        </ol>
 
         <div className="mt-space-lg border-t border-border/60 pt-space-md lg:mt-space-xl lg:pt-space-lg">
           <a

@@ -28,7 +28,7 @@ export function SectionHeader({
       ) : null}
       <h2
         className={cn(
-          "text-headline-lg-mobile font-bold md:text-headline-lg",
+          "text-headline-lg-mobile font-semibold md:text-headline-lg",
           eyebrow && "mt-space-sm"
         )}
       >

@@ -8,6 +8,8 @@ import { SkillsSection } from "@/components/shared/skills-section";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
 import { ProjectsSection } from "@/components/shared/projects-section";
 import { TechChallengeSection } from "@/components/shared/tech-challenge-section";
+import { PrinciplesSection } from "@/components/shared/principles-section";
+import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
 import { createTranslator, getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
 
@@ -21,11 +23,13 @@ export default async function Home() {
       <HeroSection t={t} />
       <MarqueeSection t={t} />
       <ShowcaseSection t={t} />
-      <ProjectsSection />
-      <TechChallengeSection t={t} />
+      <ProjectsSection t={t} />
+      <AboutSection t={t} />
       <ExperiencesSection t={t} />
       <SkillsSection t={t} />
-      <AboutSection t={t} />
+      <PrinciplesSection t={t} />
+      <TechChallengeSection t={t} />
+      <CtaSection t={t} />
       <ContactSection t={t} />
     </main>
   );

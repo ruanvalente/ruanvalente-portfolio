@@ -15,14 +15,9 @@ export function ShowcaseSection({ t }: { t: Translator }) {
           className="mb-space-lg"
         />
 
-        <div className="grid gap-space-md md:grid-cols-2">
-          {SHOWCASE.map((item, index) => (
-            <ShowcaseCard
-              key={item.id}
-              item={item}
-              t={t}
-              featured={index === 0}
-            />
+        <div className="grid gap-space-md">
+          {SHOWCASE.map((item) => (
+            <ShowcaseCard key={item.id} item={item} t={t} />
           ))}
         </div>
       </div>

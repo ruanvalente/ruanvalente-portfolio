@@ -1,6 +1,6 @@
 # ADR 0001 — Dark-only rebrand tokens
 
-- Status: Accepted
+- Status: Superseded (tokens) by ADR 0006 — the dark-only decision stands
 - Date: 2026-12-08
 
 ## Context

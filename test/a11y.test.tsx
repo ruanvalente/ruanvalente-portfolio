@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
 import type React from "react";
 
 import { ProjectsSection } from "@/components/shared/projects-section";
@@ -13,6 +14,8 @@ import { AboutSection } from "@/components/shared/about-section";
 import { SkillsSection } from "@/components/shared/skills-section";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
 import { TechChallengeSection } from "@/components/shared/tech-challenge-section";
+import { PrinciplesSection } from "@/components/shared/principles-section";
+import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
 import { LanguageProvider } from "@/context/language-context";
 import { createTranslator } from "@/lib/i18n";
@@ -69,13 +72,57 @@ describe("axe accessibility audit", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("principles section has no accessibility violations", async () => {
+    const { container } = render(wrap(<PrinciplesSection t={t} />));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("cta section has no accessibility violations", async () => {
+    const { container } = render(wrap(<CtaSection t={t} />));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it("contact section has no accessibility violations", async () => {
     const { container } = render(wrap(<ContactSection t={t} />));
     expect(await axe(container)).toHaveNoViolations();
   });
 
   it("projects section has no accessibility violations", async () => {
-    const { container } = render(wrap(<ProjectsSection />));
+    const { container } = render(wrap(<ProjectsSection t={t} />));
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe("header mobile menu", () => {
+  it("opens and closes with aria-expanded, and closes on Escape", async () => {
+    const user = userEvent.setup();
+    const { container } = render(wrap(<Header />));
+    const trigger = container.querySelector(
+      "button[aria-controls='mobile-menu']"
+    );
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(container.querySelector("#mobile-menu")).not.toBeInTheDocument();
+
+    await user.click(trigger as Element);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(container.querySelector("#mobile-menu")).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(container.querySelector("#mobile-menu")).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it("closes when a navigation link is clicked", async () => {
+    const user = userEvent.setup();
+    const { container } = render(wrap(<Header />));
+    const trigger = container.querySelector(
+      "button[aria-controls='mobile-menu']"
+    );
+    await user.click(trigger as Element);
+    expect(container.querySelector("#mobile-menu")).toBeInTheDocument();
+
+    await user.click(container.querySelector("#mobile-menu nav a") as Element);
+    expect(container.querySelector("#mobile-menu")).not.toBeInTheDocument();
   });
 });

@@ -19,10 +19,13 @@ const config = {
         md: "2rem",
       },
       screens: {
-        "2xl": "1280px",
+        "2xl": "1120px",
       },
     },
     extend: {
+      screens: {
+        wide: "920px",
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -76,12 +79,8 @@ const config = {
       },
       fontSize: {
         display: [
-          "3.5rem",
-          { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "800" },
-        ],
-        "hero-mobile": [
-          "2.375rem",
-          { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "700" },
+          "clamp(2.7rem, 5.6vw, 4.4rem)",
+          { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "550" },
         ],
         "headline-lg": [
           "2.25rem",
@@ -125,12 +124,7 @@ const config = {
         ],
       },
       fontFamily: {
-        sans: [
-          "var(--font-sans)",
-          "Plus Jakarta Sans",
-          "system-ui",
-          "sans-serif",
-        ],
+        sans: ["var(--font-sans)", "Archivo", "system-ui", "sans-serif"],
         mono: [
           "var(--font-mono)",
           "JetBrains Mono",
@@ -151,6 +145,7 @@ const config = {
         md: "0.75rem",
         lg: "1rem",
         xl: "1.5rem",
+        card: "1.375rem",
         photo: "40px",
         full: "9999px",
       },

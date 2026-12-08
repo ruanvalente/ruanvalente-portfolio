@@ -51,11 +51,11 @@ export function HeroSection({ t }: { t: Translator }) {
     <section
       id="hero"
       data-enter="true"
-      className="hero flex h-[100svh] flex-col justify-center pb-16 pt-28 lg:h-screen"
+      className="hero flex min-h-[100svh] flex-col pb-16 pt-32"
     >
       <div className="wrap">
         <div className="hero-text flex flex-col justify-center gap-space-lg">
-          <div className="grid grid-cols-1 items-start gap-space-md md:grid-cols-2 md:gap-6 max-md:flex max-md:flex-col max-md:gap-0">
+          <div className="grid grid-cols-1 items-start gap-space-md wide:grid-cols-[1.15fr_0.85fr] md:gap-6 max-md:flex max-md:flex-col max-md:gap-0">
             <div className="max-md:contents">
               <p className="inline-flex w-fit items-center gap-space-sm rounded-full border border-border/80 px-3 py-1 text-label-sm text-foreground max-md:order-1">
                 <span
@@ -67,9 +67,9 @@ export function HeroSection({ t }: { t: Translator }) {
               <p className="text-label-md text-muted-foreground max-md:order-2">
                 {t("hero.hello")}
               </p>
-              <h1 className="mt-space-sm text-hero-mobile text-primary md:text-display max-md:order-3">
+              <h1 className="mt-space-sm text-display max-md:order-3">
                 <span className="block text-foreground">{SITE_AUTHOR}</span>
-                <span className="block font-serif italic">
+                <span className="block font-serif italic text-primary">
                   {t("hero.title")}
                 </span>
               </h1>
@@ -82,17 +82,25 @@ export function HeroSection({ t }: { t: Translator }) {
 
               <div
                 data-enter-follow
-                className="mt-space-md flex flex-wrap gap-space-sm max-md:order-6"
+                className="mt-space-md flex flex-wrap gap-space-sm max-md:order-6 max-md:w-full"
               >
                 <a
                   href="#projects"
-                  className={buttonVariants({ variant: "default", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "default",
+                    size: "lg",
+                    className: "max-[680px]:flex-1",
+                  })}
                 >
                   {t("hero.cta.projects")}
                 </a>
                 <a
                   href="#contact"
-                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "max-[680px]:flex-1",
+                  })}
                 >
                   {t("hero.cta.contact")}
                 </a>
@@ -119,13 +127,13 @@ export function HeroSection({ t }: { t: Translator }) {
 
             <figure
               data-ui="portrait"
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-photo border border-border/80 bg-surface-container max-md:order-4 max-md:mt-space-md"
+              className="relative aspect-[4/4.4] w-full overflow-hidden rounded-photo border border-border/80 bg-surface-container max-wide:mx-auto max-wide:max-w-[430px] max-md:order-4 max-md:mt-space-md"
             >
               <Image
                 src="/ruanvalente-avatar.jpg"
                 alt={t("hero.portraitAlt")}
                 fill
-                className="object-cover"
+                className="object-cover object-[center_22%]"
                 priority
                 quality={80}
                 sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 640px"

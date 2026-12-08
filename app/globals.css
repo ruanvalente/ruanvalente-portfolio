@@ -3,45 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --background: 0 0% 1.6%;
-  --foreground: 27 35% 93.9%;
-  --card: 30 6% 6.7%;
-  --card-foreground: 27 35% 93.9%;
-  --popover: 30 6% 6.7%;
-  --popover-foreground: 27 35% 93.9%;
-  --primary: 17 51% 62.4%;
-  --primary-foreground: 0 0% 1.6%;
-  --secondary: 30 8% 9.4%;
-  --secondary-foreground: 27 35% 93.9%;
-  --muted: 30 8% 9.4%;
-  --muted-foreground: 32 9% 67.6%;
-  --accent: 30 8% 9.4%;
-  --accent-foreground: 27 35% 93.9%;
+  --background: 0 0% 6.3%;
+  --foreground: 37 27% 94.1%;
+  --card: 0 0% 10.6%;
+  --card-foreground: 37 27% 94.1%;
+  --popover: 0 0% 10.6%;
+  --popover-foreground: 37 27% 94.1%;
+  --primary: 29 41% 60.8%;
+  --primary-foreground: 0 0% 6.3%;
+  --secondary: 0 0% 10.6%;
+  --secondary-foreground: 37 27% 94.1%;
+  --muted: 0 0% 10.6%;
+  --muted-foreground: 33 9% 62%;
+  --accent: 0 0% 10.6%;
+  --accent-foreground: 37 27% 94.1%;
   --destructive: 0 72% 51%;
-  --destructive-foreground: 27 35% 93.9%;
-  --border: 27 35% 93.9%;
-  --input: 27 35% 93.9%;
-  --ring: 17 55% 77.5%;
+  --destructive-foreground: 37 27% 94.1%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 29 41% 60.8%;
   --radius: 0.5rem;
 
-  --clay: 14 46% 47.5%;
-  --clay-deep: 15 41% 27.3%;
+  --clay: 24 36% 45.1%;
+  --clay-deep: 24 37% 35.7%;
 
-  --surface: 0 0% 1.6%;
-  --surface-dim: 30 6% 6.7%;
-  --surface-bright: 30 8% 9.4%;
-  --surface-container-lowest: 0 0% 1.6%;
-  --surface-container-low: 30 6% 6.7%;
-  --surface-container: 30 8% 9.4%;
-  --surface-container-high: 30 10% 11.4%;
-  --surface-container-highest: 30 10% 13%;
-  --on-surface: 27 35% 93.9%;
-  --on-surface-variant: 32 9% 67.6%;
-  --inverse-surface: 27 35% 93.9%;
-  --inverse-on-surface: 0 0% 1.6%;
-  --outline: 32 9% 67.6%;
-  --outline-variant: 30 8% 20%;
-  --surface-tint: 17 51% 62.4%;
+  --surface: 0 0% 6.3%;
+  --surface-dim: 0 0% 8.6%;
+  --surface-bright: 0 0% 10.6%;
+  --surface-container-lowest: 0 0% 6.3%;
+  --surface-container-low: 0 0% 8.6%;
+  --surface-container: 0 0% 10.6%;
+  --surface-container-high: 0 0% 13.7%;
+  --surface-container-highest: 0 0% 16.9%;
+  --on-surface: 37 27% 94.1%;
+  --on-surface-variant: 33 9% 62%;
+  --inverse-surface: 37 27% 94.1%;
+  --inverse-on-surface: 0 0% 6.3%;
+  --outline: 33 9% 62%;
+  --outline-variant: 0 0% 18%;
+  --surface-tint: 29 41% 60.8%;
 
   /* the one page rhythm (design-taste system.css): one section per screen */
   --nav: 4rem;
@@ -49,7 +49,7 @@
   --padt: 6rem;
   --padb: 3rem;
   --gut: 1.5rem;
-  --container: 80rem;
+  --container: 70rem;
 
   --m-in: 150ms;
   --m-out: 120ms;
@@ -74,7 +74,7 @@ body {
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
-  scroll-padding-top: 0;
+  scroll-padding-top: 4.5rem;
 }
 
 /* one container: equal margins, no inner padding */

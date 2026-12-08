@@ -2,11 +2,7 @@ import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 
-import {
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Archivo, Playfair_Display, JetBrains_Mono } from "next/font/google";
 
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
@@ -16,10 +12,10 @@ import { LanguageProvider } from "@/context/language-context";
 import { getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const fontSans = Plus_Jakarta_Sans({
+const fontSans = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "600", "700", "800"],
+  weight: "variable",
   display: "swap",
 });
 
@@ -41,7 +37,7 @@ const fontSerif = Playfair_Display({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#040404",
+  themeColor: "#101010",
 };
 
 const JSON_LD_PERSON = {

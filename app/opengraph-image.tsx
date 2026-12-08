@@ -16,8 +16,8 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px",
-        background: "#040404",
-        color: "#F5EFEA",
+        background: "#101010",
+        color: "#f4f1ec",
       }}
     >
       <div style={{ display: "flex", fontSize: 28, letterSpacing: "-0.02em" }}>
@@ -39,7 +39,7 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 34,
-            color: "#D08A6E",
+            color: "#c49a72",
             fontWeight: 600,
           }}
         >
@@ -52,7 +52,7 @@ export default function Image() {
           width: 120,
           height: 8,
           borderRadius: 999,
-          background: "#B15C41",
+          background: "#9c6b4a",
         }}
       />
     </div>,

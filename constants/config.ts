@@ -163,120 +163,80 @@ export const EXPERIENCES = [
   },
 ];
 
-export const TABS = [
-  { value: "all", label: "All" },
-  { value: "react", label: "React" },
-  { value: "vue", label: "Vue" },
-  { value: "node", label: "Node" },
-  { value: "other", label: "Other" },
-];
-
 export interface Project {
   title: string;
   descriptionKey: string;
   tags: string[];
-  link: string;
-  category: string[];
-  featured?: boolean;
+  links: { href: string }[];
 }
 
-export const PROJECTS: Project[] = [
-  {
-    title: "Yube Challenge",
-    descriptionKey: "projects.descriptions.yube",
+export const CURATED_TOTAL = 9;
 
-    tags: ["React", "TypeScript", "CSS"],
-    link: "https://github.com/ruanvalente/yube-challenge-frontend",
-    category: ["all", "react"],
-  },
-  {
-    title: "Link Soluções Challenge",
-    descriptionKey: "projects.descriptions.link",
-
-    tags: ["JavaScript", "HTML", "CSS"],
-    link: "https://github.com/ruanvalente/link-solucoes-challenge-frontend",
-    category: ["all", "other"],
-  },
+export const PROJECT_LIST: Project[] = [
   {
     title: "Personal Portfolio",
     descriptionKey: "projects.descriptions.portfolio",
-
     tags: ["Next.js", "Tailwind", "React"],
-    link: "https://ruanvalente-portfolio.vercel.app",
-    category: ["all", "react"],
-    featured: true,
+    links: [{ href: "https://ruanvalente-portfolio.vercel.app" }],
   },
   {
     title: "DaisyUI Nuxt Application",
     descriptionKey: "projects.descriptions.ecommerce",
-
     tags: ["Vue.js", "Nuxt", "Pinia", "CSS", "DaisyUI", "Tailwindcss"],
-    link: "https://daisy-ui-nuxt.vercel.app",
-    category: ["all", "vue"],
+    links: [{ href: "https://daisy-ui-nuxt.vercel.app" }],
   },
   {
     title: "MS Order Service",
     descriptionKey: "projects.descriptions.order-service",
-
     tags: ["Nest.js", "Typescript", "PostgreSQL", "RabbitMQ", "Docker"],
-    link: "https://github.com/ruanvalente/ms-customer-order-service",
-    category: ["all", "node"],
+    links: [
+      { href: "https://github.com/ruanvalente/ms-customer-order-service" },
+    ],
   },
   {
     title: "Book Challenge",
     descriptionKey: "projects.descriptions.book_challenge",
     tags: ["Nest.js", "Typescript", "MySQL", "Docker"],
-    link: "https://github.com/ruanvalente/book-challenge-nest",
-    category: ["all", "node"],
-  },
-];
-
-export const RECENT_PROJECTS: Project[] = [
-  {
-    title: "Ver-o-Preço Marketplace",
-    descriptionKey: "projects.descriptions.vero_preco",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
-    link: "https://github.com/ruanvalente/ver-o-preco-marketplace",
-    category: ["all", "react"],
-  },
-  {
-    title: "DiaBemApp",
-    descriptionKey: "projects.descriptions.diabemapp",
-    tags: ["Swift", "SwiftUI", "SwiftData", "XCTest"],
-    link: "https://github.com/ruanvalente/diabemapp",
-    category: ["all", "other"],
-  },
-  {
-    title: "DiaBem",
-    descriptionKey: "projects.descriptions.diabem",
-    tags: ["Next.js", "TypeScript", "Tailwind", "PWA"],
-    link: "https://github.com/ruanvalente/diabem",
-    category: ["all", "react"],
-  },
-  {
-    title: "Image Compressor",
-    descriptionKey: "projects.descriptions.image_compressor",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Sharp"],
-    link: "https://github.com/ruanvalente/image-compressor",
-    category: ["all", "react"],
+    links: [{ href: "https://github.com/ruanvalente/book-challenge-nest" }],
   },
   {
     title: "ContaAI Rails",
     descriptionKey: "projects.descriptions.contaai_rails",
     tags: ["Ruby", "Rails", "PostgreSQL", "Hotwire"],
-    link: "https://github.com/ruanvalente/contaai-rails",
-    category: ["all", "other"],
+    links: [{ href: "https://github.com/ruanvalente/contaai-rails" }],
   },
   {
     title: "BunStack Playground",
     descriptionKey: "projects.descriptions.bunstack",
     tags: ["Bun", "Elysia", "React", "TypeScript"],
-    link: "https://github.com/ruanvalente/bunstack-playground",
-    category: ["all", "react"],
+    links: [{ href: "https://github.com/ruanvalente/bunstack-playground" }],
+  },
+  {
+    title: "Yube Challenge",
+    descriptionKey: "projects.descriptions.yube",
+    tags: ["React", "TypeScript", "CSS"],
+    links: [{ href: "https://github.com/ruanvalente/yube-challenge-frontend" }],
+  },
+  {
+    title: "Link Soluções",
+    descriptionKey: "projects.descriptions.link",
+    tags: ["JavaScript", "HTML", "CSS"],
+    links: [
+      {
+        href: "https://github.com/ruanvalente/link-solucoes-challenge-frontend",
+      },
+    ],
+  },
+  {
+    title: "Ledger CLI",
+    descriptionKey: "projects.descriptions.ledger",
+    tags: ["Ruby", "SQLite", "Docker"],
+    links: [{ href: "https://github.com/ruanvalente/ledger_api_cli" }],
   },
 ];
 
-export type ShowcaseMock = "browser" | "phone";
+export type ShowcaseMock =
+  "veropreco" | "ninho" | "diabem" | "image-compressor";
 
 export interface ShowcaseItem {
   id: "vero-preco" | "ninho" | "diabem" | "image-compressor";
@@ -294,7 +254,7 @@ export const SHOWCASE: ShowcaseItem[] = [
     descriptionKey: "projects.descriptions.vero_preco",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
     links: [{ href: "https://github.com/ruanvalente/ver-o-preco-marketplace" }],
-    mock: "browser",
+    mock: "veropreco",
   },
   {
     id: "ninho",
@@ -302,18 +262,18 @@ export const SHOWCASE: ShowcaseItem[] = [
     descriptionKey: "showcase.ninho.description",
     tags: ["Flutter", "Dart"],
     links: null,
-    mock: "phone",
+    mock: "ninho",
   },
   {
     id: "diabem",
     title: "DiaBem",
-    descriptionKey: "projects.descriptions.diabem",
+    descriptionKey: "projects.descriptions.diabem_fused",
     tags: ["Next.js", "TypeScript", "Tailwind", "PWA"],
     links: [
       { href: "https://github.com/ruanvalente/diabem" },
       { href: "https://github.com/ruanvalente/diabemapp" },
     ],
-    mock: "phone",
+    mock: "diabem",
   },
   {
     id: "image-compressor",
@@ -321,35 +281,31 @@ export const SHOWCASE: ShowcaseItem[] = [
     descriptionKey: "projects.descriptions.image_compressor",
     tags: ["Next.js", "TypeScript", "Tailwind", "Sharp"],
     links: [{ href: "https://github.com/ruanvalente/image-compressor" }],
-    mock: "browser",
+    mock: "image-compressor",
   },
 ];
 
 export const CHALLENGES = [
   {
     title: "Yube Challenge",
-    descriptionKey: "challenges.description.yube",
     category: "frontend",
     tags: ["React", "TypeScript", "CSS"],
     link: "https://github.com/ruanvalente/yube-challenge-frontend",
   },
   {
     title: "Link Soluções",
-    descriptionKey: "challenges.description.link",
     category: "frontend",
     tags: ["JavaScript", "HTML", "CSS"],
     link: "https://github.com/ruanvalente/link-solucoes-challenge-frontend",
   },
   {
     title: "Ledger CLI",
-    descriptionKey: "challenges.description.ledger",
     category: "backend",
     tags: ["Ruby", "SQLite", "Docker"],
     link: "https://github.com/ruanvalente/ledger_api_cli",
   },
   {
-    title: "Desafio Técnico - Desenvolvedor Backend",
-    descriptionKey: "challenges.description.book_challenge",
+    title: "Book Challenge",
     category: "backend",
     tags: ["Nest.js", "Typescript", "MySQL", "Docker"],
     link: "https://github.com/ruanvalente/book-challenge-nest",

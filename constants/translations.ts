@@ -12,7 +12,6 @@ export const TRANSLATIONS = {
     "nav.primary": "Primary navigation",
     "nav.mobile": "Mobile navigation",
     "nav.menu": "Open menu",
-    "nav.menuTitle": "Menu",
     "nav.close": "Close menu",
     "toggle.language": "Change language",
     "language.english": "English",
@@ -108,17 +107,22 @@ export const TRANSLATIONS = {
     "showcase.ninho.description":
       "Flutter app that helps families organize routines and follow their child's progress, with a calm, low-stimulation interface — including the 'Encontre os Pares' matching game.",
     "showcase.noLink": "Repository not public yet",
+    "showcase.mock.search": "Search the marketplace",
+    "showcase.mock.today": "Today",
+    "showcase.mock.used": "Used",
+    "showcase.mock.new": "New",
+    "showcase.mock.ninho.routines": "Routines",
+    "showcase.mock.ninho.pairs": "Find the Pairs",
+    "showcase.mock.diabem.glucose": "Glucose",
+    "showcase.mock.diabem.meal": "Meal",
+    "showcase.mock.diabem.medication": "Medication",
+    "showcase.mock.compressor.drop": "Drop images here",
+    "showcase.mock.compressor.formats": "JPEG · PNG · WebP · AVIF",
 
     // Projects
     "projects.title": "Featured Projects",
     "projects.eyebrow": "Portfolio",
-    "projects.filter.all": "All",
-    "projects.filter.react": "React",
-    "projects.filter.vue": "Vue",
-    "projects.filter.node": "Node",
-    "projects.filter.other": "Other",
     "projects.view": "View Project",
-    "projects.featured": "Featured",
     "projects.viewmore": "View more on GitHub",
 
     // Project Descriptions
@@ -138,10 +142,8 @@ export const TRANSLATIONS = {
       "Backend challenge: a bookstore REST API built with Nest.js and TDD. CRUD for books, authors and orders, filtered search, automatic stock control, JWT authentication with admin/customer roles and automated tests.",
     "projects.descriptions.vero_preco":
       "Regional marketplace connecting local buyers and sellers in Pará. Discover used items by category and location, manage listings and favorites, with Supabase auth and server-side authorization.",
-    "projects.descriptions.diabemapp":
-      "iOS/iPadOS app for tracking diabetes care routines. A single timeline for glucose, meals, medication and notes, with charts and local JSON/CSV/ZIP import and export — no servers involved.",
-    "projects.descriptions.diabem":
-      "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience.",
+    "projects.descriptions.diabem_fused":
+      "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience. Also available as an iOS/iPadOS app: a single timeline for glucose, meals, medication and notes, with charts and local JSON/CSV/ZIP import and export — no servers involved.",
     "projects.descriptions.image_compressor":
       "Next.js web app that compresses images while preserving quality. Drag-and-drop upload, adjustable quality, JPEG/PNG/WebP/AVIF output, PDF merging, live statistics and an accessible interface.",
     "projects.descriptions.contaai_rails":
@@ -153,18 +155,9 @@ export const TRANSLATIONS = {
     "challenges.title": "Technical challenges solved",
     "challenges.eyebrow": "Challenges",
     "challenges.view": "View on GitHub",
-    "challenges.description": "Frontend Challenge",
     "challenges.category.frontend": "Frontend",
     "challenges.category.backend": "Backend",
     // Challenges Descriptions
-    "challenges.description.yube":
-      "Frontend challenge focused on building a modern web interface with React and TypeScript.",
-    "challenges.description.link":
-      "Frontend implementation for a company challenge, showcasing responsive design and modern JavaScript.",
-    "challenges.description.ledger":
-      "DevsNorte community challenge: a Ruby and SQLite CLI for personal finance. Add, list and filter transactions, check balances and export history to CSV or JSON.",
-    "challenges.description.book_challenge":
-      "Backend challenge: a bookstore REST API with Nest.js and TDD. CRUD for books, authors and orders, filtered search, stock control, JWT auth with admin/customer roles and automated tests.",
     // Contact
     "contact.title": "Contact to build frontend products",
     "contact.eyebrow": "Contact",
@@ -183,6 +176,9 @@ export const TRANSLATIONS = {
     "contact.copy": "Copy email",
     "contact.copied": "Email copied",
 
+    // CTA
+    "cta.title": "That wasn't everything yet",
+
     // Footer
     "footer.rights": "All rights reserved.",
     "footer.backToTop": "Back to top",
@@ -200,7 +196,6 @@ export const TRANSLATIONS = {
     "nav.primary": "Navegação principal",
     "nav.mobile": "Navegação mobile",
     "nav.menu": "Abrir menu",
-    "nav.menuTitle": "Menu",
     "nav.close": "Fechar menu",
     "toggle.language": "Alterar idioma",
     "language.english": "Inglês",
@@ -294,17 +289,22 @@ export const TRANSLATIONS = {
     "showcase.ninho.description":
       "Aplicativo Flutter que ajuda famílias a organizar rotinas e acompanhar o progresso da criança, com uma interface calma e de baixo estímulo — incluindo o jogo de memória 'Encontre os Pares'.",
     "showcase.noLink": "Repositório ainda não público",
+    "showcase.mock.search": "Buscar no marketplace",
+    "showcase.mock.today": "Hoje",
+    "showcase.mock.used": "Usado",
+    "showcase.mock.new": "Novo",
+    "showcase.mock.ninho.routines": "Rotinas",
+    "showcase.mock.ninho.pairs": "Encontre os Pares",
+    "showcase.mock.diabem.glucose": "Glicemia",
+    "showcase.mock.diabem.meal": "Refeição",
+    "showcase.mock.diabem.medication": "Medicação",
+    "showcase.mock.compressor.drop": "Arraste imagens aqui",
+    "showcase.mock.compressor.formats": "JPEG · PNG · WebP · AVIF",
 
     // Projects
     "projects.title": "Projetos em Destaque",
     "projects.eyebrow": "Portfólio",
-    "projects.filter.all": "Todos",
-    "projects.filter.react": "React",
-    "projects.filter.vue": "Vue",
-    "projects.filter.node": "Node",
-    "projects.filter.other": "Outros",
     "projects.view": "Ver Projeto",
-    "projects.featured": "Destaque",
     "projects.viewmore": "Ver mais no GitHub",
 
     // Descrições dos Projetos (PT-BR)
@@ -324,10 +324,8 @@ export const TRANSLATIONS = {
       "Desafio backend: API REST de uma livraria com Nest.js e TDD. CRUD de livros, autores e pedidos, busca filtrada, atualização automática de estoque, autenticação JWT com papéis de admin/cliente e testes automatizados.",
     "projects.descriptions.vero_preco":
       "Marketplace regional que conecta compradores e vendedores locais no Pará. Descubra itens usados por categoria e localização, gerencie anúncios e favoritos, com autenticação Supabase e autorização aplicada no servidor.",
-    "projects.descriptions.diabemapp":
-      "Aplicativo iOS/iPadOS para acompanhar a rotina de cuidados com diabetes. Uma linha do tempo única para glicemia, refeições, medicamentos e anotações, com gráficos e exportação/importação local em JSON, CSV e ZIP — sem servidores.",
-    "projects.descriptions.diabem":
-      "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular.",
+    "projects.descriptions.diabem_fused":
+      "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular. Também disponível como aplicativo iOS/iPadOS: uma linha do tempo única para glicemia, refeições, medicamentos e anotações, com gráficos e exportação/importação local em JSON, CSV e ZIP — sem servidores.",
     "projects.descriptions.image_compressor":
       "Aplicação Next.js que comprime imagens preservando a qualidade. Upload por arrastar e soltar, qualidade ajustável, saída em JPEG/PNG/WebP/AVIF, união em PDF, estatísticas em tempo real e interface acessível.",
     "projects.descriptions.contaai_rails":
@@ -339,18 +337,9 @@ export const TRANSLATIONS = {
     "challenges.title": "Desafios técnicos resolvidos",
     "challenges.eyebrow": "Desafios",
     "challenges.view": "Ver no GitHub",
-    "challenges.description": "Desafio de Frontend",
     "challenges.category.frontend": "Frontend",
     "challenges.category.backend": "Backend",
 
-    "challenges.description.yube":
-      "Desafio de frontend focado na construção de uma interface web moderna com React e TypeScript.",
-    "challenges.description.link":
-      "Implementação de frontend para um desafio corporativo, com foco em design responsivo e JavaScript moderno.",
-    "challenges.description.ledger":
-      "Desafio da comunidade DevsNorte: uma CLI de finanças pessoais com Ruby e SQLite. Adicione, liste e filtre transações, consulte saldos e exporte o histórico em CSV ou JSON.",
-    "challenges.description.book_challenge":
-      "Desafio backend: API REST de uma livraria com Nest.js e TDD. CRUD de livros, autores e pedidos, busca filtrada, controle de estoque, autenticação JWT com papéis de admin/cliente e testes automatizados.",
     // Contact
     "contact.title": "Vamos construir projetos frontend",
     "contact.eyebrow": "Contato",
@@ -369,6 +358,9 @@ export const TRANSLATIONS = {
     "contact.form.messagePlaceholder": "Conte-me sobre o seu projeto...",
     "contact.copy": "Copiar e-mail",
     "contact.copied": "E-mail copiado",
+
+    // CTA
+    "cta.title": "Isso ainda não é tudo",
 
     // Footer
     "footer.rights": "Todos os direitos reservados.",

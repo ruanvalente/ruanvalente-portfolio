@@ -1,25 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
-import { DownloadCloudIcon, Menu } from "lucide-react";
+import { DownloadCloudIcon, Menu, X } from "lucide-react";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { getResumePath } from "@/lib/getResume";
 
 const NAV_MENU = [
-  { key: "nav.about", href: "#about" },
   { key: "nav.showcase", href: "#showcase" },
-  { key: "nav.skills", href: "#skills" },
-  { key: "nav.experience", href: "#experience" },
   { key: "nav.projects", href: "#projects" },
+  { key: "nav.about", href: "#about" },
+  { key: "nav.experience", href: "#experience" },
+  { key: "nav.skills", href: "#skills" },
   { key: "nav.contact", href: "#contact" },
 ] as const;
 
@@ -63,6 +57,38 @@ export function Header() {
   const { t, language } = useLanguage();
   const resumePath = getResumePath(language);
   const [menuOpen, setMenuOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    function onPointerDown(event: MouseEvent) {
+      const target = event.target as Node;
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(target) &&
+        triggerRef.current &&
+        !triggerRef.current.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   const resumeLink = (
     <a
@@ -95,46 +121,49 @@ export function Header() {
           Ruan Valente
         </a>
 
-        <nav aria-label={t("nav.primary")} className="hidden lg:block">
+        <nav aria-label={t("nav.primary")} className="hidden wide:block">
           <NavList />
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 wide:flex">
           <LanguageToggle />
           {resumeLink}
         </div>
 
-        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-          <SheetTrigger asChild>
-            <button
-              type="button"
-              aria-label={t("nav.menu")}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground lg:hidden"
-            >
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            </button>
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            closeLabel={t("nav.close")}
-            className="w-[280px] sm:w-[340px]"
-          >
-            <SheetTitle className="text-lg font-bold">
-              {t("nav.menuTitle")}
-            </SheetTitle>
-            <div className="pt-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <LanguageToggle />
-                {resumeLink}
-              </div>
-            </div>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={menuOpen ? t("nav.close") : t("nav.menu")}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground wide:hidden"
+        >
+          {menuOpen ? (
+            <X className="h-6 w-6" aria-hidden="true" />
+          ) : (
+            <Menu className="h-6 w-6" aria-hidden="true" />
+          )}
+        </button>
+      </div>
 
+      {menuOpen ? (
+        <div
+          ref={panelRef}
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full border-b border-border/60 bg-surface-dim wide:hidden"
+        >
+          <div className="wrap py-space-md">
+            <div className="flex flex-wrap items-center gap-3">
+              <LanguageToggle />
+              {resumeLink}
+            </div>
             <nav aria-label={t("nav.mobile")}>
               <NavList mobile onNavigate={() => setMenuOpen(false)} />
             </nav>
-          </SheetContent>
-        </Sheet>
-      </div>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }
