@@ -1,23 +1,23 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { cookies } from "next/headers";
 
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Archivo, Playfair_Display, JetBrains_Mono } from "next/font/google";
 
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
-import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
 import { getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
+import { ThemeProvider } from "@/context/theme-context";
+import { getTheme, THEME_COLORS, THEME_COOKIE } from "@/lib/theme";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const fontSans = Plus_Jakarta_Sans({
+const fontSans = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "600", "700", "800"],
+  weight: "variable",
   display: "swap",
 });
 
@@ -28,14 +28,36 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf8ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b12" },
-  ],
-};
+const fontSerif = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+export async function generateViewport(): Promise<Viewport> {
+  const cookieStore = await cookies();
+  const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
+
+  return {
+    width: "device-width",
+    initialScale: 1,
+    themeColor:
+      theme === "system"
+        ? [
+            {
+              media: "(prefers-color-scheme: light)",
+              color: THEME_COLORS.light,
+            },
+            {
+              media: "(prefers-color-scheme: dark)",
+              color: THEME_COLORS.dark,
+            },
+          ]
+        : THEME_COLORS[theme],
+  };
+}
 
 const JSON_LD_PERSON = {
   "@context": "https://schema.org",
@@ -145,37 +167,19 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const lang = getLanguage(cookieStore.get(LANGUAGE_COOKIE)?.value);
+  const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
 
   return (
     <html
       lang={lang}
+      data-theme={theme}
       data-type="service"
       data-site-kind="other"
       data-kind="service"
-      suppressHydrationWarning
     >
-      <head>
-        <link rel="modulepreload" href="/moments/moments.js" />
-        <link rel="modulepreload" href="/moments/lib.js" />
-        <link rel="modulepreload" href="/moments/picture-develops/moment.js" />
-        <Script
-          id="moments-loader"
-          strategy="afterInteractive"
-          src="/moments/moments.js"
-          type="module"
-        />
-        <Script
-          id="motion-head"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('m-enter','mo-js');setTimeout(()=>document.documentElement.classList.add('m-enter-done','mo-safe'),700)",
-          }}
-        />
-      </head>
       <body
         id="top"
-        className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased`}
+        className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} font-sans antialiased`}
       >
         <script
           dangerouslySetInnerHTML={{
@@ -186,12 +190,7 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_PERSON) }}
         />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider initialTheme={theme}>
           <LanguageProvider initialLanguage={lang}>
             <Header />
             {children}

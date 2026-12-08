@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
+import { TRANSLATIONS } from "@/constants/translations";
 import { createTranslator, getLanguage, translate } from "@/lib/i18n";
+
+describe("translation key parity", () => {
+  it("has the same keys in en and pt-BR", () => {
+    const enKeys = Object.keys(TRANSLATIONS.en).sort();
+    const ptKeys = Object.keys(TRANSLATIONS["pt-BR"]).sort();
+    expect(ptKeys).toEqual(enKeys);
+  });
+});
 
 describe("getLanguage", () => {
   it("defaults to 'en' when no cookie is provided", () => {

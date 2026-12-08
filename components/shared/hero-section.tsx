@@ -51,45 +51,62 @@ export function HeroSection({ t }: { t: Translator }) {
     <section
       id="hero"
       data-enter="true"
-      className="hero flex h-[100svh] flex-col justify-center pb-16 pt-28 lg:h-screen"
+      className="hero flex min-h-[100svh] flex-col pb-16 pt-32"
     >
       <div className="wrap">
         <div className="hero-text flex flex-col justify-center gap-space-lg">
-          <div className="grid grid-cols-1 items-start gap-space-md md:grid-cols-2 md:gap-6 max-md:flex max-md:flex-col max-md:gap-0">
+          <div className="grid grid-cols-1 items-start gap-space-md wide:grid-cols-[1.15fr_0.85fr] md:gap-6 max-md:flex max-md:flex-col max-md:gap-0">
             <div className="max-md:contents">
-              <p className="text-label-md text-muted-foreground max-md:order-1">
+              <p className="inline-flex w-fit items-center gap-space-sm rounded-full border border-border/80 px-3 py-1 text-label-sm text-foreground max-md:order-1">
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-full bg-clay"
+                />
+                {t("hero.status")}
+              </p>
+              <p className="text-label-md text-muted-foreground max-md:order-2">
                 {t("hero.hello")}
               </p>
-              <h1 className="mt-space-sm text-hero-mobile text-primary md:text-display max-md:order-2">
+              <h1 className="mt-space-sm text-display max-md:order-3">
                 <span className="block text-foreground">{SITE_AUTHOR}</span>
-                <span className="block">{t("hero.title")}</span>
+                <span className="block font-serif italic text-primary">
+                  {t("hero.title")}
+                </span>
               </h1>
-              <p className="mt-space-md max-w-2xl text-body-md text-muted-foreground sm:hidden md:text-body-lg max-md:order-4">
+              <p className="mt-space-md max-w-2xl text-body-md text-muted-foreground sm:hidden md:text-body-lg max-md:order-5">
                 {t("hero.descriptionShort")}
               </p>
-              <p className="mt-space-md hidden max-w-2xl text-body-md text-muted-foreground sm:block md:text-body-lg max-md:order-4">
+              <p className="mt-space-md hidden max-w-2xl text-body-md text-muted-foreground sm:block md:text-body-lg max-md:order-5">
                 {t("hero.description")}
               </p>
 
               <div
                 data-enter-follow
-                className="mt-space-md flex flex-wrap gap-space-sm max-md:order-5"
+                className="mt-space-md flex flex-wrap gap-space-sm max-md:order-6 max-md:w-full"
               >
                 <a
                   href="#projects"
-                  className={buttonVariants({ variant: "default", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "default",
+                    size: "lg",
+                    className: "max-[680px]:flex-1",
+                  })}
                 >
                   {t("hero.cta.projects")}
                 </a>
                 <a
                   href="#contact"
-                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "max-[680px]:flex-1",
+                  })}
                 >
                   {t("hero.cta.contact")}
                 </a>
               </div>
 
-              <ul className="mt-space-md hidden flex-wrap items-center gap-x-space-md gap-y-space-sm sm:flex max-md:order-6">
+              <ul className="mt-space-md hidden flex-wrap items-center gap-x-space-md gap-y-space-sm sm:flex max-md:order-7">
                 {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
                   <li key={label}>
                     <a
@@ -110,18 +127,16 @@ export function HeroSection({ t }: { t: Translator }) {
 
             <figure
               data-ui="portrait"
-              data-moment="picture-develops"
-              data-moment-opts='{"look":"film","duration":1600}'
-              className="relative aspect-square w-full overflow-hidden rounded-full border border-border/80 bg-surface-container max-md:order-3 max-md:mt-space-md"
+              className="relative mx-auto aspect-[4/4.4] w-full max-w-[300px] overflow-hidden rounded-full border border-border/80 bg-surface-container max-md:order-4 max-md:mt-space-md max-md:max-w-[300px]"
             >
               <Image
-                src="/profile-ruanvalente.jpg"
-                alt="Retrato de Ruan Valente"
+                src="/ruanvalente-avatar.jpg"
+                alt={t("hero.portraitAlt")}
                 fill
-                className="!object-contain"
+                className="object-cover object-[center_22%]"
                 priority
                 quality={80}
-                sizes="(max-width: 767px) 100vw, 640px"
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 640px"
               />
             </figure>
           </div>

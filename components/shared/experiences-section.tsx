@@ -49,7 +49,7 @@ export function ExperiencesSection({ t }: { t: Translator }) {
                 <p className="text-label-sm uppercase tracking-wide text-primary">
                   {t("experience.eyebrow")}
                 </p>
-                <h2 className="mt-space-sm text-headline-lg-mobile font-bold md:text-headline-lg">
+                <h2 className="mt-space-sm text-headline-lg-mobile font-semibold md:text-headline-lg">
                   {t("experience.title")}
                 </h2>
               </header>
@@ -76,6 +76,7 @@ export function ExperiencesSection({ t }: { t: Translator }) {
                       technologies={item.technologies}
                       isCurrent={item.index === 0}
                       currentLabel={t("experience.current")}
+                      detailsLabel={t("experience.details")}
                     />
                   </div>
                 </li>

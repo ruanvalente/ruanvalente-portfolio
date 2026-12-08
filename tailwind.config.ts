@@ -3,7 +3,6 @@ import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 
 const config = {
-  darkMode: ["class"],
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -20,10 +19,13 @@ const config = {
         md: "2rem",
       },
       screens: {
-        "2xl": "1280px",
+        "2xl": "1120px",
       },
     },
     extend: {
+      screens: {
+        wide: "920px",
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -33,6 +35,10 @@ const config = {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+        },
+        button: {
+          DEFAULT: "hsl(var(--button))",
+          foreground: "hsl(var(--button-foreground))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -72,15 +78,13 @@ const config = {
         "inverse-on-surface": "hsl(var(--inverse-on-surface))",
         "outline-variant": "hsl(var(--outline-variant))",
         "surface-tint": "hsl(var(--surface-tint))",
+        clay: "hsl(var(--clay))",
+        "clay-deep": "hsl(var(--clay-deep))",
       },
       fontSize: {
         display: [
-          "3.5rem",
-          { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "800" },
-        ],
-        "hero-mobile": [
-          "2.375rem",
-          { lineHeight: "1.12", letterSpacing: "-0.025em", fontWeight: "700" },
+          "clamp(2.7rem, 5.6vw, 4.4rem)",
+          { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "550" },
         ],
         "headline-lg": [
           "2.25rem",
@@ -124,17 +128,19 @@ const config = {
         ],
       },
       fontFamily: {
-        sans: [
-          "var(--font-sans)",
-          "Plus Jakarta Sans",
-          "system-ui",
-          "sans-serif",
-        ],
+        sans: ["var(--font-sans)", "Archivo", "system-ui", "sans-serif"],
         mono: [
           "var(--font-mono)",
           "JetBrains Mono",
           "ui-monospace",
           "monospace",
+        ],
+        serif: [
+          "var(--font-serif)",
+          "Playfair Display",
+          "Georgia",
+          "Times New Roman",
+          "serif",
         ],
       },
       borderRadius: {
@@ -143,6 +149,8 @@ const config = {
         md: "0.75rem",
         lg: "1rem",
         xl: "1.5rem",
+        card: "1.375rem",
+        photo: "40px",
         full: "9999px",
       },
       spacing: {
@@ -166,10 +174,15 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee 30s linear infinite",
       },
     },
   },

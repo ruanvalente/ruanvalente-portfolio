@@ -5,21 +5,21 @@ export const TRANSLATIONS = {
     "nav.skills": "Skills",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
+    "nav.showcase": "Showcase",
     "nav.contact": "Contact",
     "nav.resume": "Resume",
     "nav.skip": "Skip to content",
     "nav.primary": "Primary navigation",
     "nav.mobile": "Mobile navigation",
     "nav.menu": "Open menu",
-    "nav.menuTitle": "Menu",
     "nav.close": "Close menu",
     "toggle.language": "Change language",
-    "toggle.theme": "Change theme",
     "language.english": "English",
     "language.portuguese": "Portuguese",
+    "theme.select": "Choose theme",
+    "theme.system": "System",
     "theme.light": "Light",
     "theme.dark": "Dark",
-    "theme.system": "System",
 
     // Hero
     "hero.hello": "Hello, I'm",
@@ -32,6 +32,7 @@ export const TRANSLATIONS = {
     "hero.cta.projects": "View Projects",
     "hero.status": "Available for new opportunities",
     "hero.social": "Connect with me",
+    "hero.portraitAlt": "Portrait of Ruan Valente",
     "hero.badge.role": "Frontend Engineer",
     "hero.badge.stack": "React / TypeScript",
     "hero.metrics.years.value": "5+",
@@ -77,6 +78,7 @@ export const TRANSLATIONS = {
     "experience.title": "Frontend engineering experience",
     "experience.eyebrow": "Career Path",
     "experience.current": "Current",
+    "experience.details": "Contributions and technologies",
     "experience.job0.title": "Frontend Mid-Level",
     "experience.job0.company": "Compass UOL",
     "experience.job0.period": "2022 — Present",
@@ -100,21 +102,34 @@ export const TRANSLATIONS = {
     "experience.job3.description":
       "I started my career as a JR Developer working on the development and evolution of web interfaces for ERP systems, contributing to the creation of solutions focused on business management with an emphasis on usability, responsiveness, and code quality.\n\nDuring this period, I built my foundation in modern web application development, taking part in the entire feature evolution cycle, from interface implementation to code improvements and technical fixes, working together with development teams in agile environments.\n\nKey contributions:\n\n- Development of web interfaces using Quasar Framework, JavaScript, Adonis.js, and CSS, applying concepts of componentization, responsiveness, and code organization.\n- Implementation and evolution of features for ERP systems, contributing to improving the user experience and application efficiency.\n- Participation in code reviews, fixes, and technical improvements, following development best practices and quality standards.\n- Support in identifying and resolving issues related to the interface, component behavior, and application maintenance.\n- Use of software engineering practices and tools, including Git, GitLab, ESLint, and Docker, contributing to a more organized and efficient development workflow.\n- Work in agile teams, taking part in planning, technical alignments, and continuous feature deliveries.",
 
+    // Marquee
+    "marquee.label": "Technologies I work with",
+
+    // Showcase
+    "showcase.eyebrow": "Selected work",
+    "showcase.title": "Featured builds",
+    "showcase.ninho.description":
+      "Flutter app that helps families organize routines and follow their child's progress, with a calm, low-stimulation interface — including the 'Encontre os Pares' matching game.",
+    "showcase.noLink": "Repository not public yet",
+    "showcase.mock.search": "Search the marketplace",
+    "showcase.mock.today": "Today",
+    "showcase.mock.diabemapp.timeline": "Daily timeline",
+    "showcase.mock.diabemapp.note": "Note",
+    "showcase.mock.used": "Used",
+    "showcase.mock.new": "New",
+    "showcase.mock.ninho.routines": "Routines",
+    "showcase.mock.ninho.pairs": "Find the Pairs",
+    "showcase.mock.diabem.glucose": "Glucose",
+    "showcase.mock.diabem.meal": "Meal",
+    "showcase.mock.diabem.medication": "Medication",
+    "showcase.mock.compressor.drop": "Drop images here",
+    "showcase.mock.compressor.formats": "JPEG · PNG · WebP · AVIF",
+
     // Projects
     "projects.title": "Featured Projects",
     "projects.eyebrow": "Portfolio",
-    "projects.filter.all": "All",
-    "projects.filter.react": "React",
-    "projects.filter.vue": "Vue",
-    "projects.filter.node": "Node",
-    "projects.filter.other": "Other",
     "projects.view": "View Project",
-    "projects.featured": "Featured",
     "projects.viewmore": "View more on GitHub",
-
-    // Recent Work
-    "recent.title": "Recent frontend and full-stack work",
-    "recent.eyebrow": "Recent Work",
 
     // Project Descriptions
     "projects.descriptions.yube":
@@ -133,10 +148,10 @@ export const TRANSLATIONS = {
       "Backend challenge: a bookstore REST API built with Nest.js and TDD. CRUD for books, authors and orders, filtered search, automatic stock control, JWT authentication with admin/customer roles and automated tests.",
     "projects.descriptions.vero_preco":
       "Regional marketplace connecting local buyers and sellers in Pará. Discover used items by category and location, manage listings and favorites, with Supabase auth and server-side authorization.",
-    "projects.descriptions.diabemapp":
-      "iOS/iPadOS app for tracking diabetes care routines. A single timeline for glucose, meals, medication and notes, with charts and local JSON/CSV/ZIP import and export — no servers involved.",
-    "projects.descriptions.diabem":
+    "projects.descriptions.diabem_pwa":
       "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience.",
+    "projects.descriptions.diabem_app":
+      "iOS/iPadOS app for tracking daily diabetes care. DiaBemApp brings glucose readings, meals, medications and notes together in a single timeline, offers progress charts, and supports local data export and import without relying on servers.",
     "projects.descriptions.image_compressor":
       "Next.js web app that compresses images while preserving quality. Drag-and-drop upload, adjustable quality, JPEG/PNG/WebP/AVIF output, PDF merging, live statistics and an accessible interface.",
     "projects.descriptions.contaai_rails":
@@ -148,18 +163,9 @@ export const TRANSLATIONS = {
     "challenges.title": "Technical challenges solved",
     "challenges.eyebrow": "Challenges",
     "challenges.view": "View on GitHub",
-    "challenges.description": "Frontend Challenge",
     "challenges.category.frontend": "Frontend",
     "challenges.category.backend": "Backend",
     // Challenges Descriptions
-    "challenges.description.yube":
-      "Frontend challenge focused on building a modern web interface with React and TypeScript.",
-    "challenges.description.link":
-      "Frontend implementation for a company challenge, showcasing responsive design and modern JavaScript.",
-    "challenges.description.ledger":
-      "DevsNorte community challenge: a Ruby and SQLite CLI for personal finance. Add, list and filter transactions, check balances and export history to CSV or JSON.",
-    "challenges.description.book_challenge":
-      "Backend challenge: a bookstore REST API with Nest.js and TDD. CRUD for books, authors and orders, filtered search, stock control, JWT auth with admin/customer roles and automated tests.",
     // Contact
     "contact.title": "Contact to build frontend products",
     "contact.eyebrow": "Contact",
@@ -171,7 +177,15 @@ export const TRANSLATIONS = {
     "contact.form.name": "Name",
     "contact.form.email": "Email",
     "contact.form.message": "Message",
-    "contact.form.send": "Send Message",
+    "contact.form.openMail": "Open email app",
+    "contact.form.namePlaceholder": "Your name",
+    "contact.form.emailPlaceholder": "you@example.com",
+    "contact.form.messagePlaceholder": "Tell me about your project...",
+    "contact.copy": "Copy email",
+    "contact.copied": "Email copied",
+
+    // CTA
+    "cta.title": "That wasn't everything yet",
 
     // Footer
     "footer.rights": "All rights reserved.",
@@ -183,21 +197,21 @@ export const TRANSLATIONS = {
     "nav.skills": "Habilidades",
     "nav.experience": "Experiência",
     "nav.projects": "Projetos",
+    "nav.showcase": "Destaques",
     "nav.contact": "Contato",
     "nav.resume": "Currículo",
     "nav.skip": "Ir para o conteúdo",
     "nav.primary": "Navegação principal",
     "nav.mobile": "Navegação mobile",
     "nav.menu": "Abrir menu",
-    "nav.menuTitle": "Menu",
     "nav.close": "Fechar menu",
     "toggle.language": "Alterar idioma",
-    "toggle.theme": "Alterar tema",
     "language.english": "Inglês",
     "language.portuguese": "Português",
+    "theme.select": "Escolher tema",
+    "theme.system": "Sistema",
     "theme.light": "Claro",
     "theme.dark": "Escuro",
-    "theme.system": "Sistema",
 
     // Hero
     "hero.hello": "Olá, eu sou",
@@ -210,6 +224,7 @@ export const TRANSLATIONS = {
     "hero.cta.projects": "Ver Projetos",
     "hero.status": "Disponível para novas oportunidades",
     "hero.social": "Conecte-se comigo",
+    "hero.portraitAlt": "Retrato de Ruan Valente",
     "hero.badge.role": "Engenheiro Frontend",
     "hero.badge.stack": "React / TypeScript",
     "hero.metrics.years.value": "5+",
@@ -255,6 +270,7 @@ export const TRANSLATIONS = {
     "experience.title": "Experiência frontend em design systems",
     "experience.eyebrow": "Trajetória",
     "experience.current": "Atual",
+    "experience.details": "Contribuições e tecnologias",
     "experience.job0.title": "Frontend Pleno",
     "experience.job0.company": "Compass UOL",
     "experience.job0.period": "2022 — Atual",
@@ -276,21 +292,34 @@ export const TRANSLATIONS = {
     "experience.job3.description":
       "Iniciei minha carreira como Desenvolvedor JR atuando no desenvolvimento e evolução de interfaces web para sistemas ERP, contribuindo para a criação de soluções voltadas à gestão empresarial com foco em usabilidade, responsividade e qualidade de código.\n\nNesse período, desenvolvi minha base em desenvolvimento de aplicações web modernas, participando de todo o ciclo de evolução das funcionalidades, desde a implementação de interfaces até melhorias de código e correções técnicas, trabalhando em conjunto com equipes de desenvolvimento em ambientes ágeis.\n\nPrincipais contribuições:\n\n- Desenvolvimento de interfaces web utilizando Quasar Framework, JavaScript, Adonis.js e CSS, aplicando conceitos de componentização, responsividade e organização de código.\n- Implementação e evolução de funcionalidades para sistemas ERP, contribuindo para a melhoria da experiência dos usuários e eficiência das aplicações.\n- Participação em code reviews, correções e aprimoramentos técnicos, seguindo boas práticas de desenvolvimento e padrões de qualidade.\n- Apoio na identificação e resolução de problemas relacionados à interface, comportamento dos componentes e manutenção das aplicações.\n- Utilização de práticas e ferramentas de engenharia de software, incluindo Git, GitLab, ESLint e Docker, contribuindo para um fluxo de desenvolvimento mais organizado e eficiente.\n- Atuação em equipes ágeis, participando de planejamentos, alinhamentos técnicos e entregas contínuas de funcionalidades.",
 
+    // Marquee
+    "marquee.label": "Tecnologias com as quais trabalho",
+
+    // Showcase
+    "showcase.eyebrow": "Trabalhos selecionados",
+    "showcase.title": "Projetos em destaque",
+    "showcase.ninho.description":
+      "Aplicativo Flutter que ajuda famílias a organizar rotinas e acompanhar o progresso da criança, com uma interface calma e de baixo estímulo — incluindo o jogo de memória 'Encontre os Pares'.",
+    "showcase.noLink": "Repositório ainda não público",
+    "showcase.mock.search": "Buscar no marketplace",
+    "showcase.mock.today": "Hoje",
+    "showcase.mock.diabemapp.timeline": "Linha do tempo diária",
+    "showcase.mock.diabemapp.note": "Anotação",
+    "showcase.mock.used": "Usado",
+    "showcase.mock.new": "Novo",
+    "showcase.mock.ninho.routines": "Rotinas",
+    "showcase.mock.ninho.pairs": "Encontre os Pares",
+    "showcase.mock.diabem.glucose": "Glicemia",
+    "showcase.mock.diabem.meal": "Refeição",
+    "showcase.mock.diabem.medication": "Medicação",
+    "showcase.mock.compressor.drop": "Arraste imagens aqui",
+    "showcase.mock.compressor.formats": "JPEG · PNG · WebP · AVIF",
+
     // Projects
     "projects.title": "Projetos em Destaque",
     "projects.eyebrow": "Portfólio",
-    "projects.filter.all": "Todos",
-    "projects.filter.react": "React",
-    "projects.filter.vue": "Vue",
-    "projects.filter.node": "Node",
-    "projects.filter.other": "Outros",
     "projects.view": "Ver Projeto",
-    "projects.featured": "Destaque",
     "projects.viewmore": "Ver mais no GitHub",
-
-    // Trabalhos recentes
-    "recent.title": "Trabalhos frontend e fullstack recentes",
-    "recent.eyebrow": "Trabalhos recentes",
 
     // Descrições dos Projetos (PT-BR)
     "projects.descriptions.yube":
@@ -309,10 +338,10 @@ export const TRANSLATIONS = {
       "Desafio backend: API REST de uma livraria com Nest.js e TDD. CRUD de livros, autores e pedidos, busca filtrada, atualização automática de estoque, autenticação JWT com papéis de admin/cliente e testes automatizados.",
     "projects.descriptions.vero_preco":
       "Marketplace regional que conecta compradores e vendedores locais no Pará. Descubra itens usados por categoria e localização, gerencie anúncios e favoritos, com autenticação Supabase e autorização aplicada no servidor.",
-    "projects.descriptions.diabemapp":
-      "Aplicativo iOS/iPadOS para acompanhar a rotina de cuidados com diabetes. Uma linha do tempo única para glicemia, refeições, medicamentos e anotações, com gráficos e exportação/importação local em JSON, CSV e ZIP — sem servidores.",
-    "projects.descriptions.diabem":
+    "projects.descriptions.diabem_pwa":
       "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular.",
+    "projects.descriptions.diabem_app":
+      "Aplicativo iOS/iPadOS para acompanhar a rotina de cuidados com diabetes. O DiaBemApp reúne glicemia, refeições, medicamentos e anotações em uma linha do tempo única, oferece gráficos de acompanhamento e permite exportar e importar os dados localmente, sem depender de servidores.",
     "projects.descriptions.image_compressor":
       "Aplicação Next.js que comprime imagens preservando a qualidade. Upload por arrastar e soltar, qualidade ajustável, saída em JPEG/PNG/WebP/AVIF, união em PDF, estatísticas em tempo real e interface acessível.",
     "projects.descriptions.contaai_rails":
@@ -324,18 +353,9 @@ export const TRANSLATIONS = {
     "challenges.title": "Desafios técnicos resolvidos",
     "challenges.eyebrow": "Desafios",
     "challenges.view": "Ver no GitHub",
-    "challenges.description": "Desafio de Frontend",
     "challenges.category.frontend": "Frontend",
     "challenges.category.backend": "Backend",
 
-    "challenges.description.yube":
-      "Desafio de frontend focado na construção de uma interface web moderna com React e TypeScript.",
-    "challenges.description.link":
-      "Implementação de frontend para um desafio corporativo, com foco em design responsivo e JavaScript moderno.",
-    "challenges.description.ledger":
-      "Desafio da comunidade DevsNorte: uma CLI de finanças pessoais com Ruby e SQLite. Adicione, liste e filtre transações, consulte saldos e exporte o histórico em CSV ou JSON.",
-    "challenges.description.book_challenge":
-      "Desafio backend: API REST de uma livraria com Nest.js e TDD. CRUD de livros, autores e pedidos, busca filtrada, controle de estoque, autenticação JWT com papéis de admin/cliente e testes automatizados.",
     // Contact
     "contact.title": "Vamos construir projetos frontend",
     "contact.eyebrow": "Contato",
@@ -348,7 +368,15 @@ export const TRANSLATIONS = {
     "contact.form.name": "Nome",
     "contact.form.email": "Email",
     "contact.form.message": "Mensagem",
-    "contact.form.send": "Enviar Mensagem",
+    "contact.form.openMail": "Abrir app de e-mail",
+    "contact.form.namePlaceholder": "Seu nome",
+    "contact.form.emailPlaceholder": "voce@exemplo.com",
+    "contact.form.messagePlaceholder": "Conte-me sobre o seu projeto...",
+    "contact.copy": "Copiar e-mail",
+    "contact.copied": "E-mail copiado",
+
+    // CTA
+    "cta.title": "Isso ainda não é tudo",
 
     // Footer
     "footer.rights": "Todos os direitos reservados.",

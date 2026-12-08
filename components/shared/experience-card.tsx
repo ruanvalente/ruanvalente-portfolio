@@ -43,6 +43,7 @@ interface ExperienceCardProps {
   technologies: string[];
   isCurrent?: boolean;
   currentLabel?: string;
+  detailsLabel?: string;
 }
 
 export function ExperienceCard({
@@ -53,6 +54,7 @@ export function ExperienceCard({
   technologies,
   isCurrent = false,
   currentLabel,
+  detailsLabel,
 }: ExperienceCardProps) {
   const { summary, responsibilities } = parseDescription(description);
   const shownResponsibilities = responsibilities.slice(0, 4);
@@ -86,38 +88,47 @@ export function ExperienceCard({
           </p>
         )}
 
-        {responsibilities.length > 0 && (
-          <ul className="mt-space-md space-y-space-sm">
-            {shownResponsibilities.map((item) => (
-              <li
-                key={item}
-                className="flex gap-space-sm text-body-sm text-muted-foreground"
-              >
-                <Check
-                  size={16}
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-primary"
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        {responsibilities.length > 0 || shownTechnologies.length > 0 ? (
+          <details className="mt-space-md">
+            <summary className="cursor-pointer text-label-md font-medium text-primary">
+              {detailsLabel}
+            </summary>
+            <div className="mt-space-sm">
+              {responsibilities.length > 0 && (
+                <ul className="space-y-space-sm">
+                  {shownResponsibilities.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-space-sm text-body-sm text-muted-foreground"
+                    >
+                      <Check
+                        size={16}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-primary"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-        {shownTechnologies.length > 0 && (
-          <ul className="mt-space-lg flex flex-wrap gap-space-xs">
-            {shownTechnologies.map((technologie) => (
-              <li key={technologie}>
-                <Badge
-                  variant="outline"
-                  className="rounded-full border-border/80 text-on-surface-variant"
-                >
-                  {technologie}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        )}
+              {shownTechnologies.length > 0 && (
+                <ul className="mt-space-lg flex flex-wrap gap-space-xs">
+                  {shownTechnologies.map((technologie) => (
+                    <li key={technologie}>
+                      <Badge
+                        variant="outline"
+                        className="rounded-full border-border/80 text-on-surface-variant"
+                      >
+                        {technologie}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+        ) : null}
       </CardContent>
     </Card>
   );

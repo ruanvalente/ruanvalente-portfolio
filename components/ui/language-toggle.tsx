@@ -25,7 +25,7 @@ export function LanguageToggle() {
           {language === "en" ? "🇺🇸" : "🇧🇷"}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" data-language-menu>
         <DropdownMenuItem
           onClick={() => setLanguage("en")}
           className="flex items-center gap-2 hover:cursor-pointer"

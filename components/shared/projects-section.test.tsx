@@ -1,29 +1,14 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { ProjectsSection } from "@/components/shared/projects-section";
-import { LanguageProvider } from "@/context/language-context";
+import { repoName } from "@/components/shared/showcase-card";
+import { PROJECT_LIST } from "@/constants/config";
+import { createTranslator } from "@/lib/i18n";
 import type { Language } from "@/types";
 
 function renderProjects(lang: Language = "en") {
-  return render(
-    <LanguageProvider initialLanguage={lang}>
-      <ProjectsSection />
-    </LanguageProvider>
-  );
-}
-
-function activePanel() {
-  return screen
-    .getAllByRole("tabpanel")
-    .find((panel) => !panel.hasAttribute("hidden"));
-}
-
-function visibleProjectLinks() {
-  const panel = activePanel();
-  if (!panel) return 0;
-  return panel.querySelectorAll("a").length;
+  return render(<ProjectsSection t={createTranslator(lang)} />);
 }
 
 describe("ProjectsSection", () => {
@@ -34,49 +19,49 @@ describe("ProjectsSection", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders all filter tabs", () => {
+  it("renders every curated project exactly once, without tabs", () => {
     renderProjects();
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual([
-      "All",
-      "React",
-      "Vue",
-      "Node",
-      "Other",
-    ]);
+    expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(
+      PROJECT_LIST.length
+    );
+    for (const project of PROJECT_LIST) {
+      expect(
+        screen.getByRole("heading", { name: project.title })
+      ).toBeInTheDocument();
+    }
   });
 
-  it("shows all projects by default", () => {
+  it("links every project to its real repository", () => {
     renderProjects();
-    expect(visibleProjectLinks()).toBe(6);
+    const links = screen.getAllByRole("link", { name: /— / });
+    expect(links).toHaveLength(PROJECT_LIST.length);
+    for (const project of PROJECT_LIST) {
+      expect(
+        screen.getByRole("link", {
+          name: `${project.title} — ${repoName(project.links[0].href)}`,
+        })
+      ).toHaveAttribute("href", project.links[0].href);
+    }
   });
 
-  it("filters projects by category when a tab is clicked", async () => {
-    const user = userEvent.setup();
+  it("renders the view-more link", () => {
     renderProjects();
-
-    await user.click(screen.getByRole("tab", { name: "React" }));
-    expect(visibleProjectLinks()).toBe(2);
-
-    await user.click(screen.getByRole("tab", { name: "Vue" }));
-    expect(visibleProjectLinks()).toBe(1);
-
-    await user.click(screen.getByRole("tab", { name: "Node" }));
-    expect(visibleProjectLinks()).toBe(2);
-
-    await user.click(screen.getByRole("tab", { name: "Other" }));
-    expect(visibleProjectLinks()).toBe(1);
+    expect(
+      screen.getByRole("link", { name: "View more on GitHub" })
+    ).toHaveAttribute("href", "https://github.com/ruanvalente");
   });
 
-  it("translates tab labels and the view-more link in pt-BR", () => {
+  it("translates the view links in pt-BR", () => {
     renderProjects("pt-BR");
-    expect(screen.getByRole("tab", { name: "Todos" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Outros" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /Ver Projeto$/ }).length).toBe(
-      6
+    expect(screen.getAllByText("Ver Projeto")).toHaveLength(
+      PROJECT_LIST.length
+    );
+    expect(screen.getAllByRole("link", { name: / — / })).toHaveLength(
+      PROJECT_LIST.length
     );
     expect(
-      screen.getAllByRole("link", { name: "Ver mais no GitHub" }).length
-    ).toBe(1);
+      screen.getByRole("link", { name: "Ver mais no GitHub" })
+    ).toBeInTheDocument();
   });
 });

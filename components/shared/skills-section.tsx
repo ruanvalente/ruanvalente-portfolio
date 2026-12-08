@@ -5,69 +5,24 @@ import {
   Palette,
   Sparkles,
   Wrench,
+  type LucideIcon,
 } from "lucide-react";
-import { TECH_BADGE } from "@/constants/config";
+import { SKILL_CATEGORIES, TECH_BADGE } from "@/constants/config";
 import { TechBadge } from "./techbadge";
 import { SkillCard } from "./skill-card";
 import { SectionHeader } from "./section-header";
 import type { Translator } from "@/lib/i18n";
 
-export function SkillsSection({ t }: { t: Translator }) {
-  const categories = [
-    {
-      key: "skills.frontend",
-      icon: Layout,
-      skills: [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "TypeScript",
-        "Responsive Design",
-        "Accessibility",
-      ],
-    },
-    {
-      key: "skills.frameworks",
-      icon: Boxes,
-      skills: ["React", "Next.js", "Vue.js", "Angular", "Quasar"],
-    },
-    {
-      key: "skills.ai",
-      icon: BrainCircuit,
-      skills: [
-        "LLM Integration",
-        "AI Agents",
-        "Prompt Engineering",
-        "RAG",
-        "MCP",
-        "Ollama",
-      ],
-    },
-    {
-      key: "skills.design",
-      icon: Palette,
-      skills: [
-        "UI/UX",
-        "Design Systems",
-        "Design Tokens",
-        "Component Architecture",
-        "Product Thinking",
-        "User-Centered Development",
-        "Figma",
-      ],
-    },
-    {
-      key: "skills.tools",
-      icon: Wrench,
-      skills: ["Git", "Vite", "Webpack", "Jest", "Testing Library", "Docker"],
-    },
-    {
-      key: "skills.other",
-      icon: Sparkles,
-      skills: ["Performance", "SEO", "Clean Code", "Agile (Scrum/Kanban)"],
-    },
-  ];
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "skills.frontend": Layout,
+  "skills.frameworks": Boxes,
+  "skills.ai": BrainCircuit,
+  "skills.design": Palette,
+  "skills.tools": Wrench,
+  "skills.other": Sparkles,
+};
 
+export function SkillsSection({ t }: { t: Translator }) {
   return (
     <section
       id="skills"
@@ -86,13 +41,18 @@ export function SkillsSection({ t }: { t: Translator }) {
           data-ui="skills-matrix"
           className="grid grid-cols-1 gap-space-md sm:grid-cols-2 lg:grid-cols-3"
         >
-          {categories.map(({ key, icon, skills }) => (
-            <SkillCard key={key} title={t(key)} icon={icon} skills={skills} />
+          {SKILL_CATEGORIES.map(({ key, items }) => (
+            <SkillCard
+              key={key}
+              title={t(key)}
+              icon={CATEGORY_ICONS[key]}
+              skills={items}
+            />
           ))}
         </div>
 
         <div className="mt-space-md">
-          <h3 className="mb-space-md text-headline-sm text-muted-foreground">
+          <h3 className="mb-space-md font-serif text-xl italic text-foreground">
             {t("skills.stack")}
           </h3>
           <div className="flex flex-wrap gap-space-sm md:gap-space-md">

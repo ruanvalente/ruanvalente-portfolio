@@ -1,18 +1,21 @@
 "use client";
-import { Moon, Sun, Laptop } from "lucide-react";
-import { useTheme } from "next-themes";
+
+import { Monitor, Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/context/language-context";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useLanguage } from "@/context/language-context";
+import { useTheme } from "@/context/theme-context";
+import { isTheme } from "@/lib/theme";
 
 export function ThemeToggle() {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
 
   return (
@@ -21,41 +24,38 @@ export function ThemeToggle() {
         <Button
           variant="outline"
           size="icon"
-          className="relative h-11 w-11 border-border/80"
-          aria-label={t("toggle.theme")}
+          className="h-11 w-11 border-border/80"
+          aria-label={t("theme.select")}
         >
-          <Sun
-            aria-hidden="true"
-            className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:rotate-90 dark:scale-0"
-          />
-          <Moon
-            aria-hidden="true"
-            className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100"
-          />
+          {theme === "system" ? (
+            <Monitor aria-hidden="true" />
+          ) : theme === "light" ? (
+            <Sun aria-hidden="true" />
+          ) : (
+            <Moon aria-hidden="true" />
+          )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem
-          onClick={() => setTheme("light")}
-          className="flex items-center gap-2"
+      <DropdownMenuContent align="end" data-theme-menu>
+        <DropdownMenuRadioGroup
+          aria-label={t("theme.select")}
+          value={theme}
+          onValueChange={(value) => {
+            if (isTheme(value)) {
+              setTheme(value);
+            }
+          }}
         >
-          <Sun className="h-4 w-4" aria-hidden="true" />
-          <span>{t("theme.light")}</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => setTheme("dark")}
-          className="flex items-center gap-2"
-        >
-          <Moon className="h-4 w-4" aria-hidden="true" />
-          <span>{t("theme.dark")}</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => setTheme("system")}
-          className="flex items-center gap-2"
-        >
-          <Laptop className="h-4 w-4" aria-hidden="true" />
-          <span>{t("theme.system")}</span>
-        </DropdownMenuItem>
+          <DropdownMenuRadioItem value="system">
+            {t("theme.system")}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="light">
+            {t("theme.light")}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark">
+            {t("theme.dark")}
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );
