@@ -104,41 +104,18 @@ describe("issue #27 footer", () => {
     );
   });
 
-  it("renders the 6 navigation links with journal as an external link", () => {
+  it("keeps footer navigation out of the simplified footer", () => {
     renderWithLanguage(<Footer />);
-    for (const label of [
-      "projects",
-      "experience",
-      "skills",
-      "about",
-      "contact",
-    ]) {
-      expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
-    }
-    const journal = screen.getByRole("link", { name: "journal" });
-    expect(journal).toHaveAttribute("href", "https://github.com/ruanvalente");
-    expect(journal).toHaveAttribute("target", "_blank");
-    expect(journal).toHaveAttribute("rel", "noopener");
-  });
-
-  it("renders 4 round social buttons including Instagram, plus copyright", () => {
-    renderWithLanguage(<Footer />);
-    expect(
-      screen.getByRole("link", { name: "GitHub — ruanvalente" })
-    ).toHaveAttribute("href", "https://github.com/ruanvalente");
-    expect(
-      screen.getByRole("link", { name: "Live portfolio" })
-    ).toHaveAttribute("href", "https://ruanvalente-portfolio.vercel.app");
-    expect(
-      screen.getByRole("link", { name: "Email Ruan Valente" })
-    ).toHaveAttribute("href", "mailto:contato.ruanvalente@gmail.com");
-    expect(
-      screen.getByRole("link", { name: "Instagram — ruanvalente96" })
-    ).toHaveAttribute("href", "https://www.instagram.com/ruanvalente96");
-    expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Footer" })).toBeNull();
     expect(
       screen.getByRole("link", { name: /Back to top/ })
     ).toBeInTheDocument();
+  });
+
+  it("renders copyright without footer social links", () => {
+    renderWithLanguage(<Footer />);
+    expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument();
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });
 
