@@ -1,4 +1,4 @@
-import { SectionHeader } from "./section-header";
+import { SectionHeader, SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
 
 const FOCUS_ITEMS = [
@@ -15,8 +15,12 @@ export function PrinciplesSection({ t }: { t: Translator }) {
     <section id="principles" className="section scroll-mt-16 py-20 lg:py-24">
       <div className="wrap">
         <SectionHeader
-          title={t("about.focus.title")}
-          accent
+          title={
+            <SectionTitle
+              sans={t("about.focus.titleSans")}
+              serif={t("about.focus.titleSerif")}
+            />
+          }
           align="left"
           className="mb-space-lg"
         />

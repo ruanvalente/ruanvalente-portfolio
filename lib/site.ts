@@ -5,3 +5,5 @@ export const SITE_NAME = "Ruan Valente Portfolio";
 export const SITE_AUTHOR = "Ruan Valente";
 
 export const SITE_EMAIL = "contato.ruanvalente@gmail.com";
+
+export const INSTAGRAM_URL = "https://www.instagram.com/ruanvalente96";

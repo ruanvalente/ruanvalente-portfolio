@@ -1,14 +1,15 @@
-import { Github, Linkedin, Mail } from "lucide-react";
-import { SectionHeader } from "./section-header";
+import { Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { SectionHeader, SectionTitle } from "./section-header";
 import { ContactForm } from "./contact-form";
 import { CopyEmailButton } from "./copy-email-button";
-import { SITE_EMAIL } from "@/lib/site";
+import { INSTAGRAM_URL, SITE_EMAIL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
 
 type ContactChannel = {
   label: string;
   value: string;
   href: string;
+  ariaLabel?: string;
   icon: React.ReactNode;
 };
 
@@ -26,6 +27,13 @@ export function ContactSection({ t }: { t: Translator }) {
       href: "https://github.com/ruanvalente",
       icon: <Github size={24} aria-hidden="true" />,
     },
+    {
+      label: t("contact.instagram"),
+      value: "instagram.com/ruanvalente96",
+      href: INSTAGRAM_URL,
+      ariaLabel: "Instagram — ruanvalente96",
+      icon: <Instagram size={24} aria-hidden="true" />,
+    },
   ];
 
   return (
@@ -33,8 +41,12 @@ export function ContactSection({ t }: { t: Translator }) {
       <div className="wrap">
         <SectionHeader
           eyebrow={t("contact.eyebrow")}
-          title={t("contact.title")}
-          accent
+          title={
+            <SectionTitle
+              sans={t("contact.titleSans")}
+              serif={t("contact.titleSerif")}
+            />
+          }
           align="left"
           subtitle={`${t("contact.subtitle")} ${t("contact.subtitle2")}`}
         />
@@ -67,6 +79,7 @@ export function ContactSection({ t }: { t: Translator }) {
                   href={channel.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={channel.ariaLabel}
                   className="group flex min-h-14 items-center gap-space-md border-b border-border/60 transition-colors hover:border-primary"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center text-primary">

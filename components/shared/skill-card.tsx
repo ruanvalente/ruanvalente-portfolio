@@ -1,40 +1,32 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { LucideIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export function SkillCard({
   title,
+  description,
   skills,
-  icon: Icon,
 }: {
   title: string;
+  description: string;
   skills: string[];
-  icon?: LucideIcon;
 }) {
   return (
-    <Card className="h-full border border-border/80 bg-card shadow-sm transition-shadow hover:shadow-[0_10px_30px_-10px_rgba(24,24,27,0.05),0_4px_6px_-2px_rgba(24,24,27,0.02)]">
-      <CardHeader className="p-space-md">
-        {Icon ? (
-          <span className="flex h-10 w-10 items-center justify-center rounded-md bg-muted text-primary">
-            <Icon size={20} aria-hidden="true" />
-          </span>
-        ) : null}
-        <CardTitle className="text-headline-sm font-semibold text-primary">
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-space-md pt-0">
-        <ul className="space-y-space-xs text-body-sm text-muted-foreground">
-          {skills.map((skill) => (
-            <li key={skill} className="flex items-center gap-space-sm">
-              <span
-                aria-hidden="true"
-                className="h-1 w-1 shrink-0 rounded-full bg-primary/50"
-              />
+    <article className="rounded-[18px] border border-border/80 bg-card p-5">
+      <h3 className="text-[0.98rem] font-bold text-foreground">{title}</h3>
+      <p className="mt-space-xs text-body-sm text-muted-foreground">
+        {description}
+      </p>
+      <ul className="mt-space-md flex flex-wrap gap-space-xs">
+        {skills.map((skill) => (
+          <li key={skill}>
+            <Badge
+              variant="outline"
+              className="rounded-full border-border/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground"
+            >
               {skill}
-            </li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+            </Badge>
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }

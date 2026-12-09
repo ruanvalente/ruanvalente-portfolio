@@ -17,25 +17,37 @@ function renderWithLanguage(ui: React.ReactElement, lang: Language = "en") {
 
 describe("CtaSection", () => {
   it("renders the prototype title in en", () => {
-    render(<CtaSection t={createTranslator("en")} />);
+    renderWithLanguage(<CtaSection t={createTranslator("en")} />);
     expect(
-      screen.getByRole("heading", { name: "That wasn't everything yet" })
+      screen.getByRole("heading", {
+        name: "Let's build something amazing together",
+      })
     ).toBeInTheDocument();
   });
 
   it("renders the prototype title in pt-BR", () => {
-    render(<CtaSection t={createTranslator("pt-BR")} />);
+    renderWithLanguage(<CtaSection t={createTranslator("pt-BR")} />, "pt-BR");
     expect(
-      screen.getByRole("heading", { name: "Isso ainda não é tudo" })
+      screen.getByRole("heading", {
+        name: "Vamos construir algo incrível juntos",
+      })
     ).toBeInTheDocument();
   });
 
-  it("links the primary button to #contact and the secondary to mailto", () => {
-    render(<CtaSection t={createTranslator("en")} />);
-    expect(screen.getByRole("link", { name: "Get in touch" })).toHaveAttribute(
+  it("renders the prototype subtitle and the three actions in a column", () => {
+    renderWithLanguage(<CtaSection t={createTranslator("en")} />);
+    expect(
+      screen.getByText(
+        "Belém-PA, Brazil · Feel free to reach out — frontend, design systems and accessibility are where I can help most."
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "More about me" })).toHaveAttribute(
       "href",
-      "#contact"
+      "#about"
     );
+    expect(
+      screen.getByRole("button", { name: "Copy my email" })
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: SITE_EMAIL })).toHaveAttribute(
       "href",
       `mailto:${SITE_EMAIL}`
@@ -44,9 +56,11 @@ describe("CtaSection", () => {
 });
 
 describe("Footer", () => {
-  it("renders a compact footer without a giant author name", () => {
+  it("renders the giant author name and the copyright", () => {
     const { container } = renderWithLanguage(<Footer />);
-    expect(container.querySelector("p[aria-hidden='true']")).toBeNull();
+    expect(container.querySelector("footer p")).toHaveTextContent(
+      "Ruan Valente"
+    );
     expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument();
   });
 });
