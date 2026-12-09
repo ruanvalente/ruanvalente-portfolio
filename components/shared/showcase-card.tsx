@@ -7,11 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { ShowcaseMock } from "./showcase-mocks";
 import type { ShowcaseItem } from "@/constants/config";
 import { useLanguage } from "@/context/language-context";
-
-export function repoName(href: string) {
-  if (!URL.canParse(href)) return href;
-  return new URL(href).pathname.split("/").filter(Boolean).pop() ?? href;
-}
+import { repoName } from "@/lib/repo-name";
 
 export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
   const { t } = useLanguage();

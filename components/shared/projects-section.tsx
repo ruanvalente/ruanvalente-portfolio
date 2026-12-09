@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader, SectionTitle } from "./section-header";
-import { repoName } from "./showcase-card";
+import { repoName } from "@/lib/repo-name";
 import { PROJECT_LIST } from "@/constants/config";
 import type { Translator } from "@/lib/i18n";
 
