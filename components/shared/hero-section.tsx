@@ -1,8 +1,15 @@
-import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  type LucideIcon,
+} from "lucide-react";
 import Image from "next/image";
 
 import { buttonVariants } from "@/components/ui/button";
-import { SITE_AUTHOR } from "@/lib/site";
+import { INSTAGRAM_URL, SITE_AUTHOR, SITE_URL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
 
 const SOCIAL_LINKS: {
@@ -28,6 +35,18 @@ const SOCIAL_LINKS: {
     href: "mailto:contato.ruanvalente@gmail.com",
     icon: Mail,
     external: false,
+  },
+  {
+    label: "Instagram",
+    href: INSTAGRAM_URL,
+    icon: Instagram,
+    external: true,
+  },
+  {
+    label: "Live portfolio",
+    href: SITE_URL,
+    icon: ArrowUpRight,
+    external: true,
   },
 ];
 
