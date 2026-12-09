@@ -115,7 +115,7 @@ describe("check-first-load-budget CLI", () => {
       runScript([logPath])
     );
     expect(result.code).toBe(1);
-    expect(result.stderr).toContain("over the 170 kB budget");
+    expect(result.stderr).toContain("over the 165 kB budget");
   });
 
   it("fails loudly when the route table is absent", () => {

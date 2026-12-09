@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const BUDGET_KB = 170;
+export const BUDGET_KB = 165;
 
 const ROUTE_LINE =
   /^\s*[├┌└]\s*[○ƒ]\s+\/\s+[\d.]+\s*(?:B|kB|MB)\s+([\d.]+)\s*(B|kB|MB)\s*$/;
