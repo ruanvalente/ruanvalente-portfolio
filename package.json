@@ -15,7 +15,8 @@
     "format:check": "prettier --check app components constants context lib test types",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "budget": "bun run build 2>&1 | tee /tmp/next-build.log && node scripts/check-first-load-budget.mjs /tmp/next-build.log"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",
