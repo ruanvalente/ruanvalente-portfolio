@@ -2,7 +2,7 @@ import type React from "react";
 import { Check, Circle, Search, Star, Upload } from "lucide-react";
 
 import type { ShowcaseItem } from "@/constants/config";
-import type { Translator } from "@/lib/i18n";
+import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
 
 function Phone({
@@ -23,7 +23,8 @@ function Phone({
   );
 }
 
-function VeroprecoMock({ t }: { t: Translator }) {
+function VeroprecoMock() {
+  const { t } = useLanguage();
   const conditions = [
     t("showcase.mock.used"),
     t("showcase.mock.new"),
@@ -71,7 +72,8 @@ function VeroprecoMock({ t }: { t: Translator }) {
   );
 }
 
-function NinhoMock({ t }: { t: Translator }) {
+function NinhoMock() {
+  const { t } = useLanguage();
   const pairIcons = [Circle, Star, Circle, Star];
 
   return (
@@ -118,7 +120,8 @@ const GLUCOSE_POINTS: [number, number][] = [
   [98, 12],
 ];
 
-function DiabemMock({ t }: { t: Translator }) {
+function DiabemMock() {
+  const { t } = useLanguage();
   const timeline = [
     t("showcase.mock.diabem.meal"),
     t("showcase.mock.diabem.medication"),
@@ -161,7 +164,8 @@ function DiabemMock({ t }: { t: Translator }) {
   );
 }
 
-function DiabemAppMock({ t }: { t: Translator }) {
+function DiabemAppMock() {
+  const { t } = useLanguage();
   const timeline = [
     t("showcase.mock.diabem.glucose"),
     t("showcase.mock.diabem.meal"),
@@ -209,7 +213,8 @@ const COMPRESSOR_BARS: { format: string; width: number }[] = [
   { format: "WebP", width: 45 },
 ];
 
-function CompressorMock({ t }: { t: Translator }) {
+function CompressorMock() {
+  const { t } = useLanguage();
   return (
     <div className="w-full max-w-md">
       <div className="flex items-center gap-4">
@@ -248,16 +253,10 @@ function CompressorMock({ t }: { t: Translator }) {
   );
 }
 
-export function ShowcaseMock({
-  mock,
-  t,
-}: {
-  mock: ShowcaseItem["mock"];
-  t: Translator;
-}) {
-  if (mock === "veropreco") return <VeroprecoMock t={t} />;
-  if (mock === "ninho") return <NinhoMock t={t} />;
-  if (mock === "diabem") return <DiabemMock t={t} />;
-  if (mock === "diabem-app") return <DiabemAppMock t={t} />;
-  return <CompressorMock t={t} />;
+export function ShowcaseMock({ mock }: { mock: ShowcaseItem["mock"] }) {
+  if (mock === "veropreco") return <VeroprecoMock />;
+  if (mock === "ninho") return <NinhoMock />;
+  if (mock === "diabem") return <DiabemMock />;
+  if (mock === "diabem-app") return <DiabemAppMock />;
+  return <CompressorMock />;
 }

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ProjectsSection } from "@/components/shared/projects-section";
-import { repoName } from "@/components/shared/showcase-card";
+import { repoName } from "@/lib/repo-name";
 import { PROJECT_LIST } from "@/constants/config";
 import { createTranslator } from "@/lib/i18n";
 import type { Language } from "@/types";

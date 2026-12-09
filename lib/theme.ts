@@ -8,6 +8,18 @@ export const THEME_COLORS: Record<ResolvedTheme, string> = {
   light: "#faf8f5",
 };
 
+export function getThemeColorMetas(
+  theme: Theme
+): string | Array<{ media: string; color: string }> {
+  if (theme === "system") {
+    return [
+      { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+      { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+    ];
+  }
+  return THEME_COLORS[theme];
+}
+
 export function getTheme(value?: string): Theme {
   return isTheme(value) ? value : "system";
 }

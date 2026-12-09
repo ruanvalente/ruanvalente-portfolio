@@ -9,14 +9,14 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 
-import { TRANSLATIONS } from "@/constants/translations";
-import { LANGUAGE_COOKIE } from "@/lib/i18n";
+import { createTranslator, LANGUAGE_COOKIE } from "@/lib/i18n";
 import type { Language } from "@/types";
+import type { Translator } from "@/lib/i18n";
 
 type LanguageContextType = {
   language: Language;
   setLanguage: (language: Language) => void;
-  t: (key: string) => string;
+  t: Translator;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
@@ -48,13 +48,7 @@ export function LanguageProvider({
     router.refresh();
   };
 
-  const t = (key: string): string => {
-    return (
-      TRANSLATIONS[language][
-        key as keyof (typeof TRANSLATIONS)[typeof language]
-      ] || key
-    );
-  };
+  const t = createTranslator(language);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

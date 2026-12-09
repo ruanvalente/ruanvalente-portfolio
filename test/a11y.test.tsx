@@ -68,7 +68,7 @@ describe("axe accessibility audit", () => {
   });
 
   it("experience section has no accessibility violations", async () => {
-    const { container } = render(wrap(<ExperiencesSection t={t} />));
+    const { container } = render(wrap(<ExperiencesSection t={t} lang="en" />));
     expect(await axe(container)).toHaveNoViolations();
   });
 

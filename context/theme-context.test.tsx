@@ -72,6 +72,35 @@ describe("theme preference", () => {
     );
   });
 
+  it("switches to dark with a single meta, then back to system with two media metas", async () => {
+    const user = userEvent.setup();
+    renderWithTheme();
+
+    await user.click(screen.getByRole("button", { name: "Choose theme" }));
+    await user.click(screen.getByRole("menuitemradio", { name: "Dark" }));
+
+    const darkMetas = document.querySelectorAll('meta[name="theme-color"]');
+    expect(darkMetas).toHaveLength(1);
+    expect(darkMetas[0]).toHaveAttribute("content", "#101010");
+    expect(darkMetas[0]).not.toHaveAttribute("media");
+
+    await user.click(screen.getByRole("button", { name: "Choose theme" }));
+    await user.click(screen.getByRole("menuitemradio", { name: "System" }));
+
+    const systemMetas = document.querySelectorAll('meta[name="theme-color"]');
+    expect(systemMetas).toHaveLength(2);
+    expect(systemMetas[0]).toHaveAttribute(
+      "media",
+      "(prefers-color-scheme: light)"
+    );
+    expect(systemMetas[0]).toHaveAttribute("content", "#faf8f5");
+    expect(systemMetas[1]).toHaveAttribute(
+      "media",
+      "(prefers-color-scheme: dark)"
+    );
+    expect(systemMetas[1]).toHaveAttribute("content", "#101010");
+  });
+
   it("translates all theme choices", async () => {
     const user = userEvent.setup();
     renderWithTheme("pt-BR");

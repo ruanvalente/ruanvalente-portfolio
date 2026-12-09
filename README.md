@@ -70,6 +70,15 @@ bun run dev
 └── routes/           # (removed) route/section registry
 ```
 
+## Conventions
+
+### Translations (`t`)
+
+- Client components get `t` from `useLanguage()` (`@/context/language-context`), as `Header` and `Footer` do.
+- Server components receive `t` as a prop only for their own strings; they never pass `t` down just to pass it on.
+- `ShowcaseCard` and the showcase mocks are client components: the card has `"use client"` and reads `t` via `useLanguage()`; the mocks are client by import from the card, so they also read `t` via `useLanguage()` instead of receiving it as a prop.
+- `t={t}` appears only in `app/page.tsx` in production code, which passes the server translator to the (server) sections.
+
 ## 📄 License
 
 This project is licensed under the MIT License.

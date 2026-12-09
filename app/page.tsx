@@ -35,7 +35,7 @@ export default async function Home() {
         <AboutSection t={t} />
       </SectionReveal>
       <SectionReveal>
-        <ExperiencesSection t={t} />
+        <ExperiencesSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
         <SkillsSection t={t} />

@@ -12,7 +12,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
 import { getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
 import { ThemeProvider } from "@/context/theme-context";
-import { getTheme, THEME_COLORS, THEME_COOKIE } from "@/lib/theme";
+import { getTheme, getThemeColorMetas, THEME_COOKIE } from "@/lib/theme";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const fontSans = Archivo({
@@ -44,19 +44,7 @@ export async function generateViewport(): Promise<Viewport> {
   return {
     width: "device-width",
     initialScale: 1,
-    themeColor:
-      theme === "system"
-        ? [
-            {
-              media: "(prefers-color-scheme: light)",
-              color: THEME_COLORS.light,
-            },
-            {
-              media: "(prefers-color-scheme: dark)",
-              color: THEME_COLORS.dark,
-            },
-          ]
-        : THEME_COLORS[theme],
+    themeColor: getThemeColorMetas(theme),
   };
 }
 

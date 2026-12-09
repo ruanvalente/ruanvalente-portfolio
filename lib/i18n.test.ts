@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { TRANSLATIONS } from "@/constants/translations";
-import { createTranslator, getLanguage, translate } from "@/lib/i18n";
+import {
+  createTranslator,
+  getLanguage,
+  hasTranslation,
+  translate,
+} from "@/lib/i18n";
 
 describe("translation key parity", () => {
   it("has the same keys in en and pt-BR", () => {
@@ -43,5 +48,17 @@ describe("createTranslator", () => {
     const t = createTranslator("pt-BR");
     expect(t("skills.titleSans")).toBe("Habilidades para times de");
     expect(t("skills.titleSerif")).toBe("produto");
+  });
+});
+
+describe("hasTranslation", () => {
+  it("returns true for an existing key", () => {
+    expect(hasTranslation("en", "hero.hello")).toBe(true);
+    expect(hasTranslation("pt-BR", "hero.hello")).toBe(true);
+  });
+
+  it("returns false for inherited properties", () => {
+    expect(hasTranslation("en", "toString")).toBe(false);
+    expect(hasTranslation("en", "constructor")).toBe(false);
   });
 });
