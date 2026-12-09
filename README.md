@@ -54,6 +54,7 @@ bun run dev
 - `bun run format:check` - Checks formatting with Prettier
 - `bun run typecheck` - Runs TypeScript without emitting files
 - `bun run test` - Runs Vitest
+- `bun run budget` - Builds and fails if the First Load JS of `/` exceeds the 165 kB budget (enforced by `scripts/check-first-load-budget.mjs`, also run in CI after the build)
 
 ## 📂 Project Structure
 

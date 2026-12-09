@@ -6,6 +6,7 @@ import { Archivo, Playfair_Display, JetBrains_Mono } from "next/font/google";
 
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
+import { MotionProvider } from "@/components/shared/motion-provider";
 
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
@@ -31,8 +32,8 @@ const fontMono = JetBrains_Mono({
 const fontSerif = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-serif",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700", "800"],
+  style: ["italic"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -193,8 +194,10 @@ export default async function RootLayout({
         />
         <ThemeProvider initialTheme={theme}>
           <LanguageProvider initialLanguage={lang}>
-            <Header />
-            {children}
+            <MotionProvider>
+              <Header />
+              {children}
+            </MotionProvider>
             <Footer />
           </LanguageProvider>
         </ThemeProvider>

@@ -6,13 +6,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import {
-  AnimatePresence,
-  domAnimation,
-  LazyMotion,
-  m,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
@@ -206,35 +200,33 @@ export function Header() {
         inert={!menuOpen}
         className="absolute inset-x-0 top-full wide:hidden"
       >
-        <LazyMotion features={domAnimation}>
-          <AnimatePresence initial={false}>
-            {menuOpen ? (
-              <m.div
-                key="mobile-menu-panel"
-                initial={{ height: 0, opacity: 0, y: -4 }}
-                animate={{ height: "auto", opacity: 1, y: 0 }}
-                exit={{ height: 0, opacity: 0, y: -4 }}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : { duration: 0.18, ease: "easeOut" }
-                }
-                className="overflow-hidden border-b border-border/60 bg-surface-dim"
-              >
-                <div className="wrap py-space-md">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <ThemeToggle />
-                    <LanguageToggle />
-                    {resumeLink}
-                  </div>
-                  <nav aria-label={t("nav.mobile")}>
-                    <NavList mobile onNavigate={handleMobileNavigate} />
-                  </nav>
+        <AnimatePresence initial={false}>
+          {menuOpen ? (
+            <m.div
+              key="mobile-menu-panel"
+              initial={{ height: 0, opacity: 0, y: -4 }}
+              animate={{ height: "auto", opacity: 1, y: 0 }}
+              exit={{ height: 0, opacity: 0, y: -4 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.18, ease: "easeOut" }
+              }
+              className="overflow-hidden border-b border-border/60 bg-surface-dim"
+            >
+              <div className="wrap py-space-md">
+                <div className="flex flex-wrap items-center gap-3">
+                  <ThemeToggle />
+                  <LanguageToggle />
+                  {resumeLink}
                 </div>
-              </m.div>
-            ) : null}
-          </AnimatePresence>
-        </LazyMotion>
+                <nav aria-label={t("nav.mobile")}>
+                  <NavList mobile onNavigate={handleMobileNavigate} />
+                </nav>
+              </div>
+            </m.div>
+          ) : null}
+        </AnimatePresence>
       </div>
     </header>
   );
