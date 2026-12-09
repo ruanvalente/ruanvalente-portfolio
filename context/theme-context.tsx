@@ -8,12 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-import {
-  THEME_COLORS,
-  THEME_COOKIE,
-  type ResolvedTheme,
-  type Theme,
-} from "@/lib/theme";
+import { getThemeColorMetas, THEME_COOKIE, type Theme } from "@/lib/theme";
 
 type ThemeContextType = {
   theme: Theme;
@@ -22,54 +17,41 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const SYSTEM_THEME_COLORS: Array<{
-  media: string;
-  color: string;
-}> = [
-  { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
-  { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
-];
-
 function syncThemeColor(theme: Theme) {
   const existing = Array.from(
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
   );
+  const themeColors = getThemeColorMetas(theme);
+  const entries: Array<{ media?: string; color: string }> =
+    typeof themeColors === "string" ? [{ color: themeColors }] : themeColors;
+  const retained = new Set<HTMLMetaElement>();
 
-  if (theme === "system") {
-    const retained = new Set<HTMLMetaElement>();
+  for (const entry of entries) {
+    let meta = existing.find(
+      (candidate) => candidate.getAttribute("media") === (entry.media ?? null)
+    );
 
-    for (const themeColor of SYSTEM_THEME_COLORS) {
-      let meta = existing.find(
-        (candidate) => candidate.getAttribute("media") === themeColor.media
-      );
-
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.name = "theme-color";
-        meta.media = themeColor.media;
-        document.head.append(meta);
-      }
-
-      meta.content = themeColor.color;
-      retained.add(meta);
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      document.head.append(meta);
     }
 
-    existing
-      .filter((meta) => !retained.has(meta))
-      .forEach((meta) => meta.remove());
-    return;
+    if (entry.media) {
+      // setAttribute: HTMLMetaElement has no `media` IDL attribute, so
+      // assigning meta.media would only set an expando property.
+      meta.setAttribute("media", entry.media);
+    } else {
+      meta.removeAttribute("media");
+    }
+
+    meta.content = entry.color;
+    retained.add(meta);
   }
 
-  const resolvedTheme: ResolvedTheme = theme;
-  const meta = existing[0] ?? document.createElement("meta");
-  meta.removeAttribute("media");
-  meta.content = THEME_COLORS[resolvedTheme];
-
-  if (!meta.isConnected) {
-    document.head.append(meta);
-  }
-
-  existing.slice(1).forEach((extra) => extra.remove());
+  existing
+    .filter((meta) => !retained.has(meta))
+    .forEach((meta) => meta.remove());
 }
 
 function applyTheme(theme: Theme) {

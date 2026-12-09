@@ -13,6 +13,14 @@ export function translate(lang: Language, key: string): string {
   );
 }
 
+export function hasTranslation(lang: Language, key: string): boolean {
+  return Object.hasOwn(TRANSLATIONS[lang], key);
+}
+
+// Convention: client components read `t` via useLanguage()
+// (@/context/language-context); server components receive `t` as a prop
+// only for their own strings and never pass it through.
+// See "Conventions" in README.md.
 export type Translator = (key: string) => string;
 
 export function createTranslator(lang: Language): Translator {

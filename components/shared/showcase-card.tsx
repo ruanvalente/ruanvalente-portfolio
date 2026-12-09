@@ -1,23 +1,20 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ShowcaseMock } from "./showcase-mocks";
 import type { ShowcaseItem } from "@/constants/config";
-import type { Translator } from "@/lib/i18n";
+import { useLanguage } from "@/context/language-context";
 
 export function repoName(href: string) {
   if (!URL.canParse(href)) return href;
   return new URL(href).pathname.split("/").filter(Boolean).pop() ?? href;
 }
 
-export function ShowcaseCard({
-  item,
-  t,
-}: {
-  item: ShowcaseItem;
-  t: Translator;
-}) {
+export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
+  const { t } = useLanguage();
   return (
     <article className="grid gap-space-md overflow-hidden rounded-card border border-border/80 bg-card p-space-md shadow-sm lg:grid-cols-[minmax(280px,340px)_1fr] lg:p-space-lg">
       <div className="order-2 flex flex-col lg:order-1">
@@ -70,7 +67,7 @@ export function ShowcaseCard({
           aria-hidden="true"
           className="flex min-h-60 items-center justify-center p-4 sm:p-6 max-sm:pb-16"
         >
-          <ShowcaseMock mock={item.mock} t={t} />
+          <ShowcaseMock mock={item.mock} />
         </div>
         {item.links ? (
           <a

@@ -1,40 +1,52 @@
 import { EXPERIENCES } from "@/constants/config";
 import { ExperienceCard } from "./experience-card";
 import { SectionTitle } from "./section-header";
-import type { Translator } from "@/lib/i18n";
+import { hasTranslation, translate, type Translator } from "@/lib/i18n";
+import type { Language } from "@/types";
 
-function getTranslatedExperience(index: number, t: Translator) {
-  const fields = ["title", "company", "period", "description"];
-  const translations = fields.map((field) =>
-    t(`experience.job${index}.${field}`)
-  );
+const EXPERIENCE_FIELDS = [
+  "title",
+  "company",
+  "period",
+  "description",
+] as const;
 
-  const isValid = translations.every(
-    (value, i) => value !== `experience.job${index}.${fields[i]}`
-  );
-
-  if (!isValid) return null;
+function getTranslatedExperience(index: number, t: Translator, lang: Language) {
+  const otherLang: Language = lang === "pt-BR" ? "en" : "pt-BR";
+  const translations = EXPERIENCE_FIELDS.map((field) => {
+    const key = `experience.job${index}.${field}`;
+    if (hasTranslation(lang, key)) return t(key);
+    if (hasTranslation(otherLang, key)) return translate(otherLang, key);
+    return EXPERIENCES[index][field];
+  });
 
   const [title, company, period, description] = translations;
 
   return { title, company, period, description };
 }
 
-export function ExperiencesSection({ t }: { t: Translator }) {
-  const items = EXPERIENCES.flatMap((experience, index) => {
-    const translated = getTranslatedExperience(index, t);
-    if (!translated) return [];
+function chunk<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    rows.push(items.slice(i, i + size));
+  }
+  return rows;
+}
 
-    return [
-      {
-        ...translated,
-        technologies: experience.technologies,
-        index,
-      },
-    ];
-  });
+export function ExperiencesSection({
+  t,
+  lang,
+}: {
+  t: Translator;
+  lang: Language;
+}) {
+  const items = EXPERIENCES.map((experience, index) => ({
+    ...getTranslatedExperience(index, t, lang),
+    technologies: experience.technologies,
+    index,
+  }));
 
-  const rows = [items.slice(0, 2), items.slice(2)];
+  const rows = chunk(items, 2);
 
   return (
     <section

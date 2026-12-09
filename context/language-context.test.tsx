@@ -17,6 +17,7 @@ function Probe() {
     <div>
       <span data-testid="lang">{language}</span>
       <span data-testid="hello">{t("hero.hello")}</span>
+      <span data-testid="missing">{t("missing.key")}</span>
       <button onClick={() => setLanguage("pt-BR")}>to pt-BR</button>
       <button onClick={() => setLanguage("en")}>to en</button>
     </div>
@@ -47,6 +48,11 @@ describe("LanguageProvider", () => {
   it("translates keys for the active language", () => {
     renderWithLanguage("en");
     expect(screen.getByTestId("hello")).toHaveTextContent("Hello, I'm");
+  });
+
+  it("returns the key itself for a missing translation", () => {
+    renderWithLanguage("en");
+    expect(screen.getByTestId("missing")).toHaveTextContent("missing.key");
   });
 
   it("persists the preference in cookie and localStorage, then refreshes", async () => {

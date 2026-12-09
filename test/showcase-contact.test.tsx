@@ -10,11 +10,14 @@ import type { ShowcaseItem } from "@/constants/config";
 import { LanguageProvider } from "@/context/language-context";
 import { SITE_EMAIL } from "@/lib/site";
 import { createTranslator } from "@/lib/i18n";
+import type { Language } from "@/types";
 
 const t = createTranslator("en");
 
-function renderWithLanguage(ui: React.ReactElement) {
-  return render(<LanguageProvider initialLanguage="en">{ui}</LanguageProvider>);
+function renderWithLanguage(ui: React.ReactElement, lang: Language = "en") {
+  return render(
+    <LanguageProvider initialLanguage={lang}>{ui}</LanguageProvider>
+  );
 }
 
 const originalExecCommand = document.execCommand;
@@ -36,7 +39,7 @@ afterEach(() => {
 
 describe("ShowcaseSection", () => {
   it("renders the Ninho card without an external link", () => {
-    const { container } = render(<ShowcaseSection t={t} />);
+    const { container } = renderWithLanguage(<ShowcaseSection t={t} />);
     expect(screen.getByText("Repository not public yet")).toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /Ninho/ })
@@ -45,7 +48,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("renders a white View Project pill on every visual with a real link", () => {
-    render(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} />);
     const pills = screen.getAllByRole("link", {
       name: /— View Project$/,
     });
@@ -69,7 +72,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("renders one mock per showcase item", () => {
-    render(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} />);
     expect(screen.getByText("Search the marketplace")).toBeInTheDocument();
     expect(screen.getAllByText("R$ --")).toHaveLength(4);
     expect(screen.getByText("Routines")).toBeInTheDocument();
@@ -80,7 +83,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("links Ver-o-Preço to its real GitHub repository", () => {
-    render(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} />);
     expect(
       screen.getByRole("link", {
         name: "Ver-o-Preço Marketplace — ver-o-preco-marketplace",
@@ -92,7 +95,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("links DiaBem and DiaBemApp to their own real repositories", () => {
-    render(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} />);
     expect(
       screen.getByRole("link", { name: "DiaBem — diabem" })
     ).toHaveAttribute("href", "https://github.com/ruanvalente/diabem");
@@ -102,7 +105,10 @@ describe("ShowcaseSection", () => {
   });
 
   it("translates DiaBemApp copy and mock into pt-BR", () => {
-    render(<ShowcaseSection t={createTranslator("pt-BR")} />);
+    renderWithLanguage(
+      <ShowcaseSection t={createTranslator("pt-BR")} />,
+      "pt-BR"
+    );
 
     expect(
       screen.getByText(/Aplicativo iOS\/iPadOS para acompanhar a rotina/)
@@ -119,7 +125,7 @@ describe("ShowcaseSection", () => {
       links: [{ href: "not a url" }],
       mock: "veropreco",
     };
-    render(<ShowcaseCard item={item} t={t} />);
+    renderWithLanguage(<ShowcaseCard item={item} />);
     expect(
       screen.getByRole("link", {
         name: "Ver-o-Preço Marketplace — not a url",
