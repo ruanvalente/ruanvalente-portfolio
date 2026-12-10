@@ -1,0 +1,24 @@
+# Dependabot supports the text-based bun.lock, not the legacy binary bun.lockb.
+# After merge, verify that a Bun version-update PR changes bun.lock.
+version: 2
+updates:
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Belem"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Belem"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"

@@ -79,6 +79,11 @@ bun run dev
 - `ShowcaseCard` and the showcase mocks are client components: the card has `"use client"` and reads `t` via `useLanguage()`; the mocks are client by import from the card, so they also read `t` via `useLanguage()` instead of receiving it as a prop.
 - `t={t}` appears only in `app/page.tsx` in production code, which passes the server translator to the (server) sections.
 
+### Icons
+
+- Use Lucide (`lucide-react`) for UI icons.
+- `react-icons/si` is used ONLY for brand icons in `TechBadge` (`components/shared/techbadge.tsx`): 9 `Si*` icons (HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue.js, Angular, Node.js) with no Lucide equivalent. Do NOT remove `react-icons` — it exists for those brand icons only.
+
 ## 📄 License
 
 This project is licensed under the MIT License.

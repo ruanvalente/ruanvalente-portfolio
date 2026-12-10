@@ -1,3 +1,5 @@
+// Icon rule: Lucide for UI icons; `react-icons/si` only for brand icons here
+// (9 Si* icons with no Lucide equivalent). Do NOT remove react-icons.
 import {
   SiAngular,
   SiCss,
