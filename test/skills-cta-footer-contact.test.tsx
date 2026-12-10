@@ -36,7 +36,7 @@ const DESCRIPTIONS_PT = [
   "Performance, SEO, código limpo e trabalho ágil.",
 ];
 
-describe("issue #27 skills section", () => {
+describe("skills section", () => {
   it.each([
     [
       "en",
@@ -91,7 +91,7 @@ describe("issue #27 skills section", () => {
   });
 });
 
-describe("issue #27 footer", () => {
+describe("footer", () => {
   it("renders the giant name with Ruan in serif italic and Valente in bold sans", () => {
     const { container } = renderWithLanguage(<Footer />);
     const giant = container.querySelector("footer p");
@@ -119,7 +119,7 @@ describe("issue #27 footer", () => {
   });
 });
 
-describe("issue #27 CTA copy button", () => {
+describe("CTA copy button", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -175,7 +175,7 @@ describe("issue #27 CTA copy button", () => {
   });
 });
 
-describe("issue #27 CTA triangle pattern", () => {
+describe("CTA triangle pattern", () => {
   it("renders the pattern as the first child of #cta", () => {
     const { container } = renderWithLanguage(
       <CtaSection t={createTranslator("en")} />
@@ -220,7 +220,7 @@ describe("issue #27 CTA triangle pattern", () => {
   });
 });
 
-describe("issue #27 Instagram in contact", () => {
+describe("Instagram in contact", () => {
   it("renders Instagram as the third channel with its aria-label", () => {
     renderWithLanguage(<ContactSection t={createTranslator("en")} />);
     const link = screen.getByRole("link", {

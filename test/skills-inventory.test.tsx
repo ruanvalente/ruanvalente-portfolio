@@ -66,7 +66,7 @@ const EXPECTED_STACK = [
   "Node.js",
 ];
 
-describe("AC-08 skills inventory", () => {
+describe("skills inventory", () => {
   it("keeps all 6 categories with every old-portfolio item", () => {
     expect(SKILL_CATEGORIES).toEqual(EXPECTED_CATEGORIES);
     expect(SKILL_CATEGORIES.flatMap((category) => category.items)).toHaveLength(

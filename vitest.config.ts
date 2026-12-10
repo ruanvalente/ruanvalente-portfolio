@@ -13,6 +13,26 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/*.{test,spec}.{ts,tsx}"],
     testTimeout: 15000,
+    coverage: {
+      enabled: process.env.CI === "true",
+      provider: "v8",
+      include: [
+        "{app,components,constants,context,lib}/**/*.{ts,tsx}",
+        "scripts/**/*.mjs",
+      ],
+      exclude: ["**/*.{test,spec}.{ts,tsx}"],
+      reporter: ["text", "html", "json-summary"],
+      thresholds: {
+        statements: 90,
+        branches: 80,
+        functions: 90,
+        lines: 90,
+        "app/**/*.{ts,tsx}": {
+          statements: 85,
+          lines: 85,
+        },
+      },
+    },
   },
   resolve: {
     alias: {
