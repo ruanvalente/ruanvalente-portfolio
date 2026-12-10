@@ -22,6 +22,13 @@ export function parseFirstLoadJs(log) {
   return null;
 }
 
+function missingTableMessage(logPath, log) {
+  if (log.includes("Failed to compile")) {
+    return `First Load JS for route / not found in ${logPath}; the build failed (see "Failed to compile" in the log).`;
+  }
+  return `First Load JS for route / not found in ${logPath}; the build output may have changed format or the build failed.`;
+}
+
 function main() {
   const logPath = process.argv[2];
   if (!logPath) {
@@ -41,9 +48,7 @@ function main() {
   const firstLoadKb = parseFirstLoadJs(log);
 
   if (firstLoadKb === null) {
-    console.error(
-      `First Load JS for route / not found in ${logPath}; the build output may have changed format or the build failed.`
-    );
+    console.error(missingTableMessage(logPath, log));
     process.exit(1);
   }
 

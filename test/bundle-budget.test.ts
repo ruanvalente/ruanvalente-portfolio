@@ -36,6 +36,21 @@ const NO_ROUTE_TABLE_LOG = `
 Failed to compile.
 `;
 
+const FAILED_BUILD_LOG = `
+   ▲ Next.js 15.5.29
+   Creating an optimized production build ...
+> Build error occurred
+[Error: Failed to fetch Geist from Google Fonts.]
+    at src/app/layout.tsx:12:15
+      Error: connect ETIMEDOUT 142.250.218.106:443
+Failed to compile.
+`;
+
+const NO_TABLE_NO_FAILURE_LOG = `
+   ▲ Next.js 15.5.29
+   Creating an optimized production build ...
+`;
+
 const NOT_FOUND_ONLY_LOG = `
 Route (app)                                 Size  First Load JS
 ├ ƒ /_not-found                            133 B         103 kB
@@ -124,6 +139,23 @@ describe("check-first-load-budget CLI", () => {
     );
     expect(result.code).toBe(1);
     expect(result.stderr).toContain("not found");
+  });
+
+  it("says the build failed when the log shows a failed build", () => {
+    const result = withLogFile(FAILED_BUILD_LOG, (logPath: string) =>
+      runScript([logPath])
+    );
+    expect(result.code).toBe(1);
+    expect(result.stderr).toContain("the build failed");
+    expect(result.stderr).not.toContain("may have changed format");
+  });
+
+  it("blames the format only when the build did not report a failure", () => {
+    const result = withLogFile(NO_TABLE_NO_FAILURE_LOG, (logPath: string) =>
+      runScript([logPath])
+    );
+    expect(result.code).toBe(1);
+    expect(result.stderr).toContain("may have changed format");
   });
 
   it("exits 1 with a clean message when the log file is missing", () => {
