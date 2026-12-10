@@ -38,7 +38,7 @@ it.each([
       twitter: { title: metadata.title, description: metadata.description },
       robots: { index: true, follow: true },
     });
-    expect(metadata.metadataBase?.origin).toBe(SITE_URL);
+    expect(metadata.metadataBase?.toString()).toBe(new URL(SITE_URL).href);
   }
 );
 

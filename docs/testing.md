@@ -16,6 +16,6 @@ The gate includes production TypeScript under `app/`, `components/`,
 The global minima are 90% statements, lines and functions and 80% branches.
 The route layer (`app/`) also has an 85% floor for statements and lines.
 Increase the floors as durable behavior tests land rather than excluding
-uncovered modules. Coverage records execution in the Vitest process; the
-bundle-budget integration tests also exercise its CLI in child processes,
-which do not contribute to those counters.
+uncovered modules. The bundle-budget tests use a loopback HTTP fixture to
+verify compression accounting and rejection of missing or oversized scripts.
+`bun run budget` checks the real production Home separately.

@@ -1,178 +1,127 @@
 // @vitest-environment node
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { once } from "node:events";
+import { createServer, type RequestListener } from "node:http";
+import type { AddressInfo } from "node:net";
+import { gzipSync } from "node:zlib";
 
 import { describe, expect, it } from "vitest";
 
 import {
-  BUDGET_KB,
-  parseFirstLoadJs,
-} from "../scripts/check-first-load-budget.mjs";
+  BUDGET_BYTES,
+  checkHomeJs,
+  homeScriptUrls,
+} from "../scripts/check-home-js-budget.mjs";
 
-const SCRIPT_PATH = fileURLToPath(
-  new URL("../scripts/check-first-load-budget.mjs", import.meta.url)
-);
+const HOME = new URL("http://127.0.0.1:3000/");
+const SCRIPT = '<script src="/chunks/app.js"></script>';
 
-const UNDER_BUDGET_LOG = `
-Route (app)                                 Size  First Load JS
-┌ ƒ /                                    7.11 kB         144 kB
-├ ƒ /_not-found                            133 B         103 kB
-+ First Load JS shared by all             103 kB
-`;
-
-const OVER_BUDGET_LOG = `
-Route (app)                                 Size  First Load JS
-┌ ƒ /                                    9.02 kB         171 kB
-├ ƒ /_not-found                            133 B         103 kB
-+ First Load JS shared by all             103 kB
-`;
-
-const NO_ROUTE_TABLE_LOG = `
-   ▲ Next.js 15.5.29
-   Creating an optimized production build ...
-Failed to compile.
-`;
-
-const FAILED_BUILD_LOG = `
-   ▲ Next.js 15.5.29
-   Creating an optimized production build ...
-> Build error occurred
-[Error: Failed to fetch Geist from Google Fonts.]
-    at src/app/layout.tsx:12:15
-      Error: connect ETIMEDOUT 142.250.218.106:443
-Failed to compile.
-`;
-
-const NO_TABLE_NO_FAILURE_LOG = `
-   ▲ Next.js 15.5.29
-   Creating an optimized production build ...
-`;
-
-const NOT_FOUND_ONLY_LOG = `
-Route (app)                                 Size  First Load JS
-├ ƒ /_not-found                            133 B         103 kB
-+ First Load JS shared by all             103 kB
-`;
-
-type ScriptResult = {
-  code: number | null;
-  stdout: string;
-  stderr: string;
-};
-
-function runScript(args: string[]): ScriptResult {
+async function withServer<T>(
+  handler: RequestListener,
+  run: (url: URL) => Promise<T>
+) {
+  const server = createServer(handler).listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const { port } = server.address() as AddressInfo;
   try {
-    const stdout = execFileSync("node", [SCRIPT_PATH, ...args], {
-      encoding: "utf8",
-    });
-    return { code: 0, stdout, stderr: "" };
-  } catch (error) {
-    const execError = error as {
-      status: number | null;
-      stdout?: unknown;
-      stderr?: unknown;
-    };
-    return {
-      code: execError.status,
-      stdout: execError.stdout?.toString() ?? "",
-      stderr: execError.stderr?.toString() ?? "",
-    };
-  }
-}
-
-function withLogFile(
-  contents: string,
-  run: (logPath: string) => ScriptResult
-): ScriptResult {
-  const dir = mkdtempSync(join(tmpdir(), "budget-test-"));
-  try {
-    const logPath = join(dir, "next-build.log");
-    writeFileSync(logPath, contents);
-    return run(logPath);
+    return await run(new URL(`http://127.0.0.1:${port}/`));
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 }
 
-describe("parseFirstLoadJs", () => {
-  it("extracts the First Load JS of route /", () => {
-    expect(parseFirstLoadJs(UNDER_BUDGET_LOG)).toBe(144);
+function fixture(
+  html: string,
+  body: Buffer,
+  options: { status?: number; contentType?: string; gzip?: boolean } = {}
+): RequestListener {
+  return (request, response) => {
+    if (request.url === "/") {
+      response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      response.end(html);
+      return;
+    }
+
+    expect(request.headers["accept-encoding"]).toBe("gzip");
+    response.writeHead(options.status ?? 200, {
+      "Content-Type": options.contentType ?? "application/javascript",
+      ...(options.gzip ? { "Content-Encoding": "gzip" } : {}),
+    });
+    response.end(body);
+  };
+}
+
+describe("initial Home scripts", () => {
+  it("uses script and preload URLs once, excluding inline and legacy scripts", () => {
+    const html = `
+      <link href='/chunks/app.js#preload' rel="preload" as=script />
+      <link rel="modulepreload" href="/chunks/module.js">
+      <link rel="preload" as="style" href="/styles.css">
+      <script src="/chunks/app.js" defer></script>
+      <script nomodule src="/chunks/legacy.js"></script>
+      <script type="application/ld+json">{"src": "/chunks/not-a-script.js"}</script>
+      <!-- <script src="/chunks/comment.js"></script> -->
+    `;
+
+    expect(homeScriptUrls(html, HOME).map((url) => url.pathname)).toEqual([
+      "/chunks/app.js",
+      "/chunks/module.js",
+    ]);
   });
 
-  it("extracts a value above the budget", () => {
-    expect(parseFirstLoadJs(OVER_BUDGET_LOG)).toBe(171);
-    expect(171).toBeGreaterThan(BUDGET_KB);
+  it("rejects third-party scripts rather than silently undercounting them", () => {
+    expect(() =>
+      homeScriptUrls('<script src="//cdn.invalid/app.js"></script>', HOME)
+    ).toThrow("outside the Home origin");
   });
 
-  it("returns null when the route table is absent", () => {
-    expect(parseFirstLoadJs(NO_ROUTE_TABLE_LOG)).toBeNull();
-  });
-
-  it("does not mistake /_not-found for /", () => {
-    expect(parseFirstLoadJs(NOT_FOUND_ONLY_LOG)).toBeNull();
+  it("rejects HTML without measurable scripts", () => {
+    expect(() => homeScriptUrls("<main>Hello</main>", HOME)).toThrow(
+      "No initial scripts found"
+    );
   });
 });
 
-describe("check-first-load-budget CLI", () => {
-  it("exits 0 under the budget", () => {
-    const result = withLogFile(UNDER_BUDGET_LOG, (logPath: string) =>
-      runScript([logPath])
+describe("initial Home JS budget", () => {
+  it("counts encoded bytes and not the gzip-decoded JavaScript", async () => {
+    const text = Buffer.from("console.log('ok');\n".repeat(500));
+    const compressed = gzipSync(text);
+    const result = await withServer(
+      fixture(SCRIPT, compressed, { gzip: true }),
+      (url) => checkHomeJs(url, compressed.length)
     );
-    expect(result.code).toBe(0);
-    expect(result.stdout).toContain("144 kB");
+
+    expect(result).toEqual({ bytes: compressed.length, scripts: 1 });
+    expect(result.bytes).toBeLessThan(text.length);
   });
 
-  it("exits 1 over the budget", () => {
-    const result = withLogFile(OVER_BUDGET_LOG, (logPath: string) =>
-      runScript([logPath])
+  it("fails when the combined payload exceeds the budget by one byte", async () => {
+    const html = `${SCRIPT}<script src="/chunks/other.js"></script>`;
+    const part = Buffer.alloc(BUDGET_BYTES / 2);
+    await withServer(fixture(html, part), async (url) => {
+      await expect(checkHomeJs(url)).resolves.toEqual({
+        bytes: BUDGET_BYTES,
+        scripts: 2,
+      });
+      await expect(checkHomeJs(url, BUDGET_BYTES - 1)).rejects.toThrow(
+        "over the 249999-byte budget"
+      );
+    });
+  });
+
+  it.each([
+    { status: 404, contentType: "application/javascript" },
+    { status: 200, contentType: "text/html" },
+  ])("fails for an unexpected asset response: %j", async (options) => {
+    await withServer(fixture(SCRIPT, Buffer.from("bad"), options), (url) =>
+      expect(checkHomeJs(url)).rejects.toThrow(
+        "Unexpected response for /chunks/app.js"
+      )
     );
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("over the 165 kB budget");
   });
 
-  it("fails loudly when the route table is absent", () => {
-    const result = withLogFile(NO_ROUTE_TABLE_LOG, (logPath: string) =>
-      runScript([logPath])
+  it("fails for an empty script instead of treating it as zero bytes", async () => {
+    await withServer(fixture(SCRIPT, Buffer.alloc(0)), (url) =>
+      expect(checkHomeJs(url)).rejects.toThrow("Empty script")
     );
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("not found");
-  });
-
-  it("says the build failed when the log shows a failed build", () => {
-    const result = withLogFile(FAILED_BUILD_LOG, (logPath: string) =>
-      runScript([logPath])
-    );
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("the build failed");
-    expect(result.stderr).not.toContain("may have changed format");
-  });
-
-  it("blames the format only when the build did not report a failure", () => {
-    const result = withLogFile(NO_TABLE_NO_FAILURE_LOG, (logPath: string) =>
-      runScript([logPath])
-    );
-    expect(result.code).toBe(1);
-    expect(result.stderr).toContain("may have changed format");
-  });
-
-  it("exits 1 with a clean message when the log file is missing", () => {
-    const dir = mkdtempSync(join(tmpdir(), "budget-test-"));
-    try {
-      const result = runScript([join(dir, "missing.log")]);
-      expect(result.code).toBe(1);
-      expect(result.stderr).toContain("Cannot read build log");
-      expect(result.stderr).not.toContain("at readFileSync");
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  });
-
-  it("exits 2 without a log path", () => {
-    const result = runScript([]);
-    expect(result.code).toBe(2);
-    expect(result.stderr).toContain("Usage");
   });
 });
