@@ -40,7 +40,7 @@ const EXPECTED_TITLES: Record<string, { en: string; pt: string }> = {
   },
 };
 
-describe("issue #27 section titles", () => {
+describe("section titles", () => {
   it.each(TITLE_PREFIXES)(
     "splits the %s title into sans + serif segments that rebuild the full title",
     (prefix) => {
