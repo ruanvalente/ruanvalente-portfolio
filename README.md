@@ -54,7 +54,16 @@ bun run dev
 - `bun run format:check` - Checks formatting with Prettier
 - `bun run typecheck` - Runs TypeScript without emitting files
 - `bun run test` - Runs Vitest
-- `bun run budget` - Builds and fails if the First Load JS of `/` exceeds the 165 kB budget (enforced by `scripts/check-first-load-budget.mjs`, also run in CI after the build)
+- `bun run budget` - Builds and checks the Home JavaScript budget
+- `bun run budget:check` - Checks the existing production build, as CI does
+
+The Home budget caps the combined response bodies of unique, modern JavaScript
+URLs referenced by the initial `/` HTML at 250,000 bytes, using gzip negotiation.
+It excludes inline code, `nomodule` fallbacks, and scripts loaded later by
+interaction. The Next.js 16.5.1 Turbopack baseline is about 244 kB. This is not
+the former Next.js build-report metric; the limits should not be compared.
+Keep `next` and `eslint-config-next` aligned. Dependabot groups them into one
+reviewable update without changing how CI measures the Home.
 
 ## 📂 Project Structure
 

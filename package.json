@@ -17,7 +17,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "budget": "bun run build 2>&1 | tee /tmp/next-build.log && node scripts/check-first-load-budget.mjs /tmp/next-build.log"
+    "budget": "bun run build && bun run budget:check",
+    "budget:check": "node scripts/check-home-js-budget.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",
@@ -28,7 +29,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0",
     "motion": "^15.0.2",
-    "next": "^15.5.29",
+    "next": "16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
@@ -48,7 +49,7 @@
     "@vitest/coverage-v8": "4.1.12",
     "autoprefixer": "^10.7.1",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^15.5.29",
+    "eslint-config-next": "16.5.1",
     "eslint-config-prettier": "^10.2.0",
     "jest-axe": "^11.0.0",
     "jsdom": "^30.1.3",
