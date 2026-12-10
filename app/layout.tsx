@@ -67,11 +67,13 @@ const JSON_LD_PERSON = {
 
 const COPY = {
   en: {
+    keywords: ["Frontend Engineer", "Accessibility", "Web Performance"],
     title: "Ruan Valente | Frontend Engineer",
     description:
       "Frontend engineer with 5+ years building accessible, fast React and Next.js interfaces. See projects, experience and design systems work.",
   },
   "pt-BR": {
+    keywords: ["Engenheiro Frontend", "Acessibilidade", "Performance Web"],
     title: "Ruan Valente | Engenheiro Frontend",
     description:
       "Engenheiro frontend com mais de 5 anos criando interfaces React e Next.js acessíveis e rápidas. Veja projetos, experiência e design systems.",
@@ -89,14 +91,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: copy.description,
     applicationName: SITE_NAME,
     keywords: [
-      "Frontend Engineer",
-      "Engenheiro Frontend",
+      ...copy.keywords,
       "React",
       "Next.js",
       "TypeScript",
       "Design Systems",
-      "Acessibilidade",
-      "Web Performance",
     ],
     authors: [{ name: SITE_AUTHOR }],
     creator: SITE_AUTHOR,
