@@ -14,7 +14,7 @@ export function CtaSection({ t }: { t: Translator }) {
     >
       <div className="cta-pattern tri-pattern" aria-hidden="true" />
       <div className="wrap text-center">
-        <h2 className="text-headline-lg-mobile font-semibold md:text-headline-lg">
+        <h2 className="text-headline-lg-mobile font-semibold md:text-headline-lg md:font-bold">
           <span className="block">{t("cta.titleSans")}</span>{" "}
           <span className="block font-serif font-medium italic">
             {t("cta.titleSerif")}

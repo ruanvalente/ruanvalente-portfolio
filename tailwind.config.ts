@@ -18,7 +18,7 @@ const config = {
     },
     extend: {
       screens: {
-        wide: "920px",
+        wide: "57.5rem",
       },
       colors: {
         border: "hsl(var(--border))",

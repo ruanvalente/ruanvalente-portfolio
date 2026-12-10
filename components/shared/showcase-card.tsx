@@ -12,7 +12,7 @@ import { repoName } from "@/lib/repo-name";
 export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
   const { t } = useLanguage();
   return (
-    <article className="grid gap-space-md overflow-hidden rounded-card border border-border/80 bg-card p-space-md shadow-sm lg:grid-cols-[minmax(280px,340px)_1fr] lg:p-space-lg">
+    <article className="grid gap-space-md overflow-hidden rounded-card border border-border/80 bg-card p-space-md shadow-xs lg:grid-cols-[minmax(280px,340px)_1fr] lg:p-space-lg">
       <div className="order-2 flex flex-col lg:order-1">
         <h3 className="text-headline-sm font-semibold text-primary">
           {item.title}
