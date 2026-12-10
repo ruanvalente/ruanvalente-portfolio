@@ -1,0 +1,31 @@
+# Dependabot configuration for the portfolio.
+#
+# Bun coverage limitation: the Dependabot ecosystem reference lists the Bun
+# manifest as `bun.lockb`, but this repo uses `bun.lock`. Do NOT assume full
+# bun.lock coverage — verify empirically after this file lands on the default
+# branch by confirming Dependabot opens a version-update PR for a `bun`
+# ecosystem dependency. If it does not, switch the `bun` entry to
+# `package-ecosystem: "npm"` (Dependabot detects Bun lockfiles through the npm
+# ecosystem) or manage Bun dependency updates manually.
+version: 2
+updates:
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Belem"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Belem"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
