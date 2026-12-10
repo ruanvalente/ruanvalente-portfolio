@@ -61,9 +61,9 @@ export const SKILL_CATEGORIES: { key: string; items: string[] }[] = [
 
 export const EXPERIENCES = [
   {
-    title: "Desenvolvedor FrontEnd Pleno",
+    title: "Frontend Mid-Level",
     company: "Compass UOL",
-    period: "out 2022 - current",
+    period: "Oct 2022 - Present",
     description:
       "Developed responsive web applications and maintained existing codebases. Collaborated with designers and backend developers to implement new features and improve user experience.",
     technologies: [
@@ -90,9 +90,9 @@ export const EXPERIENCES = [
     ],
   },
   {
-    title: "Desenvolvedor FrontEnd II",
+    title: "Frontend Developer II",
     company: "CELK Sistemas",
-    period: "jul 2021 - out 2022",
+    period: "Jul 2021 - Oct 2022",
     description:
       "Experienced in developing and maintaining web and mobile applications within the public health management sector. Skilled in building intuitive and high-performance user interfaces while ensuring seamless system functionality.",
     technologies: [
@@ -115,9 +115,9 @@ export const EXPERIENCES = [
     ],
   },
   {
-    title: "Desenvolvedor Web FrontEnd JR",
+    title: "Frontend Developer JR",
     company: "Consórcio SIGTRANS",
-    period: "dez 2020 - jul 2021",
+    period: "Dec 2020 - Jul 2021",
     description:
       "Developed responsive web applications and maintained existing codebases. Collaborated with designers and backend developers to implement new features and improve user experience.",
     technologies: [
@@ -139,9 +139,9 @@ export const EXPERIENCES = [
     ],
   },
   {
-    title: "Desenvolvedor JR",
+    title: "Junior Frontend Developer",
     company: "Iago Cavalcante Desenvolvimento e Consultoria",
-    period: "set 2018 - nov 2020",
+    period: "Sep 2018 - Nov 2020",
     description:
       "Started my professional journey building web interfaces and learning modern frontend technologies. Participated in code reviews and improved my skills in JavaScript and CSS.",
     technologies: [
@@ -182,13 +182,13 @@ export const PROJECT_LIST: Project[] = [
   {
     title: "DaisyUI Nuxt Application",
     descriptionKey: "projects.descriptions.ecommerce",
-    tags: ["Vue.js", "Nuxt", "Pinia", "CSS", "DaisyUI", "Tailwindcss"],
+    tags: ["Vue.js", "Nuxt", "Pinia", "CSS", "DaisyUI", "Tailwind"],
     links: [{ href: "https://daisy-ui-nuxt.vercel.app" }],
   },
   {
     title: "MS Order Service",
     descriptionKey: "projects.descriptions.order-service",
-    tags: ["Nest.js", "Typescript", "PostgreSQL", "RabbitMQ", "Docker"],
+    tags: ["Nest.js", "TypeScript", "PostgreSQL", "RabbitMQ", "Docker"],
     links: [
       { href: "https://github.com/ruanvalente/ms-customer-order-service" },
     ],
@@ -196,7 +196,7 @@ export const PROJECT_LIST: Project[] = [
   {
     title: "Book Challenge",
     descriptionKey: "projects.descriptions.book_challenge",
-    tags: ["Nest.js", "Typescript", "MySQL", "Docker"],
+    tags: ["Nest.js", "TypeScript", "MySQL", "Docker"],
     links: [{ href: "https://github.com/ruanvalente/book-challenge-nest" }],
   },
   {
@@ -312,7 +312,7 @@ export const CHALLENGES = [
   {
     title: "Book Challenge",
     category: "backend",
-    tags: ["Nest.js", "Typescript", "MySQL", "Docker"],
+    tags: ["Nest.js", "TypeScript", "MySQL", "Docker"],
     link: "https://github.com/ruanvalente/book-challenge-nest",
   },
 ] as const;

@@ -368,7 +368,7 @@ export const TRANSLATIONS = {
     "projects.view": "Ver Projeto",
     "projects.viewmore": "Ver mais no GitHub",
 
-    // Descrições dos Projetos (PT-BR)
+    // Project Descriptions
     "projects.descriptions.yube":
       "Desafio de frontend focado na construção de uma interface web moderna com React e TypeScript.",
     "projects.descriptions.link":
