@@ -27,7 +27,7 @@ export function AboutSection({ t }: { t: Translator }) {
           align="left"
         />
 
-        <Card className="border border-border/80 bg-card shadow-sm">
+        <Card className="border border-border/80 bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="text-headline-sm text-primary">
               {t("about.whoiam.title")}

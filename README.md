@@ -9,7 +9,7 @@ Personal portfolio website built with Next.js (App Router), TypeScript, and Tail
 - Internationalization (PT-BR/EN)
 - Modern UI components with Radix UI
 - Type-safe with TypeScript
-- Styled with Tailwind CSS
+- Styled with Tailwind CSS 4 (Safari 16.4+, Chrome 111+, Firefox 128+)
 
 ## 🛠 Tech Stack
 

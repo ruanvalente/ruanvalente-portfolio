@@ -15,7 +15,7 @@ export function buildMailto(name: string, email: string, message: string) {
 }
 
 const FIELD_CLASS =
-  "mt-2 flex min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "mt-2 flex min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
 export function ContactForm() {
   const { t } = useLanguage();

@@ -15,6 +15,11 @@ updates:
         patterns:
           - "next"
           - "eslint-config-next"
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/postcss"
+          - "tailwind-merge"
     labels:
       - "dependencies"
   - package-ecosystem: "github-actions"

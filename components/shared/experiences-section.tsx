@@ -62,7 +62,7 @@ export function ExperiencesSection({
                 <p className="text-label-sm uppercase tracking-wide text-primary">
                   {t("experience.eyebrow")}
                 </p>
-                <h2 className="mt-space-sm text-headline-lg-mobile font-semibold md:text-headline-lg">
+                <h2 className="mt-space-sm text-headline-lg-mobile font-semibold md:text-headline-lg md:font-bold">
                   <SectionTitle
                     sans={t("experience.titleSans")}
                     serif={t("experience.titleSerif")}

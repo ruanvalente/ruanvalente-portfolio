@@ -61,7 +61,7 @@ export function ExperienceCard({
   const shownTechnologies = technologies.slice(0, 8);
 
   return (
-    <Card className="border border-border/80 bg-card shadow-sm">
+    <Card className="border border-border/80 bg-card shadow-xs">
       <CardHeader>
         <div className="flex items-start justify-between gap-space-md">
           <div>
@@ -76,7 +76,7 @@ export function ExperienceCard({
             </span>
           )}
         </div>
-        <p className="mt-space-sm text-label-sm text-muted-foreground lg:hidden">
+        <p className="text-label-sm text-muted-foreground lg:hidden">
           {period}
         </p>
       </CardHeader>
