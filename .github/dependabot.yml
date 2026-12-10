@@ -1,12 +1,5 @@
-# Dependabot configuration for the portfolio.
-#
-# Bun coverage limitation: the Dependabot ecosystem reference lists the Bun
-# manifest as `bun.lockb`, but this repo uses `bun.lock`. Do NOT assume full
-# bun.lock coverage — verify empirically after this file lands on the default
-# branch by confirming Dependabot opens a version-update PR for a `bun`
-# ecosystem dependency. If it does not, switch the `bun` entry to
-# `package-ecosystem: "npm"` (Dependabot detects Bun lockfiles through the npm
-# ecosystem) or manage Bun dependency updates manually.
+# Dependabot supports the text-based bun.lock, not the legacy binary bun.lockb.
+# After merge, verify that a Bun version-update PR changes bun.lock.
 version: 2
 updates:
   - package-ecosystem: "bun"
