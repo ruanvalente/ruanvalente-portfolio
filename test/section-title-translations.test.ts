@@ -10,7 +10,6 @@ const TITLE_PREFIXES = [
   "experience",
   "showcase",
   "projects",
-  "challenges",
   "contact",
 ] as const;
 
@@ -25,18 +24,14 @@ const EXPECTED_TITLES: Record<string, { en: string; pt: string }> = {
   },
   "about.focus": { en: "My Focus & Principles", pt: "Meu Foco & Princípios" },
   experience: {
-    en: "Frontend engineering experience",
-    pt: "Experiência frontend em design systems",
+    en: "Software Engineering Experience",
+    pt: "Experiência em Engenharia de Software",
   },
   showcase: { en: "Featured builds", pt: "Projetos em destaque" },
-  projects: { en: "Featured Projects", pt: "Projetos em Destaque" },
-  challenges: {
-    en: "Technical challenges solved",
-    pt: "Desafios técnicos resolvidos",
-  },
+  projects: { en: "Project Catalog", pt: "Catálogo de projetos" },
   contact: {
-    en: "Contact to build frontend products",
-    pt: "Vamos construir projetos frontend",
+    en: "Let’s build meaningful software together",
+    pt: "Vamos construir soluções de software juntos",
   },
 };
 
@@ -60,10 +55,10 @@ describe("section titles", () => {
     const en = createTranslator("en");
     const pt = createTranslator("pt-BR");
     expect(`${en("cta.titleSans")} ${en("cta.titleSerif")}`).toBe(
-      "Let's build something amazing together"
+      "Have a software project in mind?"
     );
     expect(`${pt("cta.titleSans")} ${pt("cta.titleSerif")}`).toBe(
-      "Vamos construir algo incrível juntos"
+      "Tem um projeto de software em mente?"
     );
   });
 

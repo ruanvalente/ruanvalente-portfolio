@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { SITE_AUTHOR } from "@/lib/site";
 
-export const alt = `${SITE_AUTHOR} — Frontend Engineer`;
+export const alt = `${SITE_AUTHOR}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ export default function Image() {
       }}
     >
       <div style={{ display: "flex", fontSize: 28, letterSpacing: "-0.02em" }}>
-        {SITE_AUTHOR}
+        ruanvalente-portfolio.vercel.app
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div
@@ -33,7 +33,7 @@ export default function Image() {
             letterSpacing: "-0.04em",
           }}
         >
-          Frontend Engineer
+          Ruan Valente
         </div>
         <div
           style={{
@@ -43,7 +43,7 @@ export default function Image() {
             fontWeight: 600,
           }}
         >
-          React · TypeScript · Next.js
+          React · TypeScript · Next.js · Angular
         </div>
       </div>
       <div

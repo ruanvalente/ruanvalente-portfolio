@@ -17,9 +17,9 @@ vi.mock("next/font/google", () => {
 beforeEach(() => cookieStore.clear());
 
 it.each([
-  ["en", "en_US", "Frontend Engineer"],
-  ["pt-BR", "pt_BR", "Engenheiro Frontend"],
-  ["unsupported", "en_US", "Frontend Engineer"],
+  ["en", "en_US", "Software Engineer"],
+  ["pt-BR", "pt_BR", "Engenheiro de Software"],
+  ["unsupported", "en_US", "Software Engineer"],
 ])(
   "generates consistent search and social metadata for %s",
   async (value, locale, role) => {
@@ -38,7 +38,7 @@ it.each([
       twitter: { title: metadata.title, description: metadata.description },
       robots: { index: true, follow: true },
     });
-    expect(metadata.metadataBase?.origin).toBe(SITE_URL);
+    expect(metadata.metadataBase?.toString()).toBe(new URL(SITE_URL).href);
   }
 );
 

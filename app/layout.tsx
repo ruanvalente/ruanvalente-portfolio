@@ -53,7 +53,6 @@ const JSON_LD_PERSON = {
   "@type": "Person",
   name: SITE_AUTHOR,
   url: SITE_URL,
-  jobTitle: "Frontend Engineer",
   worksFor: {
     "@type": "Organization",
     name: "Compass UOL",
@@ -67,16 +66,28 @@ const JSON_LD_PERSON = {
 
 const COPY = {
   en: {
-    keywords: ["Frontend Engineer", "Accessibility", "Web Performance"],
-    title: "Ruan Valente | Frontend Engineer",
+    role: "Software Engineer",
+    keywords: [
+      "Software Engineering",
+      "Frontend Engineering",
+      "Accessibility",
+      "Web Performance",
+    ],
+    title: "Ruan Valente | Software Engineer",
     description:
-      "Frontend engineer with 5+ years building accessible, fast React and Next.js interfaces. See projects, experience and design systems work.",
+      "Software Engineer with 5+ years of experience, specializing in Frontend Engineering and software architecture. Explore web, mobile, cloud, and AI projects.",
   },
   "pt-BR": {
-    keywords: ["Engenheiro Frontend", "Acessibilidade", "Performance Web"],
-    title: "Ruan Valente | Engenheiro Frontend",
+    role: "Engenheiro de Software",
+    keywords: [
+      "Engenharia de Software",
+      "Engenharia Frontend",
+      "Acessibilidade",
+      "Performance Web",
+    ],
+    title: "Ruan Valente | Engenheiro de Software",
     description:
-      "Engenheiro frontend com mais de 5 anos criando interfaces React e Next.js acessíveis e rápidas. Veja projetos, experiência e design systems.",
+      "Engenheiro de Software com 5+ anos de experiência, com foco em Frontend e arquitetura. Conheça projetos web, mobile, cloud e IA.",
   },
 } as const;
 
@@ -122,6 +133,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
+      images: [{ url: "/opengraph-image", alt: SITE_AUTHOR }],
       title: copy.title,
       description: copy.description,
       creator: "@ruantux",
@@ -177,7 +189,12 @@ export default async function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_PERSON) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              ...JSON_LD_PERSON,
+              jobTitle: COPY[lang].role,
+            }),
+          }}
         />
         <ThemeProvider initialTheme={theme}>
           <LanguageProvider initialLanguage={lang}>

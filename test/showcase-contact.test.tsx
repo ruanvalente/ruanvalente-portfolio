@@ -40,35 +40,13 @@ afterEach(() => {
 describe("ShowcaseSection", () => {
   it("renders the Ninho card without an external link", () => {
     const { container } = renderWithLanguage(<ShowcaseSection t={t} />);
-    expect(screen.getByText("Repository not public yet")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Repository link unavailable")[0]
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /Ninho/ })
     ).not.toBeInTheDocument();
-    expect(container.querySelectorAll("a")).toHaveLength(8);
-  });
-
-  it("renders a white View Project pill on every visual with a real link", () => {
-    renderWithLanguage(<ShowcaseSection t={t} />);
-    const pills = screen.getAllByRole("link", {
-      name: /— View Project$/,
-    });
-    expect(pills).toHaveLength(4);
-    expect(pills[0]).toHaveAttribute(
-      "href",
-      "https://github.com/ruanvalente/ver-o-preco-marketplace"
-    );
-    expect(pills[1]).toHaveAttribute(
-      "href",
-      "https://github.com/ruanvalente/diabem"
-    );
-    expect(pills[2]).toHaveAttribute(
-      "href",
-      "https://github.com/ruanvalente/diabemapp"
-    );
-    expect(pills[3]).toHaveAttribute(
-      "href",
-      "https://github.com/ruanvalente/image-compressor"
-    );
+    expect(container.querySelectorAll("a")).toHaveLength(6);
   });
 
   it("renders one mock per showcase item", () => {
@@ -86,7 +64,7 @@ describe("ShowcaseSection", () => {
     renderWithLanguage(<ShowcaseSection t={t} />);
     expect(
       screen.getByRole("link", {
-        name: "Ver-o-Preço Marketplace — ver-o-preco-marketplace",
+        name: "Ver-o-Preço Marketplace — View repository",
       })
     ).toHaveAttribute(
       "href",
@@ -94,14 +72,14 @@ describe("ShowcaseSection", () => {
     );
   });
 
-  it("links DiaBem and DiaBemApp to their own real repositories", () => {
+  it("only links the public DiaBem repository", () => {
     renderWithLanguage(<ShowcaseSection t={t} />);
     expect(
-      screen.getByRole("link", { name: "DiaBem — diabem" })
+      screen.getByRole("link", { name: "DiaBem — View repository" })
     ).toHaveAttribute("href", "https://github.com/ruanvalente/diabem");
     expect(
-      screen.getByRole("link", { name: "DiaBemApp — diabemapp" })
-    ).toHaveAttribute("href", "https://github.com/ruanvalente/diabemapp");
+      screen.queryByRole("link", { name: /DiaBemApp/ })
+    ).not.toBeInTheDocument();
   });
 
   it("translates DiaBemApp copy and mock into pt-BR", () => {
@@ -119,16 +97,17 @@ describe("ShowcaseSection", () => {
   it("renders a malformed link href as-is instead of crashing", () => {
     const item: ShowcaseItem = {
       id: "vero-preco",
+      domain: "fullstack",
       title: "Ver-o-Preço Marketplace",
       descriptionKey: "projects.descriptions.vero_preco",
       tags: ["Next.js"],
-      links: [{ href: "not a url" }],
+      links: [{ href: "not a url", kind: "repository" }],
       mock: "veropreco",
     };
     renderWithLanguage(<ShowcaseCard item={item} />);
     expect(
       screen.getByRole("link", {
-        name: "Ver-o-Preço Marketplace — not a url",
+        name: "Ver-o-Preço Marketplace — View repository",
       })
     ).toHaveAttribute("href", "not a url");
   });

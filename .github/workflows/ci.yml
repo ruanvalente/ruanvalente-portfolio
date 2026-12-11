@@ -54,5 +54,5 @@ jobs:
         shell: bash
         run: bun run build 2>&1 | tee /tmp/next-build.log
 
-      - name: Check First Load JS budget
-        run: bun scripts/check-first-load-budget.mjs /tmp/next-build.log
+      - name: Check initial Home JavaScript budget
+        run: bun run budget:check

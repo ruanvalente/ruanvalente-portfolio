@@ -10,6 +10,16 @@ updates:
       time: "09:00"
       timezone: "America/Belem"
     open-pull-requests-limit: 5
+    groups:
+      next:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/postcss"
+          - "tailwind-merge"
     labels:
       - "dependencies"
   - package-ecosystem: "github-actions"

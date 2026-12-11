@@ -48,7 +48,6 @@ it.each(cases)(
       "experience",
       "skills",
       "principles",
-      "challenges",
       "cta",
       "contact",
     ]);

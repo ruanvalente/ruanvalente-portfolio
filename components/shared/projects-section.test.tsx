@@ -1,67 +1,76 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { ProjectsSection } from "@/components/shared/projects-section";
-import { repoName } from "@/lib/repo-name";
-import { PROJECT_LIST } from "@/constants/config";
-import { createTranslator } from "@/lib/i18n";
+import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
+import { LanguageProvider } from "@/context/language-context";
+import { createTranslator, hasTranslation } from "@/lib/i18n";
 import type { Language } from "@/types";
 
 function renderProjects(lang: Language = "en") {
-  return render(<ProjectsSection t={createTranslator(lang)} />);
+  render(
+    <LanguageProvider initialLanguage={lang}>
+      <ProjectsSection t={createTranslator(lang)} />
+    </LanguageProvider>
+  );
 }
 
 describe("ProjectsSection", () => {
-  it("renders the section title", () => {
-    renderProjects();
-    expect(
-      screen.getByRole("heading", { name: "Featured Projects" })
-    ).toBeInTheDocument();
-  });
+  it.each([
+    ["en", "Project Catalog", "All"],
+    ["pt-BR", "Catálogo de projetos", "Todos"],
+  ] as const)(
+    "renders and filters the project catalog in %s",
+    async (lang, title, all) => {
+      const user = userEvent.setup();
+      renderProjects(lang);
 
-  it("renders every curated project exactly once, without tabs", () => {
-    renderProjects();
-    expect(screen.queryByRole("tab")).not.toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(
-      PROJECT_LIST.length
-    );
-    for (const project of PROJECT_LIST) {
+      expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+      expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(
+        PROJECT_LIST.length
+      );
       expect(
-        screen.getByRole("heading", { name: project.title })
+        screen.queryByRole("button", { name: /IA e agentes|AI & Agents/ })
+      ).not.toBeInTheDocument();
+
+      const mobile = screen.getByRole("button", { name: "Mobile" });
+      await user.click(mobile);
+      expect(mobile).toHaveAttribute("aria-pressed", "true");
+      expect(
+        screen.queryByRole("heading", { name: "Book Challenge" })
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: "Ninho Mobile" })
+      ).toHaveAttribute("href", "#showcase-ninho");
+
+      await user.click(screen.getByRole("button", { name: all }));
+      expect(
+        screen.getByRole("heading", { name: "Book Challenge" })
       ).toBeInTheDocument();
     }
-  });
+  );
 
-  it("links every project to its real repository", () => {
-    renderProjects();
-    const links = screen.getAllByRole("link", { name: /— / });
-    expect(links).toHaveLength(PROJECT_LIST.length);
-    for (const project of PROJECT_LIST) {
-      expect(
-        screen.getByRole("link", {
-          name: `${project.title} — ${repoName(project.links[0].href)}`,
-        })
-      ).toHaveAttribute("href", project.links[0].href);
+  it.each(["en", "pt-BR"] as const)(
+    "distinguishes repositories and demos in %s",
+    (lang) => {
+      renderProjects(lang);
+      const t = createTranslator(lang);
+      for (const project of PROJECT_LIST) {
+        for (const link of project.links) {
+          expect(
+            screen.getByRole("link", {
+              name: `${project.title} — ${t(`projects.link.${link.kind}`)}`,
+            })
+          ).toHaveAttribute("href", link.href);
+        }
+      }
+      for (const project of [...PROJECT_LIST, ...SHOWCASE]) {
+        expect(hasTranslation(lang, project.descriptionKey)).toBe(true);
+        expect(hasTranslation(lang, `projects.filter.${project.domain}`)).toBe(
+          true
+        );
+      }
     }
-  });
-
-  it("renders the view-more link", () => {
-    renderProjects();
-    expect(
-      screen.getByRole("link", { name: "View more on GitHub" })
-    ).toHaveAttribute("href", "https://github.com/ruanvalente");
-  });
-
-  it("translates the view links in pt-BR", () => {
-    renderProjects("pt-BR");
-    expect(screen.getAllByText("Ver Projeto")).toHaveLength(
-      PROJECT_LIST.length
-    );
-    expect(screen.getAllByRole("link", { name: / — / })).toHaveLength(
-      PROJECT_LIST.length
-    );
-    expect(
-      screen.getByRole("link", { name: "Ver mais no GitHub" })
-    ).toBeInTheDocument();
-  });
+  );
 });

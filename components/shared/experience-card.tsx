@@ -39,6 +39,7 @@ interface ExperienceCardProps {
   title: string;
   company: string;
   period: string;
+  previousRole?: { title: string; period: string };
   description: string;
   technologies: string[];
   isCurrent?: boolean;
@@ -50,6 +51,7 @@ export function ExperienceCard({
   title,
   company,
   period,
+  previousRole,
   description,
   technologies,
   isCurrent = false,
@@ -61,7 +63,7 @@ export function ExperienceCard({
   const shownTechnologies = technologies.slice(0, 8);
 
   return (
-    <Card className="border border-border/80 bg-card shadow-sm">
+    <Card className="border border-border/80 bg-card shadow-xs">
       <CardHeader>
         <div className="flex items-start justify-between gap-space-md">
           <div>
@@ -76,9 +78,17 @@ export function ExperienceCard({
             </span>
           )}
         </div>
-        <p className="mt-space-sm text-label-sm text-muted-foreground lg:hidden">
-          {period}
-        </p>
+        <p className="text-label-sm text-muted-foreground">{period}</p>
+        {previousRole && (
+          <dl className="border-t border-border/60 pt-space-sm">
+            <dt className="text-label-md font-medium text-foreground">
+              {previousRole.title}
+            </dt>
+            <dd className="text-label-sm text-muted-foreground">
+              {previousRole.period}
+            </dd>
+          </dl>
+        )}
       </CardHeader>
 
       <CardContent>

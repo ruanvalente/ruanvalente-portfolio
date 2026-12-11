@@ -1,15 +1,16 @@
 # Ruan Valente Portfolio
 
-Personal portfolio website built with Next.js (App Router), TypeScript, and Tailwind CSS.
+Ruan Valente’s software engineering portfolio, with a focus on frontend engineering and software architecture. Built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
 ## 🚀 Features
 
 - Responsive design
-- Dark-only design with terracotta accents
-- Internationalization (PT-BR/EN)
+- Light, dark, and system themes with terracotta accents
+- Internationalization (PT-BR/EN) with a cookie-based preference on a single canonical URL
+- Project catalog organized by engineering domain
 - Modern UI components with Radix UI
 - Type-safe with TypeScript
-- Styled with Tailwind CSS
+- Styled with Tailwind CSS 4 (Safari 16.4+, Chrome 111+, Firefox 128+)
 
 ## 🛠 Tech Stack
 
@@ -54,7 +55,16 @@ bun run dev
 - `bun run format:check` - Checks formatting with Prettier
 - `bun run typecheck` - Runs TypeScript without emitting files
 - `bun run test` - Runs Vitest
-- `bun run budget` - Builds and fails if the First Load JS of `/` exceeds the 165 kB budget (enforced by `scripts/check-first-load-budget.mjs`, also run in CI after the build)
+- `bun run budget` - Builds and checks the Home JavaScript budget
+- `bun run budget:check` - Checks the existing production build, as CI does
+
+The Home budget caps the combined response bodies of unique, modern JavaScript
+URLs referenced by the initial `/` HTML at 250,000 bytes, using gzip negotiation.
+It excludes inline code, `nomodule` fallbacks, and scripts loaded later by
+interaction. The Next.js 16.5.1 Turbopack baseline is about 244 kB. This is not
+the former Next.js build-report metric; the limits should not be compared.
+Keep `next` and `eslint-config-next` aligned. Dependabot groups them into one
+reviewable update without changing how CI measures the Home.
 
 ## 📂 Project Structure
 
@@ -63,11 +73,10 @@ bun run dev
 ├── components/        # React components (shared sections + ui)
 ├── constants/         # Constants and translations
 ├── context/          # React context providers
-├── hooks/            # Custom React hooks
 ├── lib/              # Utility functions
 ├── public/           # Static assets
 ├── types/            # Shared TypeScript types
-└── routes/           # (removed) route/section registry
+└── test/             # Cross-module and route tests
 ```
 
 ## Conventions
@@ -82,7 +91,7 @@ bun run dev
 ### Icons
 
 - Use Lucide (`lucide-react`) for UI icons.
-- `react-icons/si` is used ONLY for brand icons in `TechBadge` (`components/shared/techbadge.tsx`): 9 `Si*` icons (HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue.js, Angular, Node.js) with no Lucide equivalent. Do NOT remove `react-icons` — it exists for those brand icons only.
+- Use `react-icons` for brand icons: Simple Icons for technology badges and Font Awesome 6 for GitHub, LinkedIn, and Instagram.
 
 ## 📄 License
 

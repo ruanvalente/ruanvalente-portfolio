@@ -39,7 +39,7 @@ export function SkillsSection({ t }: { t: Translator }) {
                 description={t(
                   `skills.description.${key.replace("skills.", "")}`
                 )}
-                skills={items}
+                skills={items.map(t)}
               />
             ))}
           </div>

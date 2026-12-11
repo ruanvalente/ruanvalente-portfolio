@@ -27,7 +27,7 @@ export function AboutSection({ t }: { t: Translator }) {
           align="left"
         />
 
-        <Card className="border border-border/80 bg-card shadow-sm">
+        <Card className="border border-border/80 bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="text-headline-sm text-primary">
               {t("about.whoiam.title")}
@@ -39,6 +39,9 @@ export function AboutSection({ t }: { t: Translator }) {
             </p>
             <p className="mt-space-sm text-body-md text-muted-foreground md:mt-space-md">
               {t("about.whoiam.p2")}
+            </p>
+            <p className="mt-space-sm text-body-md text-muted-foreground md:mt-space-md">
+              {t("about.whoiam.p3")}
             </p>
             <ul className="mt-space-sm space-y-space-sm border-t border-border/60 pt-space-sm md:mt-space-lg md:pt-space-lg">
               {facts.map(({ icon: Icon, label }) => (
