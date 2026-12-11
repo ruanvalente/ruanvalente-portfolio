@@ -24,6 +24,11 @@ Ruan Valente’s software engineering portfolio, with a focus on frontend engine
 
 Prerequisites: Node.js 22 or later and Bun 1.3.6 (pinned in `package.json`).
 
+To upgrade Bun, change `packageManager` in a dedicated PR. Use that Bun
+version to regenerate `bun.lock` if needed, then verify
+`bun install --frozen-lockfile` and wait for CI before merging. GitHub Actions
+reads the version from `packageManager`; do not set a second pin in the workflow.
+
 1. Clone the repository:
 
 ```bash
