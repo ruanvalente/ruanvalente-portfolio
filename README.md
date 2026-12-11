@@ -53,10 +53,15 @@ bun run dev
 - `bun run lint` - Runs ESLint (flat config, `--max-warnings=0`)
 - `bun run format` - Formats code with Prettier
 - `bun run format:check` - Checks formatting with Prettier
-- `bun run typecheck` - Runs TypeScript without emitting files
+- `bun run typecheck` - Runs the native TypeScript 7 compiler without emitting files
 - `bun run test` - Runs Vitest
 - `bun run budget` - Builds and checks the Home JavaScript budget
 - `bun run budget:check` - Checks the existing production build, as CI does
+
+TypeScript 6 stays installed for the JavaScript compiler API used by ESLint and
+Next.js. Use `bun run typecheck` to run TypeScript 7 explicitly, because both
+versions provide a `tsc` binary. Remove the split once both tools support the
+native compiler.
 
 The Home budget caps the combined response bodies of unique, modern JavaScript
 URLs referenced by the initial `/` HTML at 250,000 bytes, using gzip negotiation.
