@@ -1,12 +1,6 @@
-import {
-  ArrowUpRight,
-  Github,
-  Instagram,
-  Linkedin,
-  Mail,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
+import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 
 import { buttonVariants } from "@/components/ui/button";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_URL } from "@/lib/site";
@@ -15,23 +9,23 @@ import type { Translator } from "@/lib/i18n";
 const SOCIAL_LINKS: {
   label: string;
   href: string;
-  icon: LucideIcon;
+  icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
   external: boolean;
 }[] = [
   {
     label: "GitHub",
     href: "https://github.com/ruanvalente",
-    icon: Github,
+    icon: FaGithub,
     external: true,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/ruan-valente",
-    icon: Linkedin,
+    icon: FaLinkedinIn,
     external: true,
   },
   {
-    label: "Email",
+    label: "hero.social.email",
     href: "mailto:contato.ruanvalente@gmail.com",
     icon: Mail,
     external: false,
@@ -39,11 +33,11 @@ const SOCIAL_LINKS: {
   {
     label: "Instagram",
     href: INSTAGRAM_URL,
-    icon: Instagram,
+    icon: FaInstagram,
     external: true,
   },
   {
-    label: "Live portfolio",
+    label: "hero.social.portfolio",
     href: SITE_URL,
     icon: ArrowUpRight,
     external: true,
@@ -57,12 +51,12 @@ export function HeroSection({ t }: { t: Translator }) {
       label: t("hero.metrics.years.label"),
     },
     {
-      value: t("hero.metrics.seniority.value"),
-      label: t("hero.metrics.seniority.label"),
-    },
-    {
       value: t("hero.metrics.specialty.value"),
       label: t("hero.metrics.specialty.label"),
+    },
+    {
+      value: t("hero.metrics.growth.value"),
+      label: t("hero.metrics.growth.label"),
     },
   ];
 
@@ -92,6 +86,9 @@ export function HeroSection({ t }: { t: Translator }) {
                   {t("hero.title")}
                 </span>
               </h1>
+              <p className="mt-space-sm hidden text-label-md text-primary md:block">
+                {t("hero.subtitle")}
+              </p>
               <p className="mt-space-md max-w-2xl text-body-md text-muted-foreground sm:hidden md:text-body-lg max-md:order-5">
                 {t("hero.descriptionShort")}
               </p>
@@ -130,14 +127,14 @@ export function HeroSection({ t }: { t: Translator }) {
                   <li key={label}>
                     <a
                       href={href}
-                      aria-label={label}
+                      aria-label={t(label)}
                       {...(external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
                       className="inline-flex min-h-11 items-center gap-space-sm text-label-md text-muted-foreground transition-colors hover:text-primary"
                     >
-                      <Icon size={18} aria-hidden="true" />
-                      {label}
+                      <Icon size={18} aria-hidden={true} />
+                      {t(label)}
                     </a>
                   </li>
                 ))}

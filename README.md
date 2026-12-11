@@ -1,12 +1,13 @@
 # Ruan Valente Portfolio
 
-Personal portfolio website built with Next.js (App Router), TypeScript, and Tailwind CSS.
+Ruan Valente’s software engineering portfolio, with a focus on frontend engineering and software architecture. Built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
 ## 🚀 Features
 
 - Responsive design
-- Dark-only design with terracotta accents
-- Internationalization (PT-BR/EN)
+- Light, dark, and system themes with terracotta accents
+- Internationalization (PT-BR/EN) with a cookie-based preference on a single canonical URL
+- Project catalog organized by engineering domain
 - Modern UI components with Radix UI
 - Type-safe with TypeScript
 - Styled with Tailwind CSS 4 (Safari 16.4+, Chrome 111+, Firefox 128+)
@@ -72,11 +73,10 @@ reviewable update without changing how CI measures the Home.
 ├── components/        # React components (shared sections + ui)
 ├── constants/         # Constants and translations
 ├── context/          # React context providers
-├── hooks/            # Custom React hooks
 ├── lib/              # Utility functions
 ├── public/           # Static assets
 ├── types/            # Shared TypeScript types
-└── routes/           # (removed) route/section registry
+└── test/             # Cross-module and route tests
 ```
 
 ## Conventions
@@ -91,7 +91,7 @@ reviewable update without changing how CI measures the Home.
 ### Icons
 
 - Use Lucide (`lucide-react`) for UI icons.
-- `react-icons/si` is used ONLY for brand icons in `TechBadge` (`components/shared/techbadge.tsx`): 9 `Si*` icons (HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue.js, Angular, Node.js) with no Lucide equivalent. Do NOT remove `react-icons` — it exists for those brand icons only.
+- Use `react-icons` for brand icons: Simple Icons for technology badges and Font Awesome 6 for GitHub, LinkedIn, and Instagram.
 
 ## 📄 License
 
