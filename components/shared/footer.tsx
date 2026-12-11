@@ -16,6 +16,10 @@ export function Footer() {
           <span className="font-extrabold">Valente</span>
         </p>
 
+        <p className="py-space-md text-center text-sm text-muted-foreground">
+          {t("footer.signature")}
+        </p>
+
         <div className="flex flex-col items-center gap-space-md border-t border-border/60 py-space-md md:flex-row md:flex-wrap md:items-center md:justify-between">
           <p className="text-sm text-muted-foreground md:text-base">
             © {CURRENT_YEAR} Ruan Valente. {t("footer.rights")}

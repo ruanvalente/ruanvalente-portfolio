@@ -2,8 +2,8 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader, SectionTitle } from "./section-header";
-import { repoName } from "@/lib/repo-name";
-import { PROJECT_LIST } from "@/constants/config";
+import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
+import { ProjectFilter } from "./project-filter";
 import type { Translator } from "@/lib/i18n";
 
 export function ProjectsSection({ t }: { t: Translator }) {
@@ -22,59 +22,72 @@ export function ProjectsSection({ t }: { t: Translator }) {
           className="mb-space-lg"
         />
 
-        <ol>
-          {PROJECT_LIST.map((project, index) => (
-            <li
-              key={project.title}
-              className="border-t border-border/60 py-space-md first:border-t-0 first:pt-0 md:py-space-lg"
-            >
-              <div className="flex flex-col gap-space-sm md:flex-row md:items-baseline md:gap-space-md">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-label-sm text-primary"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-headline-sm font-semibold text-foreground">
-                    {project.title}
-                  </h3>
-                  <p className="mt-space-xs text-body-sm text-muted-foreground">
-                    {t(project.descriptionKey)}
-                  </p>
-                  <ul className="mt-space-sm flex flex-wrap gap-space-xs">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>
-                        <Badge
-                          variant="outline"
-                          className="rounded-full border-border/80 text-on-surface-variant"
+        <ProjectFilter
+          entries={[
+            ...PROJECT_LIST.map((project) => ({
+              id: project.id,
+              domain: project.domain,
+              content: (
+                <div className="flex flex-col gap-space-sm md:flex-row md:items-baseline md:gap-space-md">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-headline-sm font-semibold text-foreground">
+                      {project.title}
+                    </h3>
+                    <p className="text-label-sm text-primary">
+                      {t(`projects.filter.${project.domain}`)}
+                    </p>
+                    <p className="mt-space-xs text-body-sm text-muted-foreground">
+                      {t(project.descriptionKey)}
+                    </p>
+                    <ul className="mt-space-sm flex flex-wrap gap-space-xs">
+                      {project.tags.map((tag) => (
+                        <li key={tag}>
+                          <Badge
+                            variant="outline"
+                            className="rounded-full border-border/80 text-on-surface-variant"
+                          >
+                            {tag}
+                          </Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <ul className="flex shrink-0 flex-wrap gap-space-md">
+                    {project.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} — ${t(`projects.link.${link.kind}`)}`}
+                          className="inline-flex min-h-11 items-center gap-1 rounded-sm font-medium text-primary transition-colors hover:underline"
                         >
-                          {tag}
-                        </Badge>
+                          {t(`projects.link.${link.kind}`)}
+                          <ExternalLink size={16} aria-hidden="true" />
+                        </a>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <ul className="flex shrink-0 flex-wrap gap-space-md">
-                  {project.links.map((link) => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} — ${repoName(link.href)}`}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-sm font-medium text-primary transition-colors hover:underline"
-                      >
-                        {t("projects.view")}
-                        <ExternalLink size={16} aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+              ),
+            })),
+            ...SHOWCASE.map((project) => ({
+              id: project.id,
+              domain: project.domain,
+              content: (
+                <a
+                  href={`#showcase-${project.id}`}
+                  className="inline-flex min-h-11 items-center gap-space-sm rounded-sm font-medium text-primary hover:underline"
+                >
+                  {project.title}{" "}
+                  <span className="text-label-sm text-muted-foreground">
+                    {t(`projects.filter.${project.domain}`)}
+                  </span>
+                </a>
+              ),
+            })),
+          ]}
+        />
 
         <div className="mt-space-lg border-t border-border/60 pt-space-md lg:mt-space-xl lg:pt-space-lg">
           <a

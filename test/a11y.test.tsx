@@ -13,7 +13,6 @@ import { ShowcaseSection } from "@/components/shared/showcase-section";
 import { AboutSection } from "@/components/shared/about-section";
 import { SkillsSection } from "@/components/shared/skills-section";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
-import { TechChallengeSection } from "@/components/shared/tech-challenge-section";
 import { PrinciplesSection } from "@/components/shared/principles-section";
 import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
@@ -68,12 +67,7 @@ describe("axe accessibility audit", () => {
   });
 
   it("experience section has no accessibility violations", async () => {
-    const { container } = render(wrap(<ExperiencesSection t={t} lang="en" />));
-    expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it("tech challenges section has no accessibility violations", async () => {
-    const { container } = render(wrap(<TechChallengeSection t={t} />));
+    const { container } = render(wrap(<ExperiencesSection t={t} />));
     expect(await axe(container)).toHaveNoViolations();
   });
 

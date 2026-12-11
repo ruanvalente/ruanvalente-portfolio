@@ -18,50 +18,18 @@ function renderWithLanguage(ui: React.ReactElement, lang: Language = "en") {
   );
 }
 
-const DESCRIPTIONS_EN = [
-  "Frontend fundamentals: markup, styling and TypeScript, with responsive, accessible interfaces.",
-  "Frameworks used day to day to build web applications.",
-  "LLM integration and AI agents in the product.",
-  "Interfaces as systems: tokens, components and user-centered decisions.",
-  "Build, test and delivery tools for the work.",
-  "Performance, SEO, clean code and agile work.",
-];
-
-const DESCRIPTIONS_PT = [
-  "Base do frontend: marcação, estilo e TypeScript, com interfaces responsivas e acessíveis.",
-  "Frameworks usados no dia a dia para construir aplicações web.",
-  "Integração de LLMs e agentes de IA no produto.",
-  "Interfaces como sistemas: tokens, componentes e decisões centradas no usuário.",
-  "Ferramentas de build, testes e entrega do trabalho.",
-  "Performance, SEO, código limpo e trabalho ágil.",
-];
-
 describe("skills section", () => {
   it.each([
-    [
-      "en",
-      "✦ skills & expertise",
-      "The full toolkit from my portfolio — no percentages, just the tools I actually build with, grouped the way I use them.",
-      DESCRIPTIONS_EN,
-    ],
-    [
-      "pt-BR",
-      "✦ habilidades e expertise",
-      "O kit completo do meu portfólio — sem porcentagens, só as ferramentas com as quais eu realmente construo, agrupadas do jeito que eu as uso.",
-      DESCRIPTIONS_PT,
-    ],
+    ["en", "Areas of study and personal experimentation."],
+    ["pt-BR", "Áreas de estudo e experimentação pessoal."],
   ] as const)(
-    "renders the pill, subtitle and one description per card in %s",
-    (lang, pill, subtitle, descriptions) => {
+    "identifies the AI skills as study in %s",
+    (lang, description) => {
       const { container } = render(
         <SkillsSection t={createTranslator(lang)} />
       );
-      expect(screen.getByText(pill)).toBeInTheDocument();
-      expect(screen.getByText(subtitle)).toBeInTheDocument();
-      for (const description of descriptions) {
-        expect(screen.getByText(description)).toBeInTheDocument();
-      }
-      expect(container.querySelectorAll("article")).toHaveLength(6);
+      expect(screen.getByText(description)).toBeInTheDocument();
+      expect(container.querySelectorAll("article")).toHaveLength(8);
     }
   );
 
@@ -85,9 +53,9 @@ describe("skills section", () => {
   it("renders every skill as a pill and no icon inside the cards", () => {
     const { container } = render(<SkillsSection t={createTranslator("en")} />);
     expect(container.querySelectorAll("article svg")).toHaveLength(0);
-    expect(screen.getByText("Responsive Design")).toBeInTheDocument();
-    expect(screen.getByText("Prompt Engineering")).toBeInTheDocument();
-    expect(screen.getByText("Agile (Scrum/Kanban)")).toBeInTheDocument();
+    expect(screen.getByText("Web Accessibility")).toBeInTheDocument();
+    expect(screen.getByText("AI Agents")).toBeInTheDocument();
+    expect(screen.getByText("Agile Development")).toBeInTheDocument();
   });
 });
 
@@ -215,7 +183,7 @@ describe("CTA triangle pattern", () => {
     expect(cta?.children[0]).toHaveClass("tri-pattern");
     expect(cta?.children[1]).toHaveClass("wrap");
     expect(
-      screen.getByRole("heading", { name: /Let's build something/ })
+      screen.getByRole("heading", { name: /Have a software/ })
     ).toBeInTheDocument();
   });
 });

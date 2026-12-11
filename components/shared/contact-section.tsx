@@ -48,7 +48,7 @@ export function ContactSection({ t }: { t: Translator }) {
             />
           }
           align="left"
-          subtitle={`${t("contact.subtitle")} ${t("contact.subtitle2")}`}
+          subtitle={t("contact.subtitle")}
         />
 
         <div className="grid gap-6 md:grid-cols-2 md:items-start">
