@@ -1,12 +1,6 @@
-import {
-  ArrowUpRight,
-  Github,
-  Instagram,
-  Linkedin,
-  Mail,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
+import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 
 import { buttonVariants } from "@/components/ui/button";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_URL } from "@/lib/site";
@@ -15,19 +9,19 @@ import type { Translator } from "@/lib/i18n";
 const SOCIAL_LINKS: {
   label: string;
   href: string;
-  icon: LucideIcon;
+  icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
   external: boolean;
 }[] = [
   {
     label: "GitHub",
     href: "https://github.com/ruanvalente",
-    icon: Github,
+    icon: FaGithub,
     external: true,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/ruan-valente",
-    icon: Linkedin,
+    icon: FaLinkedinIn,
     external: true,
   },
   {
@@ -39,7 +33,7 @@ const SOCIAL_LINKS: {
   {
     label: "Instagram",
     href: INSTAGRAM_URL,
-    icon: Instagram,
+    icon: FaInstagram,
     external: true,
   },
   {
@@ -139,7 +133,7 @@ export function HeroSection({ t }: { t: Translator }) {
                         : {})}
                       className="inline-flex min-h-11 items-center gap-space-sm text-label-md text-muted-foreground transition-colors hover:text-primary"
                     >
-                      <Icon size={18} aria-hidden="true" />
+                      <Icon size={18} aria-hidden={true} />
                       {t(label)}
                     </a>
                   </li>

@@ -91,7 +91,7 @@ reviewable update without changing how CI measures the Home.
 ### Icons
 
 - Use Lucide (`lucide-react`) for UI icons.
-- `react-icons/si` is used ONLY for brand icons in `TechBadge` (`components/shared/techbadge.tsx`): 9 `Si*` icons (HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue.js, Angular, Node.js) with no Lucide equivalent. Do NOT remove `react-icons` — it exists for those brand icons only.
+- Use `react-icons` for brand icons: Simple Icons for technology badges and Font Awesome 6 for GitHub, LinkedIn, and Instagram.
 
 ## 📄 License
 

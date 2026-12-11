@@ -1,4 +1,5 @@
-import { Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { SectionHeader, SectionTitle } from "./section-header";
 import { ContactForm } from "./contact-form";
 import { CopyEmailButton } from "./copy-email-button";
@@ -19,20 +20,20 @@ export function ContactSection({ t }: { t: Translator }) {
       label: t("contact.linkedin"),
       value: "linkedin.com/in/ruan-valente",
       href: "https://www.linkedin.com/in/ruan-valente",
-      icon: <Linkedin size={24} aria-hidden="true" />,
+      icon: <FaLinkedinIn size={24} aria-hidden="true" />,
     },
     {
       label: t("contact.github"),
       value: "github.com/ruanvalente",
       href: "https://github.com/ruanvalente",
-      icon: <Github size={24} aria-hidden="true" />,
+      icon: <FaGithub size={24} aria-hidden="true" />,
     },
     {
       label: t("contact.instagram"),
       value: "instagram.com/ruanvalente96",
       href: INSTAGRAM_URL,
       ariaLabel: "Instagram — ruanvalente96",
-      icon: <Instagram size={24} aria-hidden="true" />,
+      icon: <FaInstagram size={24} aria-hidden="true" />,
     },
   ];
 
