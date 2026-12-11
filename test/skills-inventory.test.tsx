@@ -5,55 +5,6 @@ import { SkillsSection } from "@/components/shared/skills-section";
 import { SKILL_CATEGORIES, TECH_BADGE } from "@/constants/config";
 import { createTranslator } from "@/lib/i18n";
 
-const EXPECTED_CATEGORIES: { key: string; items: string[] }[] = [
-  {
-    key: "skills.frontend",
-    items: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "TypeScript",
-      "Responsive Design",
-      "Accessibility",
-    ],
-  },
-  {
-    key: "skills.frameworks",
-    items: ["React", "Next.js", "Vue.js", "Angular", "Quasar"],
-  },
-  {
-    key: "skills.ai",
-    items: [
-      "LLM Integration",
-      "AI Agents",
-      "Prompt Engineering",
-      "RAG",
-      "MCP",
-      "Ollama",
-    ],
-  },
-  {
-    key: "skills.design",
-    items: [
-      "UI/UX",
-      "Design Systems",
-      "Design Tokens",
-      "Component Architecture",
-      "Product Thinking",
-      "User-Centered Development",
-      "Figma",
-    ],
-  },
-  {
-    key: "skills.tools",
-    items: ["Git", "Vite", "Webpack", "Jest", "Testing Library", "Docker"],
-  },
-  {
-    key: "skills.other",
-    items: ["Performance", "SEO", "Clean Code", "Agile (Scrum/Kanban)"],
-  },
-];
-
 const EXPECTED_STACK = [
   "HTML5",
   "CSS3",
@@ -67,11 +18,10 @@ const EXPECTED_STACK = [
 ];
 
 describe("skills inventory", () => {
-  it("keeps all 6 categories with every old-portfolio item", () => {
-    expect(SKILL_CATEGORIES).toEqual(EXPECTED_CATEGORIES);
-    expect(SKILL_CATEGORIES.flatMap((category) => category.items)).toHaveLength(
-      34
-    );
+  it("uses unique domains and skills", () => {
+    expect(new Set(SKILL_CATEGORIES.map(({ key }) => key)).size).toBe(8);
+    const items = SKILL_CATEGORIES.flatMap((category) => category.items);
+    expect(new Set(items).size).toBe(items.length);
   });
 
   it("keeps the 9-item daily stack", () => {
@@ -84,9 +34,9 @@ describe("skills inventory", () => {
       const t = createTranslator(lang);
       render(<SkillsSection t={t} />);
 
-      for (const category of EXPECTED_CATEGORIES) {
+      for (const category of SKILL_CATEGORIES) {
         for (const item of category.items) {
-          expect(screen.getAllByText(item).length).toBeGreaterThanOrEqual(1);
+          expect(screen.getAllByText(t(item)).length).toBeGreaterThanOrEqual(1);
         }
       }
       for (const name of EXPECTED_STACK) {

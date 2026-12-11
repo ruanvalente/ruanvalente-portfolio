@@ -1,29 +1,7 @@
 import { EXPERIENCES } from "@/constants/config";
 import { ExperienceCard } from "./experience-card";
 import { SectionTitle } from "./section-header";
-import { hasTranslation, translate, type Translator } from "@/lib/i18n";
-import type { Language } from "@/types";
-
-const EXPERIENCE_FIELDS = [
-  "title",
-  "company",
-  "period",
-  "description",
-] as const;
-
-function getTranslatedExperience(index: number, t: Translator, lang: Language) {
-  const otherLang: Language = lang === "pt-BR" ? "en" : "pt-BR";
-  const translations = EXPERIENCE_FIELDS.map((field) => {
-    const key = `experience.job${index}.${field}`;
-    if (hasTranslation(lang, key)) return t(key);
-    if (hasTranslation(otherLang, key)) return translate(otherLang, key);
-    return EXPERIENCES[index][field];
-  });
-
-  const [title, company, period, description] = translations;
-
-  return { title, company, period, description };
-}
+import type { Translator } from "@/lib/i18n";
 
 function chunk<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
@@ -33,20 +11,8 @@ function chunk<T>(items: T[], size: number): T[][] {
   return rows;
 }
 
-export function ExperiencesSection({
-  t,
-  lang,
-}: {
-  t: Translator;
-  lang: Language;
-}) {
-  const items = EXPERIENCES.map((experience, index) => ({
-    ...getTranslatedExperience(index, t, lang),
-    technologies: experience.technologies,
-    index,
-  }));
-
-  const rows = chunk(items, 2);
+export function ExperiencesSection({ t }: { t: Translator }) {
+  const rows = chunk(EXPERIENCES, 2);
 
   return (
     <section
@@ -76,7 +42,7 @@ export function ExperiencesSection({
               className="grid gap-space-md md:grid-cols-2 md:gap-6"
             >
               {row.map((item) => (
-                <li key={item.index} className="flex gap-space-md">
+                <li key={item.id} className="flex gap-space-md">
                   <span
                     aria-hidden="true"
                     className="mt-space-lg flex size-4 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-surface-container"
@@ -85,12 +51,20 @@ export function ExperiencesSection({
                   </span>
                   <div className="min-w-0 flex-1">
                     <ExperienceCard
-                      title={item.title}
-                      company={item.company}
-                      period={item.period}
-                      description={item.description}
+                      title={t(`experience.${item.id}.title`)}
+                      company={t(`experience.${item.id}.company`)}
+                      period={t(`experience.${item.id}.period`)}
+                      previousRole={
+                        item.previousRole
+                          ? {
+                              title: t(`${item.previousRole}.title`),
+                              period: t(`${item.previousRole}.period`),
+                            }
+                          : undefined
+                      }
+                      description={t(`experience.${item.id}.description`)}
                       technologies={item.technologies}
-                      isCurrent={item.index === 0}
+                      isCurrent={item.isCurrent}
                       currentLabel={t("experience.current")}
                       detailsLabel={t("experience.details")}
                     />

@@ -20,7 +20,7 @@ describe("CtaSection", () => {
     renderWithLanguage(<CtaSection t={createTranslator("en")} />);
     expect(
       screen.getByRole("heading", {
-        name: "Let's build something amazing together",
+        name: "Have a software project in mind?",
       })
     ).toBeInTheDocument();
   });
@@ -29,7 +29,7 @@ describe("CtaSection", () => {
     renderWithLanguage(<CtaSection t={createTranslator("pt-BR")} />, "pt-BR");
     expect(
       screen.getByRole("heading", {
-        name: "Vamos construir algo incrível juntos",
+        name: "Tem um projeto de software em mente?",
       })
     ).toBeInTheDocument();
   });
@@ -38,7 +38,7 @@ describe("CtaSection", () => {
     renderWithLanguage(<CtaSection t={createTranslator("en")} />);
     expect(
       screen.getByText(
-        "Belém-PA, Brazil · Feel free to reach out — frontend, design systems and accessibility are where I can help most."
+        "Based in Belém, Brazil. Open to collaborating on web and mobile applications, cloud solutions, and AI-powered products."
       )
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "More about me" })).toHaveAttribute(

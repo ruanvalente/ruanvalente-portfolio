@@ -7,7 +7,6 @@ import { AboutSection } from "@/components/shared/about-section";
 import { SkillsSection } from "@/components/shared/skills-section";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
 import { ProjectsSection } from "@/components/shared/projects-section";
-import { TechChallengeSection } from "@/components/shared/tech-challenge-section";
 import { PrinciplesSection } from "@/components/shared/principles-section";
 import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
@@ -35,16 +34,13 @@ export default async function Home() {
         <AboutSection t={t} />
       </SectionReveal>
       <SectionReveal>
-        <ExperiencesSection t={t} lang={lang} />
+        <ExperiencesSection t={t} />
       </SectionReveal>
       <SectionReveal>
         <SkillsSection t={t} />
       </SectionReveal>
       <SectionReveal>
         <PrinciplesSection t={t} />
-      </SectionReveal>
-      <SectionReveal>
-        <TechChallengeSection t={t} />
       </SectionReveal>
       <SectionReveal>
         <CtaSection t={t} />
