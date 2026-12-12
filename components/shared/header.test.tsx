@@ -17,25 +17,15 @@ describe("Header language toggle", () => {
     );
   }
 
-  it("changes language from the mobile menu", async () => {
+  it("links the mobile language control to the Brazilian Portuguese route", async () => {
     const user = userEvent.setup();
     renderHeader();
 
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     const mobileMenu = within(document.getElementById("mobile-menu")!);
-
-    await user.click(
-      mobileMenu.getByRole("button", { name: "Change language" })
-    );
-    await user.click(
-      await screen.findByRole("menuitem", { name: /Portuguese/ })
-    );
-
-    expect(document.cookie).toContain("language=pt-BR");
-    expect(document.getElementById("mobile-menu")).toHaveAttribute(
-      "aria-hidden",
-      "false"
-    );
+    expect(
+      mobileMenu.getByRole("link", { name: "Change language: Portuguese" })
+    ).toHaveAttribute("href", "/pt-br");
   });
 
   it("changes theme from the mobile menu", async () => {

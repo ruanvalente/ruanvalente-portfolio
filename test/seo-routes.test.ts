@@ -4,12 +4,21 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { SITE_URL } from "@/lib/site";
 
-it("lets crawlers find the canonical home page through the sitemap", () => {
+it("lets crawlers find both self-canonical variants and reciprocal alternates", () => {
   expect(robots()).toEqual({
     rules: { userAgent: "*", allow: "/" },
     sitemap: `${SITE_URL}/sitemap.xml`,
   });
-  expect(sitemap()).toMatchObject([
-    { url: SITE_URL, lastModified: expect.any(Date) },
-  ]);
+  const languages = {
+    en: `${SITE_URL}/`,
+    "pt-BR": `${SITE_URL}/pt-br`,
+    "x-default": `${SITE_URL}/`,
+  };
+
+  expect(sitemap()).toEqual(
+    [languages.en, languages["pt-BR"]].map((url) => ({
+      url,
+      alternates: { languages },
+    }))
+  );
 });

@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 import { Archivo, Playfair_Display, JetBrains_Mono } from "next/font/google";
 
@@ -10,7 +10,12 @@ import { MotionProvider } from "@/components/shared/motion-provider";
 
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
-import { getLanguage, LANGUAGE_COOKIE } from "@/lib/i18n";
+import {
+  getSocialImagePath,
+  LANGUAGE_ALTERNATES,
+  LANGUAGE_HEADER,
+  LANGUAGE_PATHS,
+} from "@/lib/locale";
 import { ThemeProvider } from "@/context/theme-context";
 import { getTheme, getThemeColorMetas, THEME_COOKIE } from "@/lib/theme";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -91,9 +96,13 @@ const COPY = {
   },
 } as const;
 
+async function getRequestLanguage() {
+  const requestHeaders = await headers();
+  return requestHeaders.get(LANGUAGE_HEADER) === "pt-BR" ? "pt-BR" : "en";
+}
+
 export async function generateMetadata(): Promise<Metadata> {
-  const cookieStore = await cookies();
-  const lang = getLanguage(cookieStore.get(LANGUAGE_COOKIE)?.value);
+  const lang = await getRequestLanguage();
   const copy = COPY[lang];
 
   return {
@@ -112,7 +121,8 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: SITE_AUTHOR,
     publisher: SITE_AUTHOR,
     alternates: {
-      canonical: "/",
+      canonical: LANGUAGE_PATHS[lang],
+      languages: LANGUAGE_ALTERNATES,
     },
     robots: {
       index: true,
@@ -126,14 +136,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: lang === "pt-BR" ? "pt_BR" : "en_US",
-      url: SITE_URL,
+      url: LANGUAGE_PATHS[lang],
       title: copy.title,
       description: copy.description,
       siteName: SITE_NAME,
     },
     twitter: {
       card: "summary_large_image",
-      images: [{ url: "/opengraph-image", alt: SITE_AUTHOR }],
+      images: [{ url: getSocialImagePath(lang), alt: copy.title }],
       title: copy.title,
       description: copy.description,
       creator: "@ruantux",
@@ -167,7 +177,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
-  const lang = getLanguage(cookieStore.get(LANGUAGE_COOKIE)?.value);
+  const lang = await getRequestLanguage();
   const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
 
   return (
@@ -182,11 +192,6 @@ export default async function RootLayout({
         id="top"
         className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} font-sans antialiased`}
       >
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var l=localStorage.getItem("language");if(l!=="pt-BR"&&l!=="en")return;document.cookie="language="+l+"; path=/; max-age=31536000; samesite=lax";if(l===document.documentElement.lang)return;if(sessionStorage.getItem("language-migrating"))return;sessionStorage.setItem("language-migrating","1");window.location.reload();}catch(e){}})();`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

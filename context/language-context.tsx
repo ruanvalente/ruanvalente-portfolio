@@ -1,21 +1,12 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react";
-import { useRouter } from "next/navigation";
+import { createContext, useContext, type ReactNode } from "react";
 
-import { createTranslator, LANGUAGE_COOKIE } from "@/lib/i18n";
+import { createTranslator, type Translator } from "@/lib/i18n";
 import type { Language } from "@/types";
-import type { Translator } from "@/lib/i18n";
 
 type LanguageContextType = {
   language: Language;
-  setLanguage: (language: Language) => void;
   t: Translator;
 };
 
@@ -30,28 +21,13 @@ export function LanguageProvider({
   children: ReactNode;
   initialLanguage: Language;
 }) {
-  const [language, setLanguageState] = useState<Language>(initialLanguage);
-  const router = useRouter();
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
-  const setLanguage = (newLanguage: Language) => {
-    setLanguageState(newLanguage);
-    document.cookie = `${LANGUAGE_COOKIE}=${newLanguage}; path=/; max-age=31536000; samesite=lax`;
-    try {
-      localStorage.setItem(LANGUAGE_COOKIE, newLanguage);
-    } catch {
-      // localStorage may be unavailable (e.g. private browsing mode)
-    }
-    router.refresh();
-  };
-
-  const t = createTranslator(language);
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider
+      value={{
+        language: initialLanguage,
+        t: createTranslator(initialLanguage),
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );
