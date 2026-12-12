@@ -1,0 +1,185 @@
+name: Admin 71 - Prova isolada com GitHub App
+
+on:
+  push:
+    branches: [spike/admin-71-secure-runner]
+
+permissions: {}
+
+concurrency:
+  group: admin-71-github-app-proof
+  cancel-in-progress: false
+
+jobs:
+  app-proof:
+    name: Validar identidade da App no portfólio
+    if: github.repository == 'ruanvalente/ruanvalente-portfolio' && github.event_name == 'push' && github.ref == 'refs/heads/spike/admin-71-secure-runner'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: admin-71-spike-temporario
+    steps:
+      - name: Verificar se o segredo temporário está configurado
+        shell: bash
+        env:
+          HAS_PRIVATE_KEY: "${{ secrets.PORTFOLIO_SPIKE_APP_PRIVATE_KEY != '' }}"
+        run: |
+          if [[ "$HAS_PRIVATE_KEY" != "true" ]]; then
+            echo "::error::Configure PORTFOLIO_SPIKE_APP_PRIVATE_KEY somente no ambiente admin-71-spike-temporario."
+            exit 1
+          fi
+      - name: Emitir token de instalação restrito ao portfólio
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23lihwq0pYNbkAqxae
+          private-key: "${{ secrets.PORTFOLIO_SPIKE_APP_PRIVATE_KEY }}"
+          owner: ruanvalente
+          repositories: ruanvalente-portfolio
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+          permission-statuses: read
+          skip-token-revoke: false
+      - name: Criar somente um PR em rascunho nas branches da prova
+        shell: bash
+        env:
+          APP_TOKEN: "${{ steps.app.outputs.token }}"
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          
+          OWNER = "ruanvalente"
+          NAME = "ruanvalente-portfolio"
+          REPO = f"{OWNER}/{NAME}"
+          PREFIX = f"/repos/{REPO}"
+          RUNNER = "spike/admin-71-secure-runner"
+          BASE = "spike/admin-71-app-base"
+          HEAD = "spike/admin-71-app-fixture"
+          APP = "ruan-valente-portfolio-editorial[bot]"
+          MAIN = "2a7bd8d6910abfbafd8b5b6c834b892b8dc92ec6"
+          PATH = "docs/spikes/71-app-token-fixture.json"
+          API = "https://api.github.com"
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          class GitHub:
+              def __init__(self, token):
+                  self.headers = {
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": "Bearer " + token,
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "Content-Type": "application/json",
+                  }
+                  self.opener = urllib.request.build_opener(NoRedirect())
+          
+              def call(self, method, path, value=None, missing=False):
+                  if not path.startswith("/") or path.startswith("//"):
+                      raise RuntimeError("Destino desconhecido.")
+                  body = json.dumps(value).encode() if value is not None else None
+                  req = urllib.request.Request(API + path, data=body, headers=self.headers, method=method)
+                  try:
+                      with self.opener.open(req, timeout=25) as res:
+                          return json.load(res)
+                  except urllib.error.HTTPError as e:
+                      if missing and e.code == 404:
+                          return None
+                      raise RuntimeError(f"GitHub HTTP {e.code} em {method} {path.split('?')[0]}. Resposta omitida.") from None
+          
+          def proof(api):
+              def call(method, path, value=None, missing=False):
+                  return api.call(method, PREFIX + path, value, missing)
+          
+              def ref(branch, missing=False):
+                  v = call("GET", "/git/ref/heads/" + branch, missing=missing)
+                  return v["object"]["sha"] if v else None
+          
+              def new_ref(branch, sha):
+                  if branch not in (BASE, HEAD):
+                      raise RuntimeError("Branch fora da prova.")
+                  return call("POST", "/git/refs", {"ref": "refs/heads/" + branch, "sha": sha})
+          
+              selected = api.call("GET", "/installation/repositories?per_page=2")
+              if selected["total_count"] != 1 or [r["full_name"] for r in selected["repositories"]] != [REPO]:
+                  raise RuntimeError("O token não está restrito ao repositório autorizado.")
+              if ref("main") != MAIN:
+                  raise RuntimeError("A base main mudou desde a preparação; não prossiga sem reconferir.")
+              base_tree = call("GET", f"/git/commits/{MAIN}")["tree"]["sha"]
+              payload = json.dumps(
+                  {"issue": 71, "purpose": "Fixture sintética da prova de integração",
+                   "draft": {"pt-BR": "Registro fictício", "en": "Synthetic entry"}},
+                  ensure_ascii=False, indent=2
+              ) + "\n"
+              tree = call("POST", "/git/trees", {"base_tree": base_tree, "tree": [
+                  {"path": PATH, "mode": "100644", "type": "blob", "content": payload}
+              ]})["sha"]
+              previous_base = ref(BASE, missing=True)
+              if previous_base is None:
+                  new_ref(BASE, MAIN)
+              elif previous_base != MAIN:
+                  raise RuntimeError("A branch base já existe com outro commit.")
+              head = ref(HEAD, missing=True)
+              if head is None:
+                  c = call("POST", "/git/commits", {
+                      "message": "test(admin): add synthetic App-token fixture for #71",
+                      "tree": tree, "parents": [MAIN],
+                  })
+                  head = c["sha"]
+                  new_ref(HEAD, head)
+              else:
+                  c = call("GET", "/git/commits/" + head)
+                  if c["tree"]["sha"] != tree or [p["sha"] for p in c["parents"]] != [MAIN]:
+                      raise RuntimeError("A branch de teste já existe com outro conteúdo.")
+              spec = urllib.parse.urlencode({"state": "all", "base": BASE, "head": OWNER + ":" + HEAD, "per_page": "5"})
+              found = call("GET", "/pulls?" + spec)
+              if len(found) > 1:
+                  raise RuntimeError("Já existe mais de um PR para a mesma prova.")
+              if found:
+                  pr = found[0]
+              else:
+                  pr = call("POST", "/pulls", {
+                      "title": "test(admin): provar CI, Codex e preview com a GitHub App (#71)",
+                      "base": BASE, "head": HEAD, "draft": True,
+                      "body": "Refs #71. PR de prova, não integrar. Alvo isolado da main. Fixture sintética, sem deploy de produção.",
+                  })
+              if pr["user"]["login"] != APP or pr["head"]["sha"] != head or pr["base"]["ref"] != BASE:
+                  raise RuntimeError("Autoria, base ou commit do PR não correspondem à prova.")
+              print("PR do bot:", pr["html_url"], "| head:", head[:9])
+              if pr["state"] != "open" or not pr["draft"]:
+                  raise RuntimeError("A prova não está aberta como rascunho; não solicitar revisão novamente.")
+              number = int(pr["number"])
+              comments_path = f"/issues/{number}/comments"
+              comments = call("GET", comments_path + "?per_page=100")
+              if any(x["body"].strip() == "@codex review" or
+                     (x["user"]["login"] == "chatgpt-codex-connector[bot]" and head in x["body"])
+                     for x in comments):
+                  print("Já existe pedido/revisão: não duplicado.")
+              else:
+                  comment = call("POST", comments_path, {"body": "@codex review"})
+                  if comment["user"]["login"] != APP:
+                      raise RuntimeError("O comentário não foi atribuído ao bot esperado.")
+                  print("Pedido de revisão visível em:", comment["html_url"])
+              call("GET", f"/actions/runs?head_sha={head}&per_page=1")
+              call("GET", f"/commits/{head}/status")
+              if ref("main") != MAIN:
+                  raise RuntimeError("A main mudou externamente durante a prova; verificar separadamente.")
+              print("Leitura de CI/status acessível. A confirmação é feita depois, pelo SHA do PR.")
+          
+          def main():
+              if (os.environ.get("GITHUB_REPOSITORY") != REPO or
+                  os.environ.get("GITHUB_EVENT_NAME") != "push" or
+                  os.environ.get("GITHUB_REF") != "refs/heads/" + RUNNER):
+                  raise RuntimeError("Condição de isolamento não satisfeita.")
+              token = os.environ.get("APP_TOKEN")
+              if not token:
+                  raise RuntimeError("Token de instalação indisponível.")
+              proof(GitHub(token))
+          
+          if __name__ == "__main__":
+              main()
+          PY
