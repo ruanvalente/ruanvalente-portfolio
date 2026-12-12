@@ -92,7 +92,8 @@ test("keeps the first save across tabs and sessions without publishing", async (
   ).toBeVisible();
   await expect(other.getByRole("status")).toHaveText("Alterações não salvas");
 
-  await page.getByRole("button", { name: "Sair", exact: true }).click();
+  await page.getByRole("button", { name: "Conta de Ruan Valente" }).click();
+  await page.getByRole("menuitem", { name: "Sair", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Entrar com GitHub" })
   ).toBeVisible();

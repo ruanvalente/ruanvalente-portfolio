@@ -3,38 +3,29 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AdminPage from "./page";
 
-const stubs = vi.hoisted(() => ({
-  getAdmin: vi.fn(),
-  hasSession: vi.fn(),
-}));
-vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+const stubs = vi.hoisted(() => ({ readAdminAccess: vi.fn() }));
+vi.mock("@/lib/admin/access", () => stubs);
 vi.mock("next/navigation", () => ({
   notFound() {
     throw new Error("Not Found");
   },
-}));
-vi.mock("@/lib/admin/auth", () => ({
-  adminAuthForHost: stubs.getAdmin,
-  hasAdminSession: stubs.hasSession,
+  redirect(path: string) {
+    throw new Error(`Redirect: ${path}`);
+  },
 }));
 
-beforeEach(() => {
-  stubs.getAdmin.mockReset();
-  stubs.hasSession.mockReset();
-});
+beforeEach(() => stubs.readAdminAccess.mockReset());
 
 describe("admin page", () => {
   it("hides the route without configuration", async () => {
-    stubs.getAdmin.mockReturnValue(null);
+    stubs.readAdminAccess.mockResolvedValue("unavailable");
     await expect(
       AdminPage({ searchParams: Promise.resolve({}) })
     ).rejects.toThrow("Not Found");
-    expect(stubs.hasSession).not.toHaveBeenCalled();
   });
 
   it("shows sign-in and only shows generic error text", async () => {
-    stubs.getAdmin.mockReturnValue({});
-    stubs.hasSession.mockResolvedValue(false);
+    stubs.readAdminAccess.mockResolvedValue("guest");
     render(
       await AdminPage({
         searchParams: Promise.resolve({ error: "private-value" }),
@@ -52,8 +43,7 @@ describe("admin page", () => {
   });
 
   it("explains access denial without showing the account identity", async () => {
-    stubs.getAdmin.mockReturnValue({});
-    stubs.hasSession.mockResolvedValue(false);
+    stubs.readAdminAccess.mockResolvedValue("guest");
     render(
       await AdminPage({
         searchParams: Promise.resolve({ error: "AccessDenied" }),
@@ -64,15 +54,10 @@ describe("admin page", () => {
     );
   });
 
-  it("shows logout for the owner", async () => {
-    stubs.getAdmin.mockReturnValue({});
-    stubs.hasSession.mockResolvedValue(true);
-    render(await AdminPage({ searchParams: Promise.resolve({}) }));
-    expect(
-      screen.getByRole("button", { name: "Sair" }).closest("form")
-    ).toHaveAttribute("action", "/api/admin/auth/logout");
-    expect(
-      screen.queryByRole("button", { name: "Entrar com GitHub" })
-    ).not.toBeInTheDocument();
+  it("redirects the owner to the available editorial section", async () => {
+    stubs.readAdminAccess.mockResolvedValue("owner");
+    await expect(
+      AdminPage({ searchParams: Promise.resolve({}) })
+    ).rejects.toThrow("Redirect: /admin/experiencias");
   });
 });
