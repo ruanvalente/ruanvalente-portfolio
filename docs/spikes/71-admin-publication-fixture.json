@@ -1,0 +1,28 @@
+{
+  "purpose": "Fixture sintética para validar CI, Codex e Preview. Não integrar em produção.",
+  "issue": 71,
+  "payload": {
+    "schemaVersion": 1,
+    "experiences": [
+      {
+        "id": "fixture-71-example",
+        "company": "Estúdio Exemplo",
+        "start": "2025-01",
+        "end": null,
+        "technologies": [
+          "TypeScript"
+        ],
+        "locales": {
+          "pt-BR": {
+            "title": "Experiência de teste",
+            "description": "Registro fictício, apenas para a prova técnica."
+          },
+          "en": {
+            "title": "Test experience",
+            "description": "Synthetic entry for the integration check only."
+          }
+        }
+      }
+    ]
+  }
+}
