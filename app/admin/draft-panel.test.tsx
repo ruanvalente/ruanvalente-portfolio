@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { publishedExperienceDraft } from "@/lib/experiences";
@@ -132,4 +138,32 @@ it("handles disconnected storage without reporting a successful save", async () 
   click("Abrir rascunho");
   expect(await screen.findByRole("alert")).toHaveTextContent("Tente novamente");
   expect(screen.queryByText("Rascunho salvo")).not.toBeInTheDocument();
+});
+
+it("disables editing and does not confirm a save while the request is pending", async () => {
+  let finishSave!: (response: Response) => void;
+  const response = new Promise<Response>((resolve) => {
+    finishSave = resolve;
+  });
+  const result = structuredClone(saved);
+  result.content.experiences[0].translations["pt-BR"].title = "Novo cargo";
+
+  fetcher.mockResolvedValueOnce(json(empty)).mockReturnValueOnce(response);
+  render(<DraftPanel />);
+  click("Abrir rascunho");
+  const input = await screen.findByLabelText("Cargo (PT-BR)");
+  fireEvent.change(input, { target: { value: "Novo cargo" } });
+  click("Salvar rascunho");
+
+  expect(screen.getByRole("status")).toHaveTextContent("Aguarde…");
+  expect(input).toBeDisabled();
+  expect(
+    screen.getByRole("button", { name: "Salvar rascunho" })
+  ).toBeDisabled();
+  expect(screen.queryByText("Rascunho salvo")).not.toBeInTheDocument();
+
+  await act(async () => finishSave(json(result)));
+  expect(screen.getByRole("status")).toHaveTextContent("Rascunho salvo");
+  expect(input).toBeEnabled();
+  expect(input).toHaveValue("Novo cargo");
 });
