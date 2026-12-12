@@ -245,7 +245,7 @@ function CompressorMock() {
         <p className="text-xs text-muted-foreground">
           {t("showcase.mock.compressor.drop")}
         </p>
-        <p className="text-[10px] text-muted-foreground/70">
+        <p className="text-[10px] text-muted-foreground">
           {t("showcase.mock.compressor.formats")}
         </p>
       </div>
