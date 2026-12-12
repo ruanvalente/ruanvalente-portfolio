@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "experiences": [
+    {
+      "id": "compass",
+      "company": "Compass UOL",
+      "period": {
+        "start": "2022-10",
+        "end": null
+      },
+      "technologies": [
+        "React",
+        "Next.js",
+        "Vue.js",
+        "Quasar Framework",
+        "TypeScript",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "NestJS",
+        "Java",
+        "Design Systems",
+        "Micro Frontends",
+        "REST APIs",
+        "Oracle Cloud Commerce (OCC)",
+        "Web Performance",
+        "Accessibility (WCAG)",
+        "Clean Code",
+        "Code Review",
+        "Scrum",
+        "Kanban"
+      ],
+      "translations": {
+        "en": {
+          "title": "Mid-level Frontend Developer",
+          "description": "I build and evolve software for medium- and large-scale projects in e-commerce, telecommunications, financial services, and automotive.\n\nKey contributions:\n- Led frontend work on a telecommunications project, contributing architecture decisions and code reviews.\n- Built and maintained corporate design systems with React and TypeScript, with attention to accessibility and reuse.\n- Developed e-commerce components integrated with Oracle Cloud Commerce, with a focus on performance.\n- Worked with multidisciplinary teams on application development, API integration, testing, and continuous delivery."
+        },
+        "pt-BR": {
+          "title": "Desenvolvedor Frontend Pleno",
+          "description": "Desenvolvo e evoluo software em projetos de médio e grande porte nos setores de e-commerce, telecomunicações, serviços financeiros e indústria automobilística.\n\nPrincipais contribuições:\n- Liderança técnica de frontend em um projeto de telecomunicações, com decisões de arquitetura e revisão de código.\n- Desenvolvimento e manutenção de design systems corporativos com React e TypeScript, com atenção à acessibilidade e à reutilização.\n- Desenvolvimento de componentes de e-commerce integrados ao Oracle Cloud Commerce, com foco em performance.\n- Colaboração com equipes multidisciplinares em desenvolvimento, integração de APIs, testes e entrega contínua."
+        }
+      }
+    },
+    {
+      "id": "celk",
+      "company": "CELK Sistemas",
+      "period": {
+        "start": "2022-03",
+        "end": "2022-10"
+      },
+      "technologies": [
+        "React.js",
+        "AngularJS",
+        "Flutter",
+        "Material UI",
+        "Java",
+        "Spring",
+        "MySQL",
+        "PostgreSQL",
+        "Oracle Database",
+        "API Integration",
+        "Mobile Development",
+        "Web Development",
+        "Performance",
+        "Responsiveness",
+        "Scrum",
+        "Kanban"
+      ],
+      "translations": {
+        "en": {
+          "title": "Frontend Developer II",
+          "description": "I helped build web and mobile systems for public health, including prehospital care and real-time incident monitoring.\n\nKey contributions:\n- Developed web and mobile features with React, AngularJS, and Flutter.\n- Collaborated on Java and Spring backend work and integration with APIs and relational databases.\n- Improved responsive interfaces and evolved workflows with product and quality teams."
+        },
+        "pt-BR": {
+          "title": "Desenvolvedor Frontend II",
+          "description": "Participei do desenvolvimento de sistemas web e mobile para gestão de saúde pública, incluindo atendimento pré-hospitalar e monitoramento de ocorrências em tempo real.\n\nPrincipais contribuições:\n- Desenvolvimento de funcionalidades web e mobile com React, AngularJS e Flutter.\n- Colaboração no backend com Java e Spring e na integração com APIs e bancos relacionais.\n- Evolução de interfaces responsivas e fluxos de trabalho em colaboração com equipes de produto e qualidade."
+        }
+      },
+      "previousRole": {
+        "period": {
+          "start": "2021-07",
+          "end": "2022-03"
+        },
+        "title": {
+          "en": "Frontend Developer",
+          "pt-BR": "Desenvolvedor Frontend"
+        }
+      }
+    },
+    {
+      "id": "sigtrans",
+      "company": "Consórcio SIGTRANS",
+      "period": {
+        "start": "2020-12",
+        "end": "2021-07"
+      },
+      "technologies": [
+        "Angular",
+        "Angular Material",
+        "TypeScript",
+        "JavaScript",
+        "Ionic",
+        "HTML5",
+        "CSS3",
+        "SCSS",
+        "Bootstrap",
+        "Web Development",
+        "Mobile Development",
+        "Responsiveness",
+        "Code Review",
+        "Scrum",
+        "Kanban"
+      ],
+      "translations": {
+        "en": {
+          "title": "Junior Frontend Web Developer",
+          "description": "I helped modernize government systems for urban mobility and public administration.\n\nKey contributions:\n- Developed web and mobile features with Angular, Angular Material, and Ionic.\n- Worked on Talonário Eletrônico, Sistema de Gestão de Infrações (SGI), and the vehicle procedures checklist.\n- Integrated REST APIs and maintained existing applications."
+        },
+        "pt-BR": {
+          "title": "Desenvolvedor Web Frontend JR",
+          "description": "Participei da modernização de sistemas governamentais de mobilidade urbana e gestão pública.\n\nPrincipais contribuições:\n- Desenvolvimento de funcionalidades web e mobile com Angular, Angular Material e Ionic.\n- Evolução do Talonário Eletrônico, do Sistema de Gestão de Infrações (SGI) e do Checklist de Procedimentos de Veículos.\n- Integração com APIs REST e manutenção de aplicações existentes."
+        }
+      }
+    },
+    {
+      "id": "iago",
+      "company": "Iago Cavalcante Desenvolvimento e Consultoria",
+      "period": {
+        "start": "2020-09",
+        "end": "2021-09"
+      },
+      "technologies": [
+        "Quasar Framework",
+        "JavaScript",
+        "AdonisJS",
+        "CSS",
+        "HTML",
+        "Git",
+        "GitLab",
+        "ESLint",
+        "Docker",
+        "Web Development",
+        "Responsiveness",
+        "Code Review",
+        "Agile Methodologies",
+        "Continuous Integration"
+      ],
+      "translations": {
+        "en": {
+          "title": "Junior Developer",
+          "description": "I contributed to the development and maintenance of web applications for ERP workflows.\n\nKey contributions:\n- Built responsive interfaces with Vue.js and Quasar.\n- Collaborated on Node.js and AdonisJS services and MySQL data modeling.\n- Used Docker to standardize environments and support ongoing maintenance."
+        },
+        "pt-BR": {
+          "title": "Desenvolvedor Jr",
+          "description": "Contribuí para o desenvolvimento e a manutenção de aplicações web voltadas a processos de ERP.\n\nPrincipais contribuições:\n- Desenvolvimento de interfaces responsivas com Vue.js e Quasar.\n- Colaboração em serviços com Node.js e AdonisJS e na modelagem de dados com MySQL.\n- Uso de Docker para padronizar ambientes e apoiar a manutenção das aplicações."
+        }
+      }
+    }
+  ]
+}

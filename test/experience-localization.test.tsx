@@ -30,7 +30,9 @@ describe("Portfolio localization", () => {
   ] as const)(
     "keeps the displayed career periods in $language",
     ({ language, periods }) => {
-      render(<ExperiencesSection t={createTranslator(language)} />);
+      render(
+        <ExperiencesSection lang={language} t={createTranslator(language)} />
+      );
 
       for (const period of periods) {
         expect(screen.getByText(period)).toBeInTheDocument();

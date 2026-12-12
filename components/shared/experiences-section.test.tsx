@@ -1,34 +1,53 @@
-import { render, screen } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { EXPERIENCES } from "@/constants/config";
-import { createTranslator, hasTranslation } from "@/lib/i18n";
+import { createTranslator } from "@/lib/i18n";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
 
 describe("ExperiencesSection", () => {
   it.each([
-    ["en", "Mid-level Frontend Developer", "Software Engineering Experience"],
+    [
+      "en",
+      "Software Engineering Experience",
+      [
+        "Mid-level Frontend Developer",
+        "Frontend Developer II",
+        "Junior Frontend Web Developer",
+        "Junior Developer",
+      ],
+    ],
     [
       "pt-BR",
-      "Desenvolvedor Frontend Pleno",
       "Experiência em Engenharia de Software",
+      [
+        "Desenvolvedor Frontend Pleno",
+        "Desenvolvedor Frontend II",
+        "Desenvolvedor Web Frontend JR",
+        "Desenvolvedor Jr",
+      ],
     ],
   ] as const)(
-    "renders the career path with complete translations in %s",
-    (lang, role, heading) => {
-      const t = createTranslator(lang);
-      render(<ExperiencesSection t={t} />);
-
+    "renders all experiences in order in %s",
+    (lang, heading, roles) => {
+      const { container } = render(
+        <ExperiencesSection lang={lang} t={createTranslator(lang)} />
+      );
+      const section = within(
+        container.querySelector<HTMLElement>("#experience")!
+      );
       expect(
-        screen.getByRole("heading", { name: heading })
+        section.getByRole("heading", { name: heading })
       ).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: role })).toBeInTheDocument();
-
-      for (const { id } of EXPERIENCES) {
-        for (const field of ["title", "company", "period", "description"]) {
-          expect(hasTranslation(lang, `experience.${id}.${field}`)).toBe(true);
-        }
-      }
+      expect(
+        section
+          .getAllByRole("heading", { level: 3 })
+          .map((el) => el.textContent)
+      ).toEqual(roles);
+      expect(section.getByText("Compass UOL")).toBeInTheDocument();
+      expect(
+        section.getByText(lang === "en" ? "Current" : "Atual")
+      ).toBeInTheDocument();
+      expect(section.getByText("Jul 2021 - Mar 2022")).toBeInTheDocument();
     }
   );
 });

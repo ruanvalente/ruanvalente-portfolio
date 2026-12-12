@@ -1,4 +1,5 @@
-import { EXPERIENCES } from "@/constants/config";
+import { readExperiences } from "@/lib/experiences";
+import type { Language } from "@/types";
 import { ExperienceCard } from "./experience-card";
 import { SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
@@ -11,8 +12,14 @@ function chunk<T>(items: T[], size: number): T[][] {
   return rows;
 }
 
-export function ExperiencesSection({ t }: { t: Translator }) {
-  const rows = chunk(EXPERIENCES, 2);
+export function ExperiencesSection({
+  lang,
+  t,
+}: {
+  lang: Language;
+  t: Translator;
+}) {
+  const rows = chunk(readExperiences(lang), 2);
 
   return (
     <section
@@ -51,18 +58,11 @@ export function ExperiencesSection({ t }: { t: Translator }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     <ExperienceCard
-                      title={t(`experience.${item.id}.title`)}
-                      company={t(`experience.${item.id}.company`)}
-                      period={t(`experience.${item.id}.period`)}
-                      previousRole={
-                        item.previousRole
-                          ? {
-                              title: t(`${item.previousRole}.title`),
-                              period: t(`${item.previousRole}.period`),
-                            }
-                          : undefined
-                      }
-                      description={t(`experience.${item.id}.description`)}
+                      title={item.title}
+                      company={item.company}
+                      period={item.period}
+                      previousRole={item.previousRole}
+                      description={item.description}
                       technologies={item.technologies}
                       isCurrent={item.isCurrent}
                       currentLabel={t("experience.current")}

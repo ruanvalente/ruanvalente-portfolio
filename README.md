@@ -116,6 +116,15 @@ reviewable update without changing how CI measures the Home.
 
 ## Conventions
 
+### Experience content
+
+`content/experiences.json` is the source of truth for the career section. The
+order of the array is the public display order and each item's `id` stays
+stable when its text changes. Company, dates and technologies are shared;
+the title and description have separate `en` and `pt-BR` values. Use
+`YYYY-MM` for dates and `null` for an ongoing role. Run `bun run test` to
+validate changes; the app also validates this file when it loads the section.
+
 ### Translations (`t`)
 
 - Client components get `t` from `useLanguage()` (`@/context/language-context`), as `Header` and `Footer` do.

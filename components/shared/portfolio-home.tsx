@@ -31,7 +31,7 @@ export function PortfolioHome({ lang }: { lang: Language }) {
         <AboutSection t={t} />
       </SectionReveal>
       <SectionReveal>
-        <ExperiencesSection t={t} />
+        <ExperiencesSection lang={lang} t={t} />
       </SectionReveal>
       <SectionReveal>
         <SkillsSection t={t} />

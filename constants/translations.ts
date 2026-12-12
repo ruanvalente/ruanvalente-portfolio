@@ -141,30 +141,6 @@ export const TRANSLATIONS = {
     "experience.eyebrow": "Career Path",
     "experience.current": "Current",
     "experience.details": "Contributions and technologies",
-    "experience.compass.title": "Mid-level Frontend Developer",
-    "experience.compass.company": "Compass UOL",
-    "experience.compass.period": "Oct 2022 — Present",
-    "experience.compass.description":
-      "I build and evolve software for medium- and large-scale projects in e-commerce, telecommunications, financial services, and automotive.\n\nKey contributions:\n- Led frontend work on a telecommunications project, contributing architecture decisions and code reviews.\n- Built and maintained corporate design systems with React and TypeScript, with attention to accessibility and reuse.\n- Developed e-commerce components integrated with Oracle Cloud Commerce, with a focus on performance.\n- Worked with multidisciplinary teams on application development, API integration, testing, and continuous delivery.",
-    "experience.celk.title": "Frontend Developer II",
-    "experience.celk.company": "CELK Sistemas",
-    "experience.celk.period": "Mar 2022 - Oct 2022",
-    "experience.celk.previous.title": "Frontend Developer",
-    "experience.celk.previous.period": "Jul 2021 - Mar 2022",
-    "experience.celk.description":
-      "I helped build web and mobile systems for public health, including prehospital care and real-time incident monitoring.\n\nKey contributions:\n- Developed web and mobile features with React, AngularJS, and Flutter.\n- Collaborated on Java and Spring backend work and integration with APIs and relational databases.\n- Improved responsive interfaces and evolved workflows with product and quality teams.",
-
-    "experience.sigtrans.title": "Junior Frontend Web Developer",
-    "experience.sigtrans.company": "Consórcio SIGTRANS",
-    "experience.sigtrans.period": "Dec 2020 - Jul 2021",
-    "experience.sigtrans.description":
-      "I helped modernize government systems for urban mobility and public administration.\n\nKey contributions:\n- Developed web and mobile features with Angular, Angular Material, and Ionic.\n- Worked on Talonário Eletrônico, Sistema de Gestão de Infrações (SGI), and the vehicle procedures checklist.\n- Integrated REST APIs and maintained existing applications.",
-
-    "experience.iago.title": "Junior Developer",
-    "experience.iago.company": "Iago Cavalcante Desenvolvimento e Consultoria",
-    "experience.iago.period": "Sep 2020 - Sep 2021",
-    "experience.iago.description":
-      "I contributed to the development and maintenance of web applications for ERP workflows.\n\nKey contributions:\n- Built responsive interfaces with Vue.js and Quasar.\n- Collaborated on Node.js and AdonisJS services and MySQL data modeling.\n- Used Docker to standardize environments and support ongoing maintenance.",
 
     // Marquee
     "marquee.label": "Technologies I work with",
@@ -406,28 +382,6 @@ export const TRANSLATIONS = {
     "experience.eyebrow": "Trajetória",
     "experience.current": "Atual",
     "experience.details": "Contribuições e tecnologias",
-    "experience.compass.title": "Desenvolvedor Frontend Pleno",
-    "experience.compass.company": "Compass UOL",
-    "experience.compass.period": "Out 2022 — Atual",
-    "experience.compass.description":
-      "Desenvolvo e evoluo software em projetos de médio e grande porte nos setores de e-commerce, telecomunicações, serviços financeiros e indústria automobilística.\n\nPrincipais contribuições:\n- Liderança técnica de frontend em um projeto de telecomunicações, com decisões de arquitetura e revisão de código.\n- Desenvolvimento e manutenção de design systems corporativos com React e TypeScript, com atenção à acessibilidade e à reutilização.\n- Desenvolvimento de componentes de e-commerce integrados ao Oracle Cloud Commerce, com foco em performance.\n- Colaboração com equipes multidisciplinares em desenvolvimento, integração de APIs, testes e entrega contínua.",
-    "experience.celk.title": "Desenvolvedor Frontend II",
-    "experience.celk.company": "CELK Sistemas",
-    "experience.celk.period": "Mar 2022 - Out 2022",
-    "experience.celk.previous.title": "Desenvolvedor Frontend",
-    "experience.celk.previous.period": "Jul 2021 - Mar 2022",
-    "experience.celk.description":
-      "Participei do desenvolvimento de sistemas web e mobile para gestão de saúde pública, incluindo atendimento pré-hospitalar e monitoramento de ocorrências em tempo real.\n\nPrincipais contribuições:\n- Desenvolvimento de funcionalidades web e mobile com React, AngularJS e Flutter.\n- Colaboração no backend com Java e Spring e na integração com APIs e bancos relacionais.\n- Evolução de interfaces responsivas e fluxos de trabalho em colaboração com equipes de produto e qualidade.",
-    "experience.sigtrans.title": "Desenvolvedor Web Frontend JR",
-    "experience.sigtrans.company": "Consórcio SIGTRANS",
-    "experience.sigtrans.period": "Dez 2020 - Jul 2021",
-    "experience.sigtrans.description":
-      "Participei da modernização de sistemas governamentais de mobilidade urbana e gestão pública.\n\nPrincipais contribuições:\n- Desenvolvimento de funcionalidades web e mobile com Angular, Angular Material e Ionic.\n- Evolução do Talonário Eletrônico, do Sistema de Gestão de Infrações (SGI) e do Checklist de Procedimentos de Veículos.\n- Integração com APIs REST e manutenção de aplicações existentes.",
-    "experience.iago.title": "Desenvolvedor Jr",
-    "experience.iago.company": "Iago Cavalcante Desenvolvimento e Consultoria",
-    "experience.iago.period": "Set 2020 - Set 2021",
-    "experience.iago.description":
-      "Contribuí para o desenvolvimento e a manutenção de aplicações web voltadas a processos de ERP.\n\nPrincipais contribuições:\n- Desenvolvimento de interfaces responsivas com Vue.js e Quasar.\n- Colaboração em serviços com Node.js e AdonisJS e na modelagem de dados com MySQL.\n- Uso de Docker para padronizar ambientes e apoiar a manutenção das aplicações.",
 
     // Marquee
     "marquee.label": "Tecnologias com as quais trabalho",
