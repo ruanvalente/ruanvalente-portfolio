@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type React from "react";
@@ -19,6 +19,32 @@ function renderHeader(lang: Language = "en") {
 }
 
 describe("Header mobile menu", () => {
+  it("removes the localized contact link from navigation when the panel closes", async () => {
+    const user = userEvent.setup();
+    renderHeader("pt-BR");
+
+    const toggle = screen.getByRole("button", { name: "Abrir menu" });
+    const panel = document.getElementById(
+      toggle.getAttribute("aria-controls")!
+    );
+
+    expect(panel).toHaveAttribute("inert");
+    await user.click(toggle);
+
+    expect(panel).not.toHaveAttribute("inert");
+    expect(
+      within(panel!).getByRole("link", { name: "Contato" })
+    ).toHaveAttribute("href", "#contact");
+
+    await user.keyboard("{Escape}");
+
+    expect(panel).toHaveAttribute("inert");
+    expect(
+      within(panel!).queryByRole("link", { name: "Contato" })
+    ).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
+  });
+
   it("opens the menu from the toggle button", async () => {
     const user = userEvent.setup();
     renderHeader();
