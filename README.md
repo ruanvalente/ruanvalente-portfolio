@@ -22,7 +22,31 @@ Ruan Valente’s software engineering portfolio, with a focus on frontend engine
 
 ## 🔧 Getting Started
 
-Prerequisites: Node.js 22 or later and Bun 1.3.6 (pinned in `package.json`).
+Prerequisites: Bun 1.3.6 (pinned in `package.json`) and a Node.js version
+supported by the locked toolchain:
+
+- Node.js 22.x starting at 22.22.2.
+- Node.js 24.x starting at 24.15.0.
+- Node.js 26 or later, subject to the requirements of future toolchain updates.
+
+These versions reflect the current locked toolchain, including jsdom.
+Do not put this local support range in `engines.node`: Vercel can use
+that field to [override the project's deployment runtime](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions#version-overrides-in-packagejson).
+
+When updating the toolchain, repeat the smoke check on the oldest supported
+Node.js version:
+
+```bash
+node --version
+bun --version
+bun install --frozen-lockfile
+bun run lint
+bun run format:check
+bun run typecheck
+CI=true bun run test
+bun run build
+bun run budget:check
+```
 
 To upgrade Bun, change `packageManager` in a dedicated PR. Use that Bun
 version to regenerate `bun.lock` if needed, then verify
