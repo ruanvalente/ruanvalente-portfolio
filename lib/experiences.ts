@@ -84,30 +84,53 @@ function localized<T>(
   };
 }
 
-function readTranslation(value: unknown, path: string): Translation {
-  const translation = object(value, path);
+function readLocalizedText(value: unknown, path: string, draft: boolean) {
+  if (!draft) return text(value, path);
+  if (value === undefined) return "";
+  if (typeof value !== "string") invalid(path, "expected text");
+  return value;
+}
+
+function readTranslation(
+  value: unknown,
+  path: string,
+  draft: boolean
+): Translation {
+  const translation = draft && value === undefined ? {} : object(value, path);
   return {
-    title: text(translation.title, `${path}.title`),
-    description: text(translation.description, `${path}.description`),
+    title: readLocalizedText(translation.title, `${path}.title`, draft),
+    description: readLocalizedText(
+      translation.description,
+      `${path}.description`,
+      draft
+    ),
   };
 }
 
-function readPreviousRole(value: unknown, path: string) {
+function readPreviousRole(value: unknown, path: string, draft: boolean) {
   if (value === undefined) return undefined;
   const role = object(value, path);
   const period = readPeriod(role.period, `${path}.period`);
   if (period.end === null) {
     invalid(`${path}.period.end`, "a previous role needs an end month");
   }
-  return { period, title: localized(role.title, `${path}.title`, text) };
+  return {
+    period,
+    title: localized(role.title, `${path}.title`, (value, path) =>
+      readLocalizedText(value, path, draft)
+    ),
+  };
 }
 
-export function parseExperienceContent(value: unknown) {
+function parseExperiences(value: unknown, draft: boolean) {
   const root = object(value, "root");
   if (root.schemaVersion !== 1) {
     invalid("schemaVersion", "expected version 1");
   }
-  if (!Array.isArray(root.experiences) || root.experiences.length === 0) {
+  if (
+    !Array.isArray(root.experiences) ||
+    (!draft && root.experiences.length === 0)
+  ) {
     invalid("experiences", "expected a non-empty array");
   }
 
@@ -137,14 +160,35 @@ export function parseExperienceContent(value: unknown) {
       translations: localized(
         item.translations,
         `${path}.translations`,
-        readTranslation
+        (value, path) => readTranslation(value, path, draft)
       ),
-      previousRole: readPreviousRole(item.previousRole, `${path}.previousRole`),
+      previousRole: readPreviousRole(
+        item.previousRole,
+        `${path}.previousRole`,
+        draft
+      ),
     };
   });
 }
 
+export function parseExperienceContent(value: unknown) {
+  return parseExperiences(value, false);
+}
+
+export function parseExperienceDraft(value: unknown) {
+  return {
+    schemaVersion: 1 as const,
+    experiences: parseExperiences(value, true),
+  };
+}
+
+export type ExperienceDraftContent = ReturnType<typeof parseExperienceDraft>;
+
 const experiences = parseExperienceContent(content);
+
+export function publishedExperienceDraft(): ExperienceDraftContent {
+  return { schemaVersion: 1, experiences };
+}
 
 function formatPeriod({ start, end }: Period, lang: Language) {
   function formatMonth(value: string) {
