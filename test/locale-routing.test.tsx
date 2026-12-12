@@ -4,6 +4,7 @@ import { afterEach, expect, it } from "vitest";
 
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { LanguageProvider } from "@/context/language-context";
+import { ADMIN_LAYOUT_HEADER } from "@/lib/admin/config";
 import { LANGUAGE_HEADER } from "@/lib/locale";
 import { proxy } from "../proxy";
 
@@ -42,3 +43,23 @@ it("links back to English and carries the current section on activation", () => 
   fireEvent.click(link);
   expect(link).toHaveAttribute("href", "/#experience");
 });
+
+it.each([
+  ["/admin", "1", "pt-BR"],
+  ["/", null, "en"],
+])(
+  "assigns the layout from the path and not from an incoming header for %s",
+  (path, layout, lang) => {
+    const response = proxy(
+      new NextRequest(`https://example.test${path}`, {
+        headers: { [ADMIN_LAYOUT_HEADER]: "fake" },
+      })
+    );
+    expect(
+      response.headers.get(`x-middleware-request-${ADMIN_LAYOUT_HEADER}`)
+    ).toBe(layout);
+    expect(
+      response.headers.get(`x-middleware-request-${LANGUAGE_HEADER}`)
+    ).toBe(lang);
+  }
+);

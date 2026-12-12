@@ -137,6 +137,10 @@ validate changes; the app also validates this file when it loads the section.
 - Use Lucide (`lucide-react`) for UI icons.
 - Use `react-icons` for brand icons: Simple Icons for technology badges and Font Awesome 6 for GitHub, LinkedIn, and Instagram.
 
+### Admin sign-in
+
+The private owner sign-in is disabled by default. See the [admin authentication guide](docs/admin-auth.md) for activation, safe local QA, and session recovery.
+
 ## 📄 License
 
 This project is licensed under the MIT License.

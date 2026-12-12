@@ -1,5 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
+import { adminQaEnv, adminQaOrigin } from "./test/fixtures/admin";
+
 const baseURL = "http://127.0.0.1:4173";
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 
@@ -19,10 +21,20 @@ export default defineConfig({
     trace: "retain-on-failure",
     ...(executablePath && { launchOptions: { executablePath } }),
   },
-  webServer: {
-    command: "bun run start --hostname 127.0.0.1 --port 4173",
-    url: baseURL,
-    timeout: 45_000,
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command: "bun run start --hostname 127.0.0.1 --port 4173",
+      url: baseURL,
+      timeout: 45_000,
+      reuseExistingServer: false,
+      env: { ADMIN_AUTH_ENABLED: "false" },
+    },
+    {
+      command: "bun run start --hostname 127.0.0.1 --port 4183",
+      url: adminQaOrigin,
+      timeout: 45_000,
+      reuseExistingServer: false,
+      env: adminQaEnv,
+    },
+  ],
 });
