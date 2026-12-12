@@ -15,6 +15,7 @@
     "format:check": "prettier --check app components constants context lib test types",
     "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "budget": "bun run build && bun run budget:check",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
