@@ -139,7 +139,7 @@ validate changes; the app also validates this file when it loads the section.
 
 ### Admin sign-in
 
-The private owner sign-in is disabled by default. See the [admin authentication guide](docs/admin-auth.md) for activation, safe local QA, and session recovery.
+The private owner sign-in is disabled by default. See the [admin authentication guide](docs/admin-auth.md) for activation, safe local QA, and session recovery. The [private drafts guide](docs/admin-drafts.md) covers storage, conflicts, and safe discard.
 
 ## 📄 License
 

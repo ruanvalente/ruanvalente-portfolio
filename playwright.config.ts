@@ -34,7 +34,13 @@ export default defineConfig({
       url: adminQaOrigin,
       timeout: 45_000,
       reuseExistingServer: false,
-      env: adminQaEnv,
+      env: {
+        ...adminQaEnv,
+        NODE_OPTIONS: "--import ./test/fixtures/mock-draft-blob.mjs",
+        VERCEL_BLOB_API_URL: `${adminQaOrigin}/fake-blob`,
+        ADMIN_DRAFT_BLOB_TOKEN: "vercel_blob_rw_draftfixture_local-only",
+        ADMIN_DRAFT_BASE_SHA: "a".repeat(40),
+      },
     },
   ],
 });

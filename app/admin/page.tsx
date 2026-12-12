@@ -8,6 +8,8 @@ import { adminAuthForHost, hasAdminSession } from "@/lib/admin/auth";
 import { ADMIN_AUTH_PATH } from "@/lib/admin/config";
 import { LANGUAGE_PATHS } from "@/lib/locale";
 
+import { DraftPanel } from "./draft-panel";
+
 export const metadata: Metadata = {
   title: "Painel do portfólio",
   description: null,
@@ -63,6 +65,7 @@ export default async function AdminPage({
               {signedIn ? "Sair" : "Entrar com GitHub"}
             </Button>
           </form>
+          {signedIn && <DraftPanel />}
           <Button asChild variant="link" className="px-0 underline">
             <a href={LANGUAGE_PATHS["pt-BR"]}>Voltar ao portfólio</a>
           </Button>

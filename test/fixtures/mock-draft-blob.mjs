@@ -1,0 +1,77 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+// Mock the SDK's own dispatcher version without making the fixture an app dependency.
+const fromBlobSdk = createRequire(require.resolve("@vercel/blob"));
+const { MockAgent, setGlobalDispatcher } = fromBlobSdk("undici");
+
+const agent = new MockAgent();
+agent.disableNetConnect();
+agent.enableNetConnect("127.0.0.1");
+setGlobalDispatcher(agent);
+
+const token = "vercel_blob_rw_draftfixture_local-only";
+const path = "/portfolio-admin/v1/drafts/experiences.json";
+const authHeaders = { authorization: `Bearer ${token}` };
+const blobUrl = `https://draftfixture.private.blob.vercel-storage.com${path}`;
+let record = null;
+
+function reply(statusCode, data = "", headers = {}) {
+  return { statusCode, data, responseOptions: { headers } };
+}
+
+agent
+  .get(new URL(blobUrl).origin)
+  .intercept({ path: `${path}?cache=0`, method: "GET", headers: authHeaders })
+  .reply(() =>
+    record
+      ? reply(200, record.content, {
+          etag: record.etag,
+          "Content-Type": "application/json",
+        })
+      : reply(404)
+  )
+  .persist();
+
+agent
+  .get("http://127.0.0.1:4183")
+  .intercept({
+    path: /^\/fake-blob\/\?pathname=portfolio-admin%2Fv1%2Fdrafts%2Fexperiences\.json$/,
+    method: "PUT",
+    headers: {
+      ...authHeaders,
+      "x-vercel-blob-access": "private",
+      "x-add-random-suffix": "0",
+    },
+  })
+  .reply(({ body, headers }) => {
+    const input = typeof body === "string" ? body : body.toString();
+    const draft = JSON.parse(input);
+    if (
+      draft.content?.experiences.some(
+        (experience) =>
+          experience.translations.en.title === "Fixture: storage unavailable"
+      )
+    ) {
+      return reply(403, { error: { code: "forbidden" } });
+    }
+
+    const requestHeaders = new Headers(headers);
+    if (record && requestHeaders.get("x-if-match") !== record.etag) {
+      return reply(412, { error: { code: "precondition_failed" } });
+    }
+    if (!record && requestHeaders.get("x-allow-overwrite") !== "0") {
+      return reply(400, { error: { code: "bad_request" } });
+    }
+
+    const etag = `"${draft.revision}"`;
+    record = { content: input, etag };
+    return reply(200, {
+      url: blobUrl,
+      downloadUrl: `${blobUrl}?download=1`,
+      pathname: path.slice(1),
+      etag,
+      contentType: "application/json",
+    });
+  })
+  .persist();
