@@ -19,3 +19,26 @@ Increase the floors as durable behavior tests land rather than excluding
 uncovered modules. The bundle-budget tests use a loopback HTTP fixture to
 verify compression accounting and rejection of missing or oversized scripts.
 `bun run budget` checks the real production Home separately.
+
+## Browser smoke tests
+
+Playwright runs the critical browser flows in Chromium against a production
+build on loopback. Build the app before running the suite:
+
+```sh
+bun install --frozen-lockfile
+bun x --no-install playwright install chromium
+bun run build
+bun run test:e2e
+```
+
+The test runner starts the production server on port 4173. Tests use fresh
+browser contexts and block requests outside that server. They never submit
+real contact details or launch a mail application. Browser specs live under
+`test/e2e/` and end in `.e2e.ts`; they are collected separately from Vitest.
+
+For an environment with an existing Chromium binary, set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its absolute path before running the
+tests. CI uses the official Playwright-managed Chromium. Screenshots and traces
+are retained only on failure in `test-results/`; they are uploaded as a
+short-lived CI artifact for diagnosis.

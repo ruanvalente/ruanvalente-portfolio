@@ -10,8 +10,9 @@
 # production
 /build
 
-# test coverage
+# test coverage and browser artifacts
 /coverage/
+/test-results/
 
 # debug
 npm-debug.log*

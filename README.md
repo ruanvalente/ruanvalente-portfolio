@@ -60,6 +60,7 @@ bun run dev
 - `bun run format:check` - Checks formatting with Prettier
 - `bun run typecheck` - Runs the native TypeScript 7 compiler without emitting files
 - `bun run test` - Runs Vitest
+- `bun run test:e2e` - Runs the [browser smoke tests](docs/testing.md#browser-smoke-tests) against an existing production build
 - `bun run budget` - Builds and checks the Home JavaScript budget
 - `bun run budget:check` - Checks the existing production build, as CI does
 

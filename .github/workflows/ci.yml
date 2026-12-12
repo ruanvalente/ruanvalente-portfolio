@@ -56,3 +56,20 @@ jobs:
 
       - name: Check initial Home JavaScript budget
         run: bun run budget:check
+
+      - name: Install Chromium
+        timeout-minutes: 8
+        run: bun x --no-install playwright install --with-deps chromium
+
+      - name: Test critical browser flows
+        timeout-minutes: 3
+        run: bun run test:e2e
+
+      - name: Upload browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-diagnostics
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
