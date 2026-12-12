@@ -16,6 +16,7 @@ import {
   LANGUAGE_HEADER,
   LANGUAGE_PATHS,
 } from "@/lib/locale";
+import { ADMIN_LAYOUT_HEADER } from "@/lib/admin/config";
 import { ThemeProvider } from "@/context/theme-context";
 import { getTheme, getThemeColorMetas, THEME_COOKIE } from "@/lib/theme";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -172,6 +173,7 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const lang = await getRequestLanguage();
   const theme = getTheme(cookieStore.get(THEME_COOKIE)?.value);
+  const isAdmin = (await headers()).get(ADMIN_LAYOUT_HEADER) === "1";
 
   return (
     <html
@@ -185,22 +187,24 @@ export default async function RootLayout({
         id="top"
         className={`${fontSans.variable} ${fontSerif.variable} font-sans antialiased`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              ...JSON_LD_PERSON,
-              jobTitle: COPY[lang].role,
-            }),
-          }}
-        />
+        {!isAdmin && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                ...JSON_LD_PERSON,
+                jobTitle: COPY[lang].role,
+              }),
+            }}
+          />
+        )}
         <ThemeProvider initialTheme={theme}>
           <LanguageProvider initialLanguage={lang}>
             <MotionProvider>
-              <Header />
+              {!isAdmin && <Header />}
               {children}
             </MotionProvider>
-            <Footer />
+            {!isAdmin && <Footer />}
           </LanguageProvider>
         </ThemeProvider>
       </body>

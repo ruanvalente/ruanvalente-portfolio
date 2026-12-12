@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
 import RootLayout, { generateMetadata, generateViewport } from "@/app/layout";
+import { ADMIN_LAYOUT_HEADER } from "@/lib/admin/config";
 import { SITE_AUTHOR, SITE_URL } from "@/lib/site";
 import { THEME_COLORS } from "@/lib/theme";
 
@@ -23,6 +24,7 @@ vi.mock("next/font/google", () => {
 beforeEach(() => {
   cookieStore.clear();
   requestHeaders.delete("x-portfolio-language");
+  requestHeaders.delete(ADMIN_LAYOUT_HEADER);
 });
 
 it.each([
@@ -97,4 +99,18 @@ it("uses system theme colors when the cookie is absent", async () => {
       { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
     ],
   });
+});
+
+it("does not render public section links or personal metadata in the admin view", async () => {
+  requestHeaders.set(ADMIN_LAYOUT_HEADER, "1");
+  const markup = renderToStaticMarkup(
+    await RootLayout({ children: <main>Private area</main> })
+  );
+  const document = new DOMParser().parseFromString(markup, "text/html");
+  expect(
+    document.querySelector(
+      "header, footer, nav, script[type='application/ld+json']"
+    )
+  ).toBeNull();
+  expect(document.querySelector("main")?.textContent).toBe("Private area");
 });
