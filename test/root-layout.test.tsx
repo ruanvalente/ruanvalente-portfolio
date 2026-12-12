@@ -5,37 +5,60 @@ import RootLayout, { generateMetadata, generateViewport } from "@/app/layout";
 import { SITE_AUTHOR, SITE_URL } from "@/lib/site";
 import { THEME_COLORS } from "@/lib/theme";
 
-const cookieStore = vi.hoisted(() => new Map<string, { value: string }>());
+const { cookieStore, requestHeaders } = vi.hoisted(() => ({
+  cookieStore: new Map<string, { value: string }>(),
+  requestHeaders: new Headers(),
+}));
 
-vi.mock("next/headers", () => ({ cookies: async () => cookieStore }));
+vi.mock("next/headers", () => ({
+  cookies: async () => cookieStore,
+  headers: async () => requestHeaders,
+}));
 
 vi.mock("next/font/google", () => {
   const font = ({ variable }: { variable: string }) => ({ variable });
   return { Archivo: font, JetBrains_Mono: font, Playfair_Display: font };
 });
 
-beforeEach(() => cookieStore.clear());
+beforeEach(() => {
+  cookieStore.clear();
+  requestHeaders.delete("x-portfolio-language");
+});
 
 it.each([
-  ["en", "en_US", "Software Engineer"],
-  ["pt-BR", "pt_BR", "Engenheiro de Software"],
-  ["unsupported", "en_US", "Software Engineer"],
+  ["en", "en_US", "Software Engineer", "/", "/opengraph-image"],
+  [
+    "pt-BR",
+    "pt_BR",
+    "Engenheiro de Software",
+    "/pt-br",
+    "/pt-br/opengraph-image",
+  ],
+  ["unsupported", "en_US", "Software Engineer", "/", "/opengraph-image"],
 ])(
   "generates consistent search and social metadata for %s",
-  async (value, locale, role) => {
-    cookieStore.set("language", { value });
+  async (value, locale, role, path, imagePath) => {
+    requestHeaders.set("x-portfolio-language", value);
+    cookieStore.set("language", { value: locale === "pt_BR" ? "en" : "pt-BR" });
     const metadata = await generateMetadata();
 
     expect(metadata).toMatchObject({
       title: expect.stringContaining(role),
-      alternates: { canonical: "/" },
+      alternates: {
+        canonical: path,
+        languages: { en: "/", "pt-BR": "/pt-br", "x-default": "/" },
+      },
       openGraph: {
         locale,
         title: metadata.title,
         description: metadata.description,
-        url: SITE_URL,
+        url: path,
       },
-      twitter: { title: metadata.title, description: metadata.description },
+      twitter: {
+        title: metadata.title,
+        description: metadata.description,
+        images: [{ url: imagePath, alt: metadata.title }],
+      },
       robots: { index: true, follow: true },
     });
     expect(metadata.metadataBase?.toString()).toBe(new URL(SITE_URL).href);
@@ -43,7 +66,7 @@ it.each([
 );
 
 it("emits language, theme and structured data in the server layout", async () => {
-  cookieStore.set("language", { value: "pt-BR" });
+  requestHeaders.set("x-portfolio-language", "pt-BR");
   cookieStore.set("theme", { value: "dark" });
   const markup = renderToStaticMarkup(
     await RootLayout({ children: <main>Portfolio content</main> })

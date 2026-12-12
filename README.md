@@ -6,7 +6,7 @@ Ruan Valente’s software engineering portfolio, with a focus on frontend engine
 
 - Responsive design
 - Light, dark, and system themes with terracotta accents
-- Internationalization (PT-BR/EN) with a cookie-based preference on a single canonical URL
+- Internationalization with shareable canonical routes: English at `/` and Brazilian Portuguese at `/pt-br`. The URL determines the language, including for visitors with an old language cookie.
 - Project catalog organized by engineering domain
 - Modern UI components with Radix UI
 - Type-safe with TypeScript

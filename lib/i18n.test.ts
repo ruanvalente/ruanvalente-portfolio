@@ -1,33 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { TRANSLATIONS } from "@/constants/translations";
-import {
-  createTranslator,
-  getLanguage,
-  hasTranslation,
-  translate,
-} from "@/lib/i18n";
+import { createTranslator, hasTranslation, translate } from "@/lib/i18n";
 
 describe("translation key parity", () => {
   it("has the same keys in en and pt-BR", () => {
     const enKeys = Object.keys(TRANSLATIONS.en).sort();
     const ptKeys = Object.keys(TRANSLATIONS["pt-BR"]).sort();
     expect(ptKeys).toEqual(enKeys);
-  });
-});
-
-describe("getLanguage", () => {
-  it("defaults to 'en' when no cookie is provided", () => {
-    expect(getLanguage()).toBe("en");
-  });
-
-  it("returns 'pt-BR' for the pt-BR cookie", () => {
-    expect(getLanguage("pt-BR")).toBe("pt-BR");
-  });
-
-  it("falls back to 'en' for unknown values", () => {
-    expect(getLanguage("fr")).toBe("en");
-    expect(getLanguage("en-US")).toBe("en");
   });
 });
 

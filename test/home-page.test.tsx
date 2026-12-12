@@ -1,14 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it, vi } from "vitest";
+import { expect, it } from "vitest";
 
 import Home from "@/app/page";
+import PortugueseHome from "@/app/pt-br/page";
 import { LanguageProvider } from "@/context/language-context";
 import { ThemeProvider } from "@/context/theme-context";
 import type { Language } from "@/types";
-
-const cookieStore = vi.hoisted(() => new Map<string, { value: string }>());
-
-vi.mock("next/headers", () => ({ cookies: async () => cookieStore }));
 
 const cases = [
   ["en", "Technologies I work with", "View Projects", "Get in touch"],
@@ -22,12 +19,11 @@ const cases = [
 
 it.each(cases)(
   "renders the complete home page in order in %s",
-  async (language, marqueeLabel, projectsLink, contactLink) => {
-    cookieStore.set("language", { value: language });
+  (language, marqueeLabel, projectsLink, contactLink) => {
     const markup = renderToStaticMarkup(
       <ThemeProvider initialTheme="system">
         <LanguageProvider initialLanguage={language}>
-          {await Home()}
+          {language === "en" ? <Home /> : <PortugueseHome />}
         </LanguageProvider>
       </ThemeProvider>
     );
