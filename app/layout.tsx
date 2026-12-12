@@ -2,7 +2,7 @@ import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
 
-import { Archivo, Playfair_Display, JetBrains_Mono } from "next/font/google";
+import { Archivo, Playfair_Display } from "next/font/google";
 
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
@@ -24,13 +24,6 @@ const fontSans = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: "variable",
-  display: "swap",
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -190,7 +183,7 @@ export default async function RootLayout({
     >
       <body
         id="top"
-        className={`${fontSans.variable} ${fontMono.variable} ${fontSerif.variable} font-sans antialiased`}
+        className={`${fontSans.variable} ${fontSerif.variable} font-sans antialiased`}
       >
         <script
           type="application/ld+json"

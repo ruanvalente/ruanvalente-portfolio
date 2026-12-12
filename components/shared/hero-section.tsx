@@ -152,7 +152,7 @@ export function HeroSection({ t }: { t: Translator }) {
                 className="object-cover object-[center_22%]"
                 priority
                 quality={80}
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 640px"
+                sizes="(max-width: 348px) calc(100vw - 3rem), 300px"
               />
             </figure>
           </div>

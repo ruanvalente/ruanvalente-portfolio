@@ -1,6 +1,15 @@
 @import "tailwindcss" source(none);
 @config "../tailwind.config.ts";
 
+@font-face {
+  font-family: "JetBrains Mono Digits";
+  src: url("./fonts/jetbrains-mono-digits.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+30-39;
+}
+
 @layer base {
   *,
   ::before,
@@ -16,6 +25,7 @@
 
 :root {
   color-scheme: dark;
+  --font-mono: "JetBrains Mono Digits";
   --background: 0 0% 6.3%;
   --foreground: 37 27% 94.1%;
   --card: 0 0% 10.6%;
