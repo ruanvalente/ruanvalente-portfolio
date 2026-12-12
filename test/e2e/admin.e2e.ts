@@ -122,6 +122,16 @@ test.describe("admin with isolated OAuth fixture", () => {
       (await context.cookies()).find((item) => item.name === cookie)
     ).toBeUndefined();
 
+    await page.getByRole("link", { name: "Voltar ao portfólio" }).click();
+    await expect(page).toHaveURL(`${origin}/pt-br`);
+    await expect(
+      page.getByRole("navigation", { name: "Navegação principal" })
+    ).toBeVisible();
+    await expect(page.getByRole("contentinfo")).toBeVisible();
+    await expect(
+      page.locator('script[type="application/ld+json"]')
+    ).toHaveCount(1);
+
     for (const path of ["/", "/pt-br"]) {
       const response = await page.goto(path);
       expect(response?.ok()).toBe(true);

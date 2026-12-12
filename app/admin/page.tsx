@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
@@ -7,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { adminAuthForHost, hasAdminSession } from "@/lib/admin/auth";
 import { ADMIN_AUTH_PATH } from "@/lib/admin/config";
+import { LANGUAGE_PATHS } from "@/lib/locale";
 
 export const metadata: Metadata = {
   title: "Painel do portfólio",
@@ -64,7 +64,7 @@ export default async function AdminPage({
             </Button>
           </form>
           <Button asChild variant="link" className="px-0 underline">
-            <Link href="/pt-br">Voltar ao portfólio</Link>
+            <a href={LANGUAGE_PATHS["pt-BR"]}>Voltar ao portfólio</a>
           </Button>
         </CardContent>
       </Card>
