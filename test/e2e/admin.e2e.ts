@@ -9,7 +9,11 @@ const cookie = "portfolio-admin.session";
 test("previews without OAuth secrets expose neither admin nor callback", async ({
   request,
 }) => {
-  for (const path of ["/admin", "/api/admin/auth/callback/github"]) {
+  for (const path of [
+    "/admin",
+    "/admin/experiencias",
+    "/api/admin/auth/callback/github",
+  ]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(404);
     expect(response.headers()["x-robots-tag"]).toBe("noindex, nofollow");
@@ -113,8 +117,12 @@ test.describe("admin with isolated OAuth fixture", () => {
     await setSession(ADMIN_GITHUB_ID, Date.now());
     const admin = await page.goto("/admin");
     expect(admin?.headers()["cache-control"]).toContain("no-store");
-    await expect(page.getByText("Você está conectado.")).toBeVisible();
-    await page.getByRole("button", { name: "Sair", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: "Experiências", exact: true })
+    ).toBeVisible();
+    await expect(page).toHaveURL(`${origin}/admin/experiencias`);
+    await page.getByRole("button", { name: "Conta de Ruan Valente" }).click();
+    await page.getByRole("menuitem", { name: "Sair", exact: true }).click();
     await expect(
       page.getByRole("button", { name: "Entrar com GitHub" })
     ).toBeVisible();
