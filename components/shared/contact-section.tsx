@@ -53,7 +53,9 @@ export function ContactSection({ t }: { t: Translator }) {
         />
 
         <div className="grid gap-6 md:grid-cols-2 md:items-start">
-          <ContactForm />
+          <div>
+            <ContactForm />
+          </div>
 
           <div>
             <div className="grid gap-space-sm">

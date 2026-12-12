@@ -14,8 +14,10 @@ only a `mailto:` button.
 The form has no backend: submitting builds a `mailto:` URL to
 `contato.ruanvalente@gmail.com` with the name, email, and message
 encoded via `encodeURIComponent`, and opens the visitor's email app.
-A copy-email button copies the same address with a clipboard fallback
-for browsers without `navigator.clipboard`.
+The form renders only after the page can handle its submit event. The
+plain email link remains available without JavaScript. The copy-email
+button tries the Clipboard API and its legacy fallback before announcing
+success; if both fail, it shows the address in a selectable field.
 
 ## Consequences
 

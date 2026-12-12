@@ -38,8 +38,6 @@ export function CtaSection({ t }: { t: Translator }) {
             <CopyEmailButton
               size="lg"
               labelKey="cta.copy"
-              copiedKey="cta.copied"
-              statusFeedback
               className="bg-card"
             />
           </span>

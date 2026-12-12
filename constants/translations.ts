@@ -247,6 +247,8 @@ export const TRANSLATIONS = {
     "contact.form.messagePlaceholder": "Tell me about your project...",
     "contact.copy": "Copy email",
     "contact.copied": "Email copied",
+    "contact.copyError": "Could not copy the email. Copy the address manually.",
+    "contact.copyAddress": "Email address to copy manually",
 
     // CTA
     "cta.titleSans": "Have a software",
@@ -255,7 +257,6 @@ export const TRANSLATIONS = {
       "Based in Belém, Brazil. Open to collaborating on web and mobile applications, cloud solutions, and AI-powered products.",
     "cta.about": "More about me",
     "cta.copy": "Copy my email",
-    "cta.copied": "Email copied",
 
     // Footer
     "footer.rights": "All rights reserved.",
@@ -509,6 +510,9 @@ export const TRANSLATIONS = {
     "contact.form.messagePlaceholder": "Conte-me sobre o seu projeto...",
     "contact.copy": "Copiar e-mail",
     "contact.copied": "E-mail copiado",
+    "contact.copyError":
+      "Não foi possível copiar o e-mail. Copie o endereço manualmente.",
+    "contact.copyAddress": "Endereço de e-mail para copiar manualmente",
 
     // CTA
     "cta.titleSans": "Tem um projeto",
@@ -517,7 +521,6 @@ export const TRANSLATIONS = {
       "Em Belém, Brasil. Disponível para colaborar em aplicações web e mobile, soluções em cloud e produtos com IA.",
     "cta.about": "Mais sobre mim",
     "cta.copy": "Copiar meu e-mail",
-    "cta.copied": "E-mail copiado",
 
     // Footer
     "footer.rights": "Todos os direitos reservados.",
