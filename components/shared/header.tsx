@@ -151,17 +151,17 @@ export function Header() {
   );
 
   return (
-    <header className="nav fixed top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur-md">
+    <header className="nav fixed top-0 z-50 w-full border-b border-border/60 bg-background/95 backdrop-blur-md [--header-height:4rem]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-primary-foreground focus:shadow-lg"
       >
         {t("nav.skip")}
       </a>
-      <div className="wrap flex h-16 items-center justify-between gap-4">
+      <div className="wrap flex h-(--header-height) items-center justify-between gap-1 wide:gap-4">
         <a
           href="#top"
-          className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-sm text-lg font-bold xl:text-xl"
+          className="flex min-h-11 min-w-0 items-center rounded-sm text-lg font-bold max-wide:leading-none max-wide:[overflow-wrap:anywhere] wide:shrink-0 wide:whitespace-nowrap xl:text-xl"
         >
           Ruan Valente
         </a>
@@ -214,15 +214,17 @@ export function Header() {
               }
               className="overflow-hidden border-b border-border/60 bg-surface-dim"
             >
-              <div className="wrap py-space-md">
-                <div className="flex flex-wrap items-center gap-3">
-                  <ThemeToggle />
-                  <LanguageToggle />
-                  {resumeLink}
+              <div className="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-y-contain scroll-py-2">
+                <div className="wrap py-space-md">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <ThemeToggle />
+                    <LanguageToggle />
+                    {resumeLink}
+                  </div>
+                  <nav aria-label={t("nav.mobile")}>
+                    <NavList mobile onNavigate={handleMobileNavigate} />
+                  </nav>
                 </div>
-                <nav aria-label={t("nav.mobile")}>
-                  <NavList mobile onNavigate={handleMobileNavigate} />
-                </nav>
               </div>
             </m.div>
           ) : null}
