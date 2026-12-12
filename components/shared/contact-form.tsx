@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
@@ -17,11 +17,22 @@ export function buildMailto(name: string, email: string, message: string) {
 const FIELD_CLASS =
   "mt-2 flex min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function ContactForm() {
+  const ready = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
   const { t } = useLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+
+  if (!ready) return null;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +47,6 @@ export function ContactForm() {
         </label>
         <input
           id="contact-name"
-          name="name"
           type="text"
           autoComplete="name"
           required
@@ -56,7 +66,6 @@ export function ContactForm() {
         </label>
         <input
           id="contact-email"
-          name="email"
           type="email"
           autoComplete="email"
           required
@@ -76,7 +85,6 @@ export function ContactForm() {
         </label>
         <textarea
           id="contact-message"
-          name="message"
           rows={5}
           required
           value={message}

@@ -1,10 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ShowcaseSection } from "@/components/shared/showcase-section";
 import { ShowcaseCard } from "@/components/shared/showcase-card";
 import { ContactForm, buildMailto } from "@/components/shared/contact-form";
+import { ContactSection } from "@/components/shared/contact-section";
 import { CopyEmailButton } from "@/components/shared/copy-email-button";
 import type { ShowcaseItem } from "@/constants/config";
 import { LanguageProvider } from "@/context/language-context";
@@ -114,6 +116,55 @@ describe("ShowcaseSection", () => {
 });
 
 describe("ContactForm", () => {
+  it("renders a direct email link but no form or contact inputs in the server HTML", () => {
+    for (const language of ["en", "pt-BR"] as const) {
+      const markup = renderToStaticMarkup(
+        <LanguageProvider initialLanguage={language}>
+          <ContactSection t={createTranslator(language)} />
+        </LanguageProvider>
+      );
+      const html = new DOMParser().parseFromString(markup, "text/html");
+
+      expect(
+        html.querySelector(`#contact a[href="mailto:${SITE_EMAIL}"]`)
+      ).not.toBeNull();
+      expect(
+        html.querySelector("#contact form, #contact input, #contact textarea")
+      ).toBeNull();
+    }
+  });
+
+  it("does not allow contact values to be serialized by native submission", async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithLanguage(<ContactForm />);
+
+    await user.type(screen.getByLabelText("Name"), "Test name");
+    await user.type(screen.getByLabelText("Email"), "test@example.test");
+    await user.type(screen.getByLabelText("Message"), "Test message");
+
+    const form = container.querySelector("form");
+    expect(form).not.toBeNull();
+    expect(Array.from(new FormData(form!).keys())).toHaveLength(0);
+  });
+
+  it("keeps native required-field and email validation", async () => {
+    const user = userEvent.setup();
+    const assign = vi.fn();
+    vi.stubGlobal("location", { assign });
+    renderWithLanguage(<ContactForm />);
+
+    const submit = screen.getByRole("button", { name: "Open email app" });
+    await user.click(submit);
+    expect(screen.getByLabelText("Name")).toBeInvalid();
+    await user.type(screen.getByLabelText("Name"), "Test name");
+    await user.type(screen.getByLabelText("Email"), "invalid email");
+    await user.type(screen.getByLabelText("Message"), "Test message");
+    await user.click(submit);
+
+    expect(screen.getByLabelText("Email")).toBeInvalid();
+    expect(assign).not.toHaveBeenCalled();
+  });
+
   it("builds a mailto URL with encoded subject and body", () => {
     expect(buildMailto("Ana", "ana@example.com", "Hello!")).toBe(
       `mailto:${SITE_EMAIL}?subject=${encodeURIComponent("Portfolio — Ana")}&body=${encodeURIComponent("Name: Ana\nEmail: ana@example.com\n\nHello!")}`
@@ -164,5 +215,30 @@ describe("CopyEmailButton", () => {
 
     expect(execCommand).toHaveBeenCalledWith("copy");
     expect(await screen.findByText("Email copied")).toBeInTheDocument();
+  });
+
+  it("shows localized failure and a keyboard-selectable address if neither method works", async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(window.navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
+    });
+    document.execCommand = vi.fn(() => false);
+    renderWithLanguage(<CopyEmailButton />, "pt-BR");
+
+    await user.click(screen.getByRole("button", { name: "Copiar e-mail" }));
+
+    expect(screen.queryByText("E-mail copiado")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Não foi possível copiar o e-mail. Copie o endereço manualmente."
+    );
+    const address = screen.getByRole("textbox", {
+      name: "Endereço de e-mail para copiar manualmente",
+    }) as HTMLInputElement;
+    await user.tab();
+    expect(address).toHaveFocus();
+    expect(address).toHaveValue(SITE_EMAIL);
+    expect(address.selectionStart).toBe(0);
+    expect(address.selectionEnd).toBe(SITE_EMAIL.length);
   });
 });
