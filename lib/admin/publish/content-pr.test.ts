@@ -134,6 +134,8 @@ describe("editorial GitHub writes", () => {
     ).toEqual({
       status: "opened",
       number: 123,
+      headSha: commitSha,
+      draft: true,
     });
     expect(gh.state.branch).toMatch(/^editorial\/experiences-[a-f0-9]{64}$/);
     expect(gh.writes("/git/trees")).toEqual([
@@ -182,8 +184,18 @@ describe("editorial GitHub writes", () => {
 
     gh.state.failPull = false;
     gh.state.losePullResponse = true;
-    await expect(publish()).resolves.toEqual({ status: "opened", number: 123 });
-    await expect(publish()).resolves.toEqual({ status: "opened", number: 123 });
+    await expect(publish()).resolves.toEqual({
+      status: "opened",
+      number: 123,
+      headSha: "d".repeat(40),
+      draft: true,
+    });
+    await expect(publish()).resolves.toEqual({
+      status: "opened",
+      number: 123,
+      headSha: "d".repeat(40),
+      draft: true,
+    });
     expect(gh.writes("/git/commits")).toHaveLength(1);
     expect(gh.writes("/git/refs")).toHaveLength(1);
     expect(gh.writes("/pulls")).toHaveLength(2);
@@ -192,6 +204,8 @@ describe("editorial GitHub writes", () => {
     await expect(publish()).resolves.toEqual({
       status: "recorded",
       number: 123,
+      headSha: commitSha,
+      draft: true,
     });
     expect(gh.writes("/pulls")).toHaveLength(2);
   });
@@ -203,8 +217,8 @@ describe("editorial GitHub writes", () => {
       createExperiencePull(gh.client, version, file, vi.fn()),
     ]);
     expect(outcomes).toEqual([
-      { status: "opened", number: 123 },
-      { status: "opened", number: 123 },
+      { status: "opened", number: 123, headSha: "d".repeat(40), draft: true },
+      { status: "opened", number: 123, headSha: "d".repeat(40), draft: true },
     ]);
     expect(gh.state.pullStatus).toBe("open");
   });

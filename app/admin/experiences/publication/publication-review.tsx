@@ -24,6 +24,7 @@ import {
   languageLabel,
   type PublicationComparison,
 } from "./publication-changes";
+import { CodexReviewPanel } from "./codex-review-panel";
 import { usePublicationCheck } from "./use-publication-check";
 
 const reviewTitleId = "publication-review-title";
@@ -317,6 +318,9 @@ function ReviewActions({
         </div>
       </div>
       <ReviewFeedback notice={notice} canRetry={canRetry} pull={pull} />
+      {pull?.status === "opened" ? (
+        <CodexReviewPanel key={pull.number} pull={pull} />
+      ) : null}
       <div
         role="group"
         aria-label="Ações de publicação"

@@ -79,15 +79,20 @@ export type EditorialGitHub = {
 
 export async function withEditorialGitHub<T>(
   config: PublisherConfig,
-  run: (client: EditorialGitHub) => Promise<T>
+  run: (client: EditorialGitHub) => Promise<T>,
+  mode: "publish" | "review" = "publish"
 ) {
+  const permissions =
+    mode === "review"
+      ? { pull_requests: "read" }
+      : { contents: "write", pull_requests: "write" };
   const { token } = await github<{ token: string }>(
     `/app/installations/${config.installationId}/access_tokens`,
     appJwt(config),
     "POST",
     {
       repositories: [repo],
-      permissions: { contents: "write", pull_requests: "write" },
+      permissions,
     }
   );
   if (typeof token !== "string" || !token)

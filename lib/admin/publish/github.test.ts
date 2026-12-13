@@ -89,6 +89,26 @@ describe("editorial installation credentials", () => {
     expect(revokeRequest.method).toBe("DELETE");
   });
 
+  it("does not request write permissions to check a review", async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ token: "only-read-fixture" }))
+      .mockResolvedValueOnce(Response.json({ fixture: true }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetcher);
+    await expect(
+      withEditorialGitHub(
+        publisherConfig(env)!,
+        (client) => client.get("/pulls/123"),
+        "review"
+      )
+    ).resolves.toEqual({ fixture: true });
+    expect(JSON.parse(fetcher.mock.calls[0][1].body)).toEqual({
+      repositories: ["ruanvalente-portfolio"],
+      permissions: { pull_requests: "read" },
+    });
+  });
+
   it("treats only 404 as absent and still revokes when the publisher cannot proceed", async () => {
     const fetcher = vi
       .fn()

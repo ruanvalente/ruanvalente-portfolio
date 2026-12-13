@@ -3,7 +3,8 @@
 Na etapa **Revisar publicação**, confira as duas traduções e o aviso do repositório
 público. **Criar PR para revisão** envia apenas a versão salva que você conferiu.
 O painel mostra o link quando o GitHub confirma o PR em rascunho. O site não muda
-até o merge manual e o deploy. Abrir a prévia, revisar ou voltar à edição não
+até o merge manual e o deploy. Veja [como pedir revisão do Codex](admin-codex-review.md).
+Abrir a prévia, revisar ou voltar à edição não
 envia nada ao GitHub.
 
 ## Ativar, separadamente do login
