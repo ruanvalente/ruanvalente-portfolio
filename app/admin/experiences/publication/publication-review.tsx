@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   BriefcaseBusiness,
@@ -6,6 +7,7 @@ import {
   LockKeyhole,
 } from "lucide-react";
 
+import { ADMIN_PUBLICATIONS_PATH } from "@/lib/admin/config";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -114,6 +116,12 @@ function ReviewFeedback({
           ? "O GitHub não confirmou o PR. Você pode tentar novamente com a mesma revisão."
           : notices[notice]}
       </p>
+      {pull?.historyPending ? (
+        <p>
+          O PR foi confirmado, mas não entrou no histórico. Guarde o link do PR
+          e acompanhe o status pelo painel.
+        </p>
+      ) : null}
       {pull ? (
         <Button
           variant="link"
@@ -127,6 +135,20 @@ function ReviewFeedback({
           >
             Abrir PR #{pull.number} no GitHub (nova aba)
           </a>
+        </Button>
+      ) : null}
+      {pull ? (
+        <Button
+          variant="link"
+          asChild
+          className={cn(actionClass, "block w-fit p-0")}
+        >
+          <Link
+            href={`${ADMIN_PUBLICATIONS_PATH}/${pull.number}`}
+            prefetch={false}
+          >
+            Acompanhar PR no painel
+          </Link>
         </Button>
       ) : null}
     </div>
