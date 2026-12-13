@@ -32,15 +32,15 @@ afterEach(() => vi.unstubAllGlobals());
 
 it("loads only when opened and distinguishes a published baseline from a saved draft", async () => {
   fetcher.mockResolvedValueOnce(json(empty));
-  render(<DraftPanel />);
+  render(<DraftPanel published={content.experiences} />);
   expect(fetcher).not.toHaveBeenCalled();
   click("Abrir rascunho");
-  expect(await screen.findByRole("status")).toHaveTextContent(
-    "Sem rascunho salvo"
-  );
+  expect(
+    await screen.findByRole("status", { name: "Estado do rascunho" })
+  ).toHaveTextContent("Sem rascunho salvo");
   expect(
     screen.getByRole("button", { name: "Salvar rascunho" })
-  ).toBeDisabled();
+  ).toHaveAttribute("aria-disabled", "true");
   expect(fetcher).toHaveBeenCalledWith("/api/admin/drafts/experiences", {
     cache: "no-store",
   });
@@ -51,20 +51,26 @@ it("can edit two translations on one experience and only confirms save on succes
   next.content.experiences[1].translations.en.title = "";
   next.content.experiences[1].translations["pt-BR"].title = "Novo";
   fetcher.mockResolvedValueOnce(json(empty)).mockResolvedValueOnce(json(next));
-  render(<DraftPanel />);
+  render(<DraftPanel published={content.experiences} />);
   click("Abrir rascunho");
-  const select = await screen.findByLabelText("Experiência");
-  fireEvent.change(select, { target: { value: content.experiences[1].id } });
+  await screen.findByRole("button", { name: "Editar CELK Sistemas" });
+  click("Editar CELK Sistemas");
+  fireEvent.click(screen.getByRole("radio", { name: /^EN / }));
   fireEvent.change(screen.getByLabelText("Cargo (EN)"), {
     target: { value: "" },
   });
+  fireEvent.click(screen.getByRole("radio", { name: /^PT-BR / }));
   fireEvent.change(screen.getByLabelText("Cargo (PT-BR)"), {
     target: { value: "Novo" },
   });
-  expect(screen.getByRole("status")).toHaveTextContent("Alterações não salvas");
+  expect(
+    screen.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveTextContent("Alterações não salvas");
   click("Salvar rascunho");
   await waitFor(() =>
-    expect(screen.getByRole("status")).toHaveTextContent("Rascunho salvo")
+    expect(
+      screen.getByRole("status", { name: "Estado do rascunho" })
+    ).toHaveTextContent("Rascunho salvo")
   );
   expect(JSON.parse(fetcher.mock.calls[1][1].body)).toMatchObject({
     operation: "save",
@@ -80,18 +86,16 @@ it("does not discard unsaved changes on conflict until explicitly reloading", as
     .mockResolvedValueOnce(json(saved))
     .mockResolvedValueOnce(json({}, 409))
     .mockResolvedValueOnce(json(saved));
-  render(<DraftPanel />);
+  render(<DraftPanel published={content.experiences} />);
   click("Abrir rascunho");
   const pt = await screen.findByLabelText("Cargo (PT-BR)");
   fireEvent.change(pt, { target: { value: "Minha edição" } });
   click("Salvar rascunho");
-  expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Outra aba salvou"
-  );
+  expect(await screen.findByText(/Outra aba salvou/)).toBeVisible();
   expect(pt).toHaveValue("Minha edição");
   expect(
     screen.getByRole("button", { name: "Salvar rascunho" })
-  ).toBeDisabled();
+  ).toHaveAttribute("aria-disabled", "true");
   click("Carregar versão salva");
   await waitFor(() =>
     expect(pt).toHaveValue(content.experiences[0].translations["pt-BR"].title)
@@ -100,7 +104,7 @@ it("does not discard unsaved changes on conflict until explicitly reloading", as
 
 it("asks for explicit confirmation before discarding a stored draft", async () => {
   fetcher.mockResolvedValueOnce(json(saved)).mockResolvedValueOnce(json(empty));
-  render(<DraftPanel />);
+  render(<DraftPanel published={content.experiences} />);
   click("Abrir rascunho");
   await screen.findByRole("button", { name: "Descartar rascunho" });
   click("Descartar rascunho");
@@ -109,7 +113,9 @@ it("asks for explicit confirmation before discarding a stored draft", async () =
   click("Descartar rascunho");
   click("Confirmar descarte");
   await waitFor(() =>
-    expect(screen.getByRole("status")).toHaveTextContent("Sem rascunho salvo")
+    expect(
+      screen.getByRole("status", { name: "Estado do rascunho" })
+    ).toHaveTextContent("Sem rascunho salvo")
   );
   expect(JSON.parse(fetcher.mock.calls[1][1].body)).toEqual({
     operation: "discard",
@@ -126,7 +132,7 @@ it.each([
   "displays the failure when a request returns %s",
   async (status, expected) => {
     fetcher.mockResolvedValueOnce(json({}, status));
-    render(<DraftPanel />);
+    render(<DraftPanel published={content.experiences} />);
     click("Abrir rascunho");
     expect(await screen.findByRole("alert")).toHaveTextContent(expected);
   }
@@ -134,7 +140,7 @@ it.each([
 
 it("handles disconnected storage without reporting a successful save", async () => {
   fetcher.mockRejectedValueOnce(new Error("offline"));
-  render(<DraftPanel />);
+  render(<DraftPanel published={content.experiences} />);
   click("Abrir rascunho");
   expect(await screen.findByRole("alert")).toHaveTextContent("Tente novamente");
   expect(screen.queryByText("Rascunho salvo")).not.toBeInTheDocument();
@@ -149,21 +155,124 @@ it("disables editing and does not confirm a save while the request is pending", 
   result.content.experiences[0].translations["pt-BR"].title = "Novo cargo";
 
   fetcher.mockResolvedValueOnce(json(empty)).mockReturnValueOnce(response);
-  render(<DraftPanel />);
+  render(<DraftPanel published={content.experiences} />);
   click("Abrir rascunho");
   const input = await screen.findByLabelText("Cargo (PT-BR)");
   fireEvent.change(input, { target: { value: "Novo cargo" } });
   click("Salvar rascunho");
 
-  expect(screen.getByRole("status")).toHaveTextContent("Aguarde…");
+  expect(screen.getByText("Salvando rascunho…")).toBeVisible();
   expect(input).toBeDisabled();
   expect(
     screen.getByRole("button", { name: "Salvar rascunho" })
-  ).toBeDisabled();
+  ).toHaveAttribute("aria-disabled", "true");
   expect(screen.queryByText("Rascunho salvo")).not.toBeInTheDocument();
 
   await act(async () => finishSave(json(result)));
-  expect(screen.getByRole("status")).toHaveTextContent("Rascunho salvo");
+  expect(
+    screen.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveTextContent("Rascunho salvo");
   expect(input).toBeEnabled();
   expect(input).toHaveValue("Novo cargo");
+});
+
+it("can save an empty list after explicitly removing the last draft entry", async () => {
+  const onlyOne = {
+    ...saved,
+    content: { ...content, experiences: content.experiences.slice(0, 1) },
+  };
+  const withoutEntries = { ...saved, content: { ...content, experiences: [] } };
+  fetcher
+    .mockResolvedValueOnce(json(onlyOne))
+    .mockResolvedValueOnce(json(withoutEntries));
+  render(<DraftPanel published={content.experiences} />);
+  click("Abrir rascunho");
+  await screen.findByRole("button", { name: "Remover do rascunho" });
+  click("Remover do rascunho");
+  click("Confirmar remoção");
+  expect(screen.getByText(/Nenhuma experiência no rascunho/)).toBeVisible();
+
+  const beforeSave = new Event("beforeunload", { cancelable: true });
+  window.dispatchEvent(beforeSave);
+  expect(beforeSave.defaultPrevented).toBe(true);
+
+  click("Salvar alterações da lista");
+  await waitFor(() =>
+    expect(
+      screen.getByRole("status", { name: "Estado do rascunho" })
+    ).toHaveTextContent("Rascunho salvo")
+  );
+  expect(JSON.parse(fetcher.mock.calls[1][1].body).content.experiences).toEqual(
+    []
+  );
+  const afterSave = new Event("beforeunload", { cancelable: true });
+  window.dispatchEvent(afterSave);
+  expect(afterSave.defaultPrevented).toBe(false);
+});
+
+it("creates a bilingual draft, validates its period, changes visibility and reorders it", async () => {
+  fetcher
+    .mockResolvedValueOnce(json(empty))
+    .mockImplementationOnce((_url, request) =>
+      Promise.resolve(
+        json({ ...saved, content: JSON.parse(request.body).content })
+      )
+    );
+  render(<DraftPanel published={content.experiences} />);
+  click("Abrir rascunho");
+  await screen.findByRole("button", { name: "Nova experiência" });
+  click("Nova experiência");
+  click("Salvar rascunho");
+  expect(screen.getByLabelText("Empresa")).toHaveAccessibleDescription(
+    "Erro: Informe a empresa."
+  );
+  expect(fetcher).toHaveBeenCalledTimes(1);
+
+  const change = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label, { exact: true }), {
+      target: { value },
+    });
+  change("Empresa", "Empresa QA");
+  change("Mês inicial", "2025-04");
+  change("Mês final", "2025-03");
+  expect(screen.getByLabelText("Mês final")).toHaveAccessibleDescription(
+    "Deixe em branco se for a experiência atual. Erro: O mês final não pode vir antes do mês inicial."
+  );
+  change("Mês final", "2025-06");
+  change("Cargo (PT-BR)", "Frontend QA");
+  change("Descrição (PT-BR)", "Teste de rascunho");
+  fireEvent.click(screen.getByRole("radio", { name: "EN Pendente" }));
+  change("Cargo (EN)", "Frontend QA EN");
+  change("Descrição (EN)", "Draft test");
+  change("Tecnologias", " React\n\n TypeScript ");
+  fireEvent.click(
+    screen.getByLabelText("Ocultar esta experiência na próxima publicação")
+  );
+
+  click("Voltar");
+  click("Ordenar");
+  click("Mover para cima: Empresa QA");
+  expect(
+    screen.getByText("Experiência movida para a posição 4 de 5.")
+  ).toBeVisible();
+  click("Mover para baixo: Empresa QA");
+  click("Mover para cima: Empresa QA");
+  click("Salvar alterações da lista");
+
+  await waitFor(() =>
+    expect(
+      screen.getByRole("status", { name: "Estado do rascunho" })
+    ).toHaveTextContent("Rascunho salvo")
+  );
+  const draft = JSON.parse(fetcher.mock.calls[1][1].body).content;
+  expect(draft.experiences[3]).toMatchObject({
+    company: "Empresa QA",
+    period: { start: "2025-04", end: "2025-06" },
+    translations: {
+      "pt-BR": { title: "Frontend QA", description: "Teste de rascunho" },
+      en: { title: "Frontend QA EN", description: "Draft test" },
+    },
+    technologies: ["React", "TypeScript"],
+    hidden: true,
+  });
 });

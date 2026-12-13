@@ -1,29 +1,8 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
-import { encode } from "next-auth/jwt";
-
-import { ADMIN_GITHUB_ID, ADMIN_SESSION_SECONDS } from "../../lib/admin/config";
-import { adminQaEnv, adminQaOrigin } from "../fixtures/admin";
+import { expect, test } from "@playwright/test";
+import { adminQaOrigin } from "../fixtures/admin";
+import { signInAdminFixture as signIn } from "../fixtures/admin-session";
 
 test.use({ baseURL: adminQaOrigin });
-
-const cookie = "portfolio-admin.session";
-async function signIn(context: BrowserContext) {
-  const value = await encode({
-    token: { sub: ADMIN_GITHUB_ID, signedInAt: Date.now() },
-    salt: cookie,
-    secret: adminQaEnv.AUTH_SECRET,
-    maxAge: ADMIN_SESSION_SECONDS,
-  });
-  await context.addCookies([
-    {
-      name: cookie,
-      value,
-      url: adminQaOrigin,
-      httpOnly: true,
-      sameSite: "Lax",
-    },
-  ]);
-}
 
 test("protects the editorial shell and shows the first implemented section", async ({
   page,
@@ -82,9 +61,13 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
     fullPage: true,
   });
   await page.getByRole("button", { name: "Abrir rascunho" }).click();
+  const edit = page.getByRole("button", { name: "Editar Compass UOL" });
+  await edit.click();
   await page
     .getByLabel("Cargo (PT-BR)", { exact: true })
     .fill("Texto local da sessão de QA");
+  await page.getByRole("button", { name: "Voltar" }).click();
+  await expect(edit).toBeFocused();
   const trigger = page.getByRole("button", { name: /menu do painel/ });
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -100,7 +83,9 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Ver site" })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("Experiência", { exact: true })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "Nova experiência" })
+  ).toBeFocused();
   await active.focus();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
@@ -109,10 +94,13 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
   await trigger.click();
   await active.click();
   await expect(trigger).toBeFocused();
+  await edit.click();
   await expect(page.getByLabel("Cargo (PT-BR)", { exact: true })).toHaveValue(
     "Texto local da sessão de QA"
   );
-  await expect(page.getByRole("status")).toHaveText("Alterações não salvas");
+  await expect(
+    page.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveText("Alterações não salvas");
 });
 
 test("keeps navigation and focus reachable at 320px with doubled root text", async ({

@@ -1,10 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronRight, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
-import { DraftExperienceFields } from "./draft-experience-fields";
+import { EditorialShell } from "./editorial/editorial-shell";
+import { ConfirmDraftAction } from "./experiences/confirm-draft-action";
+import {
+  type ExperienceEntry,
+  experienceErrors,
+  experienceStatus,
+  firstInvalidExperience,
+} from "./experiences/experience-edits";
+import { ExperienceForm } from "./experiences/experience-form";
+import { ExperienceList } from "./experiences/experience-list";
 import { type DraftFailure, useExperienceDraft } from "./use-experience-draft";
 
 const draftMessages: Record<DraftFailure, string> = {
@@ -16,162 +28,361 @@ const draftMessages: Record<DraftFailure, string> = {
     "O rascunho não passou na validação. Confira os campos antes de salvar.",
 };
 
-type DraftActionsProps = {
-  pending: boolean;
-  unsaved: boolean;
-  persisted: boolean;
-  conflict: boolean;
-  onLoad: () => void;
-  onSave: () => void;
-  onDiscard: () => void;
-};
+const flexibleButton = "h-auto min-h-11 whitespace-normal wrap-anywhere py-2";
 
-function DraftActions({
+function DraftFailureNotice({
+  failure,
   pending,
-  unsaved,
-  persisted,
-  conflict,
-  onLoad,
-  onSave,
-  onDiscard,
-}: DraftActionsProps) {
-  const [confirmDiscard, setConfirmDiscard] = useState(false);
-  const writeDisabled = pending || conflict;
-
-  function save() {
-    setConfirmDiscard(false);
-    onSave();
-  }
-
-  function discard() {
-    setConfirmDiscard(false);
-    onDiscard();
-  }
+  onReload,
+}: {
+  failure: DraftFailure | null;
+  pending: boolean;
+  onReload: () => void;
+}) {
+  if (!failure) return null;
 
   return (
-    <>
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          disabled={writeDisabled || !unsaved}
-          onClick={save}
-        >
-          Salvar rascunho
-        </Button>
-        {conflict ? (
+    <div
+      role="alert"
+      className="space-y-2 rounded-lg border border-outline-variant bg-card p-[12px] text-sm wrap-anywhere"
+    >
+      <p>{draftMessages[failure]}</p>
+      {failure === "conflict" ? (
+        <>
+          <p>
+            Se quiser manter suas alterações locais, copie os textos antes de
+            carregar a versão salva.
+          </p>
           <Button
             type="button"
             variant="outline"
+            className={flexibleButton}
             disabled={pending}
-            onClick={onLoad}
+            onClick={onReload}
           >
             Carregar versão salva
           </Button>
-        ) : null}
-        {persisted && !confirmDiscard ? (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={writeDisabled}
-            onClick={() => setConfirmDiscard(true)}
-          >
-            Descartar rascunho
-          </Button>
-        ) : null}
-      </div>
-      {confirmDiscard ? (
-        <div className="space-y-2">
-          <p className="text-sm">
-            O rascunho será descartado. A versão publicada não muda.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setConfirmDiscard(false)}
-            >
-              Cancelar
-            </Button>
-            <Button type="button" variant="destructive" onClick={discard}>
-              Confirmar descarte
-            </Button>
-          </div>
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-function DraftAlert({ failure }: { failure: DraftFailure }) {
-  return (
-    <div role="alert" className="space-y-2 text-sm">
-      <p>{draftMessages[failure]}</p>
-      {failure === "conflict" ? (
-        <p>
-          Se quiser manter suas alterações locais, copie os textos antes de
-          carregar a versão salva.
-        </p>
+        </>
       ) : null}
     </div>
   );
 }
 
-function draftStatus(pending: boolean, unsaved: boolean, persisted: boolean) {
-  if (pending) return "Aguarde…";
-  if (unsaved) return "Alterações não salvas";
-  return persisted ? "Rascunho salvo" : "Sem rascunho salvo";
-}
-
-export function DraftPanel() {
-  const draft = useExperienceDraft();
-  const { workspace, pending, failure, unsaved } = draft;
-
+function DraftOpening({
+  pending,
+  onLoad,
+}: {
+  pending: boolean;
+  onLoad: () => void;
+}) {
   return (
-    <section
-      aria-labelledby="draft-heading"
-      className="space-y-4 border-t border-foreground/15 pt-4"
-    >
-      <div className="space-y-1">
-        <h2 id="draft-heading" className="text-lg font-semibold">
-          Rascunho de experiências
-        </h2>
+    <Card className="min-w-0 max-w-xl rounded-xl">
+      <CardContent className="space-y-3 p-[16px]">
+        <h2 className="text-lg font-semibold">Rascunho de experiências</h2>
         <p className="text-sm text-muted-foreground">
           Salvar aqui não altera o portfólio publicado.
         </p>
-      </div>
-      {failure ? <DraftAlert failure={failure} /> : null}
-      {workspace ? (
-        <>
-          <p role="status" className="text-sm font-medium">
-            {draftStatus(pending, unsaved, workspace.snapshot.persisted)}
-          </p>
-          <DraftExperienceFields
-            experiences={workspace.content.experiences}
-            selectedId={workspace.selectedId}
-            disabled={pending}
-            onSelect={draft.selectExperience}
-            onChangeTitle={draft.changeTitle}
-          />
-          <DraftActions
-            pending={pending}
-            unsaved={unsaved}
-            persisted={workspace.snapshot.persisted}
-            conflict={failure === "conflict"}
-            onLoad={draft.load}
-            onSave={draft.save}
-            onDiscard={draft.discard}
-          />
-        </>
-      ) : (
         <Button
           type="button"
           variant="outline"
           disabled={pending}
-          onClick={draft.load}
+          onClick={onLoad}
         >
           {pending ? "Carregando…" : "Abrir rascunho"}
         </Button>
-      )}
-    </section>
+      </CardContent>
+    </Card>
+  );
+}
+
+function useDraftUnloadWarning(unsaved: boolean) {
+  useEffect(() => {
+    if (!unsaved) return;
+    function warn(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
+}
+
+type Draft = ReturnType<typeof useExperienceDraft>;
+type Workspace = NonNullable<Draft["workspace"]>;
+
+function draftStatus(unsaved: boolean, persisted: boolean) {
+  if (unsaved) return "Alterações não salvas";
+  return persisted ? "Rascunho salvo" : "Sem rascunho salvo";
+}
+
+function useEditorView(draft: Draft) {
+  const [editing, setEditing] = useState(false);
+  const [validate, setValidate] = useState(false);
+  const returnFocus = useRef<HTMLButtonElement>(null);
+
+  function showEditor(trigger: HTMLButtonElement) {
+    returnFocus.current = trigger;
+    setEditing(true);
+    requestAnimationFrame(() =>
+      document.getElementById("experience-editor-title")?.focus()
+    );
+  }
+
+  function showList() {
+    setEditing(false);
+    requestAnimationFrame(() => {
+      if (returnFocus.current?.isConnected) returnFocus.current.focus();
+      else document.getElementById("experience-list-title")?.focus();
+    });
+  }
+
+  function create(trigger: HTMLButtonElement) {
+    draft.addExperience();
+    showEditor(trigger);
+  }
+
+  function select(id: string, trigger: HTMLButtonElement) {
+    draft.selectExperience(id);
+    showEditor(trigger);
+  }
+
+  function remove(id: string) {
+    draft.removeExperience(id);
+    showList();
+  }
+
+  function save(entries: ExperienceEntry[]) {
+    const invalid = firstInvalidExperience(entries);
+    if (!invalid) {
+      draft.save();
+      return;
+    }
+    draft.selectExperience(invalid.id);
+    setValidate(true);
+    setEditing(true);
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLElement>('#experience-editor [aria-invalid="true"]')
+        ?.focus()
+    );
+  }
+
+  function reload() {
+    setValidate(false);
+    draft.load();
+  }
+
+  function discard() {
+    setValidate(false);
+    draft.discard();
+  }
+
+  return {
+    editing: editing && Boolean(draft.workspace?.content.experiences.length),
+    validate,
+    showList,
+    create,
+    select,
+    remove,
+    save,
+    reload,
+    discard,
+  };
+}
+
+type EditorView = ReturnType<typeof useEditorView>;
+
+function ExperiencesTitle({
+  editing,
+  pending,
+  onCreate,
+}: {
+  editing: boolean;
+  pending: boolean;
+  onCreate?: (trigger: HTMLButtonElement) => void;
+}) {
+  return (
+    <header className={cn("space-y-2", editing && "hidden lg:block")}>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-muted-foreground">
+        <span>Conteúdo</span>
+        <ChevronRight aria-hidden="true" className="size-3.5 shrink-0" />
+        <span>Experiências</span>
+      </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight wrap-anywhere max-[360px]:text-xl sm:text-4xl">
+          Experiências
+        </h1>
+        {onCreate ? (
+          <Button
+            type="button"
+            variant="outline"
+            className={cn("w-full sm:w-auto", flexibleButton)}
+            disabled={pending}
+            onClick={(event) => onCreate(event.currentTarget)}
+          >
+            <Plus aria-hidden="true" />
+            Nova experiência
+          </Button>
+        ) : null}
+      </div>
+      <p className="text-sm text-muted-foreground sm:text-base">
+        Edite e organize sua trajetória sem alterar o site publicado.
+      </p>
+    </header>
+  );
+}
+
+function DraftRecovery({
+  persisted,
+  failure,
+  pending,
+  onReload,
+  onDiscard,
+}: {
+  persisted: boolean;
+  failure: DraftFailure | null;
+  pending: boolean;
+  onReload: () => void;
+  onDiscard: () => void;
+}) {
+  return (
+    <>
+      <DraftFailureNotice
+        failure={failure}
+        pending={pending}
+        onReload={onReload}
+      />
+      {persisted ? (
+        <ConfirmDraftAction
+          label="Descartar rascunho"
+          message="O rascunho inteiro será descartado. A versão publicada não muda."
+          confirmLabel="Confirmar descarte"
+          disabled={pending || failure === "conflict"}
+          onConfirm={onDiscard}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function DraftWorkspace({
+  workspace,
+  draft,
+  view,
+  published,
+}: {
+  workspace: Workspace;
+  draft: Draft;
+  view: EditorView;
+  published: ExperienceEntry[];
+}) {
+  const { pending, failure, unsaved } = draft;
+  const {
+    snapshot,
+    selectedId,
+    content: { experiences },
+  } = workspace;
+  const selectedIndex = experiences.findIndex(
+    (entry) => entry.id === selectedId
+  );
+  const selected = experiences[selectedIndex];
+  const saveDisabled = !unsaved || failure === "conflict";
+  const save = () => view.save(experiences);
+
+  return (
+    <>
+      <p
+        role="status"
+        aria-label="Estado do rascunho"
+        className="text-sm font-medium wrap-anywhere"
+      >
+        {draftStatus(unsaved, snapshot.persisted)}
+      </p>
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
+        <div className={cn("min-w-0", view.editing && "hidden lg:block")}>
+          <ExperienceList
+            entries={experiences}
+            published={published}
+            selectedId={selectedId}
+            pending={pending}
+            onSelect={view.select}
+            onMove={draft.reorder}
+          />
+          {unsaved ? (
+            <Button
+              type="button"
+              variant="outline"
+              className={cn("mt-3", flexibleButton, selected && "lg:hidden")}
+              disabled={pending || saveDisabled}
+              onClick={save}
+            >
+              Salvar alterações da lista
+            </Button>
+          ) : null}
+        </div>
+        {selected ? (
+          <section
+            id="experience-editor"
+            aria-labelledby="experience-editor-title"
+            className={cn("min-w-0", !view.editing && "hidden lg:block")}
+          >
+            <ExperienceForm
+              key={selected.id}
+              entry={selected}
+              status={experienceStatus(selected, selectedIndex, published)}
+              errors={view.validate ? experienceErrors(selected) : {}}
+              pending={pending}
+              onChange={draft.changeExperience}
+              onSave={save}
+              saveDisabled={saveDisabled}
+              onRemove={() => view.remove(selected.id)}
+            />
+          </section>
+        ) : null}
+      </div>
+      <DraftRecovery
+        persisted={snapshot.persisted}
+        failure={failure}
+        pending={pending}
+        onReload={view.reload}
+        onDiscard={view.discard}
+      />
+    </>
+  );
+}
+
+export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
+  const draft = useExperienceDraft();
+  const view = useEditorView(draft);
+
+  useDraftUnloadWarning(draft.unsaved);
+
+  return (
+    <EditorialShell onBack={view.editing ? view.showList : undefined}>
+      <div className="mx-auto w-full max-w-6xl space-y-5 px-[16px] py-5 sm:px-6 sm:py-7">
+        <ExperiencesTitle
+          editing={view.editing}
+          pending={draft.pending}
+          onCreate={draft.workspace ? view.create : undefined}
+        />
+        {draft.workspace ? (
+          <DraftWorkspace
+            workspace={draft.workspace}
+            draft={draft}
+            view={view}
+            published={published}
+          />
+        ) : (
+          <>
+            <DraftOpening pending={draft.pending} onLoad={draft.load} />
+            <DraftFailureNotice
+              failure={draft.failure}
+              pending={draft.pending}
+              onReload={view.reload}
+            />
+          </>
+        )}
+      </div>
+    </EditorialShell>
   );
 }

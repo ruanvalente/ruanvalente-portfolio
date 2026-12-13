@@ -53,15 +53,40 @@ function AdminAccount() {
   );
 }
 
-export function AdminHeader({ backHref }: { backHref?: string } = {}) {
+function AdminBack({ href, onBack }: { href?: string; onBack?: () => void }) {
+  const icon = <ArrowLeft aria-hidden="true" />;
+  return (
+    <Button
+      asChild
+      variant="ghost"
+      size="icon"
+      className="size-[44px] shrink-0 lg:hidden"
+    >
+      {onBack ? (
+        <button type="button" aria-label="Voltar" onClick={onBack}>
+          {icon}
+        </button>
+      ) : (
+        <Link href={href ?? "/admin/experiencias"} aria-label="Voltar">
+          {icon}
+        </Link>
+      )}
+    </Button>
+  );
+}
+
+export type AdminHeaderProps = { backHref?: string; onBack?: () => void };
+
+export function AdminHeader({ backHref, onBack }: AdminHeaderProps = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
+  const hasBack = Boolean(backHref || onBack);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileMenu = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (menuOpen && !backHref) mobileMenu.current?.querySelector("a")?.focus();
-  }, [menuOpen, backHref]);
+    if (menuOpen && !hasBack) mobileMenu.current?.querySelector("a")?.focus();
+  }, [menuOpen, hasBack]);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -77,17 +102,8 @@ export function AdminHeader({ backHref }: { backHref?: string } = {}) {
   return (
     <header className="border-b border-border/60 bg-card">
       <div className="flex min-h-16 min-w-0 items-center gap-2 px-3 py-2 sm:px-5 sm:gap-3">
-        {backHref ? (
-          <Button
-            asChild
-            variant="ghost"
-            size="icon"
-            className="size-[44px] shrink-0 lg:hidden"
-          >
-            <Link href={backHref} aria-label="Voltar">
-              <ArrowLeft aria-hidden="true" />
-            </Link>
-          </Button>
+        {hasBack ? (
+          <AdminBack href={backHref} onBack={onBack} />
         ) : (
           <Button
             ref={trigger}
@@ -128,7 +144,7 @@ export function AdminHeader({ backHref }: { backHref?: string } = {}) {
       <div
         id={menuId}
         ref={mobileMenu}
-        hidden={!menuOpen || Boolean(backHref)}
+        hidden={!menuOpen || hasBack}
         className="space-y-3 border-t border-border/60 px-4 py-4 lg:hidden"
         onKeyDown={handleEscape}
       >

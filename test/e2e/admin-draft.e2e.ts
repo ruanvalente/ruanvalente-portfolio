@@ -1,24 +1,9 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
-import { encode } from "next-auth/jwt";
-
-import { ADMIN_GITHUB_ID, ADMIN_SESSION_SECONDS } from "../../lib/admin/config";
+import { expect, test } from "@playwright/test";
 import { DRAFT_ENDPOINT } from "../../lib/admin/draft/contract";
-import { adminQaEnv, adminQaOrigin } from "../fixtures/admin";
+import { adminQaOrigin } from "../fixtures/admin";
+import { signInAdminFixture as signIn } from "../fixtures/admin-session";
 
 test.use({ baseURL: adminQaOrigin });
-
-async function signIn(context: BrowserContext) {
-  const name = "portfolio-admin.session";
-  const value = await encode({
-    token: { sub: ADMIN_GITHUB_ID, signedInAt: Date.now() },
-    salt: name,
-    secret: adminQaEnv.AUTH_SECRET,
-    maxAge: ADMIN_SESSION_SECONDS,
-  });
-  await context.addCookies([
-    { name, value, url: adminQaOrigin, httpOnly: true, sameSite: "Lax" },
-  ]);
-}
 
 test("does not expose the draft endpoint without an owner session", async ({
   request,
@@ -55,17 +40,24 @@ test("keeps the first save across tabs and sessions without publishing", async (
   for (const tab of [page, other]) {
     await tab.goto("/admin");
     await tab.getByRole("button", { name: "Abrir rascunho" }).click();
-    await expect(tab.getByRole("status")).toHaveText("Sem rascunho salvo");
+    await expect(
+      tab.getByRole("status", { name: "Estado do rascunho" })
+    ).toHaveText("Sem rascunho salvo");
   }
 
   const field = "Cargo (PT-BR)";
   const confirmed = "Cargo sintético aprovado na aba A";
   const unsaved = "Texto não gravado da aba B";
   await page.getByLabel(field, { exact: true }).fill(confirmed);
+  await page.getByRole("radio", { name: /^EN / }).check();
   await page.getByLabel("Cargo (EN)", { exact: true }).fill("");
-  await expect(page.getByRole("status")).toHaveText("Alterações não salvas");
+  await expect(
+    page.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveText("Alterações não salvas");
   await page.getByRole("button", { name: "Salvar rascunho" }).click();
-  await expect(page.getByRole("status")).toHaveText("Rascunho salvo");
+  await expect(
+    page.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveText("Rascunho salvo");
 
   await other.getByLabel(field, { exact: true }).fill(unsaved);
   await other.getByRole("button", { name: "Salvar rascunho" }).click();
@@ -74,6 +66,7 @@ test("keeps the first save across tabs and sessions without publishing", async (
   ).toBeVisible();
   await expect(other.getByLabel(field, { exact: true })).toHaveValue(unsaved);
   await other.setViewportSize({ width: 390, height: 844 });
+  await other.getByRole("button", { name: "Editar Compass UOL" }).click();
   await other.screenshot({
     path: info.outputPath("conflito-duas-abas.png"),
     fullPage: true,
@@ -81,6 +74,7 @@ test("keeps the first save across tabs and sessions without publishing", async (
 
   await other.getByRole("button", { name: "Carregar versão salva" }).click();
   await expect(other.getByLabel(field, { exact: true })).toHaveValue(confirmed);
+  await other.getByRole("radio", { name: /^EN / }).check();
   await expect(other.getByLabel("Cargo (EN)", { exact: true })).toHaveValue("");
 
   await other
@@ -90,7 +84,9 @@ test("keeps the first save across tabs and sessions without publishing", async (
   await expect(
     other.getByRole("alert").filter({ hasText: "Não foi possível acessar" })
   ).toBeVisible();
-  await expect(other.getByRole("status")).toHaveText("Alterações não salvas");
+  await expect(
+    other.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveText("Alterações não salvas");
 
   await page.getByRole("button", { name: "Conta de Ruan Valente" }).click();
   await page.getByRole("menuitem", { name: "Sair", exact: true }).click();
@@ -102,7 +98,9 @@ test("keeps the first save across tabs and sessions without publishing", async (
   await page.reload();
   await page.getByRole("button", { name: "Abrir rascunho" }).click();
   await expect(page.getByLabel(field, { exact: true })).toHaveValue(confirmed);
+  await page.getByRole("radio", { name: /^EN / }).check();
   await expect(page.getByLabel("Cargo (EN)", { exact: true })).toHaveValue("");
+  await page.getByRole("radio", { name: /^PT-BR / }).check();
   await page.screenshot({
     path: info.outputPath("rascunho-confirmado.png"),
     fullPage: true,
@@ -117,10 +115,13 @@ test("keeps the first save across tabs and sessions without publishing", async (
 
   await page.getByRole("button", { name: "Descartar rascunho" }).click();
   await page.getByRole("button", { name: "Confirmar descarte" }).click();
-  await expect(page.getByRole("status")).toHaveText("Sem rascunho salvo");
+  await expect(
+    page.getByRole("status", { name: "Estado do rascunho" })
+  ).toHaveText("Sem rascunho salvo");
   await expect(page.getByLabel(field, { exact: true })).not.toHaveValue(
     confirmed
   );
+  await other.getByRole("radio", { name: /^PT-BR / }).check();
   await expect(other.getByLabel(field, { exact: true })).toHaveValue(confirmed);
   await other.getByRole("button", { name: "Salvar rascunho" }).click();
   await expect(
