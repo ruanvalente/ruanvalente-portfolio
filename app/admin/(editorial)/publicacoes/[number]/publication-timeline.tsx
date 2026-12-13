@@ -139,11 +139,10 @@ function Step({
 
 function siteNotice(progress: PublicationProgress, live: boolean) {
   if (live) return "O site está servindo a versão deste PR em produção.";
-  if (
-    !progress.mergeSha ||
-    (progress.currentSha && progress.production?.state !== "success")
-  ) {
+  if (!progress.mergeSha)
     return "O site segue na versão anterior a esta publicação.";
+  if (progress.currentSha && progress.currentSha !== progress.mergeSha) {
+    return "O site segue em outra versão. Este PR ainda não é a versão atual.";
   }
   return "O painel não confirmou que esta versão está no ar no endereço de produção.";
 }
