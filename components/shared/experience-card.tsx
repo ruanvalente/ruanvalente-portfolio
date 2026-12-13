@@ -63,17 +63,17 @@ export function ExperienceCard({
   const shownTechnologies = technologies.slice(0, 8);
 
   return (
-    <Card className="border border-border/80 bg-card shadow-xs">
-      <CardHeader>
-        <div className="flex items-start justify-between gap-space-md">
-          <div>
+    <Card className="@container min-w-0 border border-border/80 bg-card shadow-xs">
+      <CardHeader className="@max-[12rem]:px-[12px]">
+        <div className="flex items-start justify-between gap-space-md @max-[12rem]:flex-wrap @max-[12rem]:gap-2">
+          <div className="min-w-0 wrap-anywhere">
             <CardTitle className="text-headline-sm text-foreground">
               {title}
             </CardTitle>
             <p className="mt-space-xs text-label-md text-primary">{company}</p>
           </div>
           {isCurrent && currentLabel && (
-            <span className="inline-flex shrink-0 items-center rounded-full border border-primary/20 bg-primary/10 px-space-sm py-space-xs text-label-sm text-primary">
+            <span className="inline-flex max-w-full shrink-0 items-center rounded-full wrap-anywhere border border-primary/20 bg-primary/10 px-space-sm py-space-xs text-label-sm text-primary">
               {currentLabel}
             </span>
           )}
@@ -91,7 +91,7 @@ export function ExperienceCard({
         )}
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="wrap-anywhere @max-[12rem]:px-[12px]">
         {summary && (
           <p className="whitespace-pre-line text-body-sm text-muted-foreground">
             {summary}

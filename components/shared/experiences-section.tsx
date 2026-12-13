@@ -48,10 +48,10 @@ export function ExperiencesSection({
 
             <ol
               data-ui="career-path"
-              className="grid gap-space-md md:grid-cols-2 md:gap-6"
+              className="grid grid-cols-1 gap-space-md md:grid-cols-2 md:gap-6"
             >
               {row.map((item) => (
-                <li key={item.id} className="flex gap-space-md">
+                <li key={item.id} className="flex min-w-0 gap-space-md">
                   <span
                     aria-hidden="true"
                     className="mt-space-lg flex size-4 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-surface-container"
