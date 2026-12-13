@@ -230,7 +230,13 @@ test("mobile preview preserves unsaved text, focus and layout at 320 pixels and 
       .locator("html")
       .evaluate((node) => node.scrollWidth <= node.clientWidth)
   ).toBe(true);
-  await frame.getByRole("heading", { name: enTitle }).scrollIntoViewIfNeeded();
+  const previewRole = frame.getByRole("heading", { name: enTitle });
+  await expect
+    .poll(() =>
+      previewRole.evaluate((node) => node.getBoundingClientRect().width)
+    )
+    .toBeGreaterThanOrEqual(140);
+  await previewRole.scrollIntoViewIfNeeded();
   await page.screenshot({
     path: info.outputPath("previa-mobile-320-200.png"),
     fullPage: true,
