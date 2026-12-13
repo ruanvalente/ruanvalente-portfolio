@@ -91,6 +91,20 @@ describe("publication timeline", () => {
     expect(screen.getByText("Publicado", { exact: true })).toBeInTheDocument();
   });
 
+  it("reports uncertainty if the served SHA matches but Vercel does not confirm the deployment", () => {
+    timeline(
+      { currentSha: mergeSha, production: { state: "unknown" } },
+      merged
+    );
+    expect(screen.getByText(/O painel não confirmou/)).toBeInTheDocument();
+    expect(
+      screen.queryByText(/O site segue na versão anterior/)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Publicado", { exact: true })
+    ).not.toBeInTheDocument();
+  });
+
   it.each([
     ["failed", "Falhou"],
     ["pending", "Em deploy"],
