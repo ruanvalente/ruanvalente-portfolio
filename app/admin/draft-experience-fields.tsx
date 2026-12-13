@@ -1,6 +1,8 @@
 import type { DraftSnapshot } from "@/lib/admin/draft/contract";
 import type { Language } from "@/types";
 
+import { EditorialField } from "./editorial/editorial-field";
+
 const titleFields = [
   ["pt-BR", "Cargo (PT-BR)"],
   ["en", "Cargo (EN)"],
@@ -26,38 +28,31 @@ export function DraftExperienceFields({
 
   return (
     <fieldset disabled={disabled} className="space-y-3">
-      <div className="space-y-1">
-        <label className="block text-sm font-medium" htmlFor="draft-experience">
-          Experiência
-        </label>
-        <select
-          id="draft-experience"
-          className="min-h-11 w-full rounded-md border border-foreground/25 bg-card px-3"
-          value={selectedId}
-          onChange={(event) => onSelect(event.target.value)}
-        >
-          {experiences.map(({ id, company }) => (
-            <option key={id} value={id}>
-              {company}
-            </option>
-          ))}
-        </select>
-      </div>
-      {titleFields.map(([language, label]) => (
-        <div key={language} className="space-y-1">
-          <label
-            className="block text-sm font-medium"
-            htmlFor={`draft-title-${language}`}
+      <EditorialField label="Experiência">
+        {(control) => (
+          <select
+            {...control}
+            value={selectedId}
+            onChange={(event) => onSelect(event.target.value)}
           >
-            {label}
-          </label>
-          <input
-            id={`draft-title-${language}`}
-            className="min-h-11 w-full rounded-md border border-foreground/25 bg-card px-3"
-            value={experience.translations[language].title}
-            onChange={(event) => onChangeTitle(language, event.target.value)}
-          />
-        </div>
+            {experiences.map(({ id, company }) => (
+              <option key={id} value={id}>
+                {company}
+              </option>
+            ))}
+          </select>
+        )}
+      </EditorialField>
+      {titleFields.map(([language, label]) => (
+        <EditorialField key={language} label={label}>
+          {(control) => (
+            <input
+              {...control}
+              value={experience.translations[language].title}
+              onChange={(event) => onChangeTitle(language, event.target.value)}
+            />
+          )}
+        </EditorialField>
       ))}
     </fieldset>
   );
