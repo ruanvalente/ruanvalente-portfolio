@@ -43,6 +43,7 @@ function reviewComments(mode, count, sha) {
 export function mockEditorialGitHub(agent) {
   const api = agent.get("https://api.github.com");
   const trees = new Map();
+  const media = new Map();
   const commits = new Map([[base, { sha: base, tree: { sha: baseTree } }]]);
   const refs = new Map([["main", base]]);
   const pulls = new Map();
@@ -150,16 +151,33 @@ export function mockEditorialGitHub(agent) {
       return commit ? [200, commit] : [404];
     }
   );
+  intercept("POST", `${prefix}/git/blobs`, ({ body }) => {
+    const { content, encoding } = JSON.parse(body);
+    if (encoding !== "base64" || typeof content !== "string") return [422];
+    const sha = hash(content);
+    media.set(sha, content);
+    return [201, { sha }];
+  });
+
   intercept("POST", `${prefix}/git/trees`, ({ body }) => {
     const { base_tree, tree } = JSON.parse(body);
+    if (base_tree !== baseTree) return [422];
+    const [content, photo] = tree;
+    const experienceOnly =
+      content?.path === "content/experiences.json" && tree.length === 1;
+    const noOtherProfileFiles =
+      content?.path === "content/profile.json" && tree.length <= 2;
+    if (!experienceOnly && !noOtherProfileFiles) return [422];
     if (
-      base_tree !== baseTree ||
-      tree.length !== 1 ||
-      tree[0].path !== "content/experiences.json"
+      photo &&
+      (!/^public\/portfolio-profile-[a-f0-9]{32}\.webp$/.test(photo.path) ||
+        !media.has(photo.sha))
     )
       return [422];
+    if (photo && `public${JSON.parse(content.content).portrait}` !== photo.path)
+      return [422];
     const sha = hash(body);
-    trees.set(sha, tree[0].content);
+    trees.set(sha, content.content);
     return [201, { sha }];
   });
   intercept("POST", `${prefix}/git/commits`, ({ body }) => {
@@ -172,7 +190,11 @@ export function mockEditorialGitHub(agent) {
   });
   intercept("POST", `${prefix}/git/refs`, ({ body }) => {
     const { ref, sha } = JSON.parse(body);
-    if (!/^refs\/heads\/editorial\/experiences-[a-f0-9]{64}$/.test(ref))
+    if (
+      !/^refs\/heads\/editorial\/(?:experiences|profile)-[a-f0-9]{64}$/.test(
+        ref
+      )
+    )
       return [422];
     const branch = ref.slice("refs/heads/".length);
     if (refs.has(branch) || !commits.has(sha)) return [422];

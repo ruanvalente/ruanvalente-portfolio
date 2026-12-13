@@ -27,7 +27,10 @@ test("protects the editorial shell and shows the first implemented section", asy
     "page"
   );
   await expect(nav.getByText("Fluxo", { exact: true })).toBeVisible();
-  await expect(nav.getByRole("link")).toHaveCount(1);
+  await expect(nav.getByRole("link")).toHaveCount(2);
+  await expect(
+    nav.getByRole("link", { name: "Perfil e foto" })
+  ).toHaveAttribute("href", "/admin/perfil");
   await expect(
     page.getByRole("button", { name: "Conta de Ruan Valente" })
   ).toBeVisible();
@@ -80,6 +83,8 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
     fullPage: true,
   });
 
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Perfil e foto" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Ver site" })).toBeFocused();
   await page.keyboard.press("Tab");

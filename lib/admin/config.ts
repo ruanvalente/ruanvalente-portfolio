@@ -1,5 +1,6 @@
 export const ADMIN_PATH = "/admin";
 export const ADMIN_EXPERIENCES_PATH = `${ADMIN_PATH}/experiencias`;
+export const ADMIN_PROFILE_PATH = `${ADMIN_PATH}/perfil`;
 export const ADMIN_LAYOUT_HEADER = "x-portfolio-admin-layout";
 export const ADMIN_AUTH_PATH = "/api/admin/auth";
 export const ADMIN_GITHUB_ID = "6674232";

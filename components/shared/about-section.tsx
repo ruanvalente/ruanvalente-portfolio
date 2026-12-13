@@ -2,12 +2,19 @@ import { BookOpen, Briefcase, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeader, SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
+import type { ProfileCopy } from "@/lib/profile-content";
 
-export function AboutSection({ t }: { t: Translator }) {
+export function AboutSection({
+  t,
+  copy,
+}: {
+  t: Translator;
+  copy: ProfileCopy;
+}) {
   const facts = [
-    { icon: MapPin, label: t("about.company.location") },
-    { icon: Briefcase, label: t("about.company.position") },
-    { icon: BookOpen, label: t("about.education.title") },
+    { icon: MapPin, label: copy.location },
+    { icon: Briefcase, label: copy.position },
+    { icon: BookOpen, label: copy.education },
   ];
 
   return (
@@ -19,10 +26,7 @@ export function AboutSection({ t }: { t: Translator }) {
         <SectionHeader
           eyebrow={t("about.eyebrow")}
           title={
-            <SectionTitle
-              sans={t("about.titleSans")}
-              serif={t("about.titleSerif")}
-            />
+            <SectionTitle sans={copy.aboutTitle} serif={copy.aboutEmphasis} />
           }
           align="left"
         />
@@ -30,18 +34,18 @@ export function AboutSection({ t }: { t: Translator }) {
         <Card className="border border-border/80 bg-card shadow-xs">
           <CardHeader>
             <CardTitle className="text-headline-sm text-primary">
-              {t("about.whoiam.title")}
+              {copy.aboutHeading}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-body-md text-muted-foreground">
-              {t("about.whoiam.p1")}
+              {copy.aboutFirst}
             </p>
             <p className="mt-space-sm text-body-md text-muted-foreground md:mt-space-md">
-              {t("about.whoiam.p2")}
+              {copy.aboutSecond}
             </p>
             <p className="mt-space-sm text-body-md text-muted-foreground md:mt-space-md">
-              {t("about.whoiam.p3")}
+              {copy.aboutThird}
             </p>
             <ul className="mt-space-sm space-y-space-sm border-t border-border/60 pt-space-sm md:mt-space-lg md:pt-space-lg">
               {facts.map(({ icon: Icon, label }) => (

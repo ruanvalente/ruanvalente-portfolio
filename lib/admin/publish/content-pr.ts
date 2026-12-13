@@ -11,6 +11,8 @@ import {
   publishedExperienceDraft,
   type ExperienceDraftContent,
 } from "@/lib/experiences";
+import type { DraftPortrait } from "@/lib/admin/profile/portrait-contract";
+import { isProfilePortrait, defaultPortrait } from "@/lib/profile-content";
 import { type ReviewedVersion } from "@/lib/admin/draft/publication";
 
 import {
@@ -19,10 +21,31 @@ import {
   type EditorialGitHub,
 } from "./github";
 
-const contentPath = "content/experiences.json";
 const baseBranch = "main";
 
-type ExpectedCommit = { branch: string; base: string; tree: string };
+const descriptions = {
+  experiences: {
+    path: "content/experiences.json",
+    title: "content: update portfolio experiences",
+    body: "Atualização editorial de Experiências em PT-BR e EN. Confira o diff e os checks antes do merge manual.",
+  },
+  profile: {
+    path: "content/profile.json",
+    title: "content: update portfolio profile",
+    body: "Atualização editorial de Perfil e foto em PT-BR e EN. Confira o texto, a imagem e os checks antes do merge manual.",
+  },
+} as const;
+
+type Section = keyof typeof descriptions;
+type Change =
+  | { section: "experiences"; file: string }
+  | { section: "profile"; file: string; portrait: DraftPortrait | null };
+type ExpectedCommit = {
+  section: Section;
+  branch: string;
+  base: string;
+  tree: string;
+};
 type Commit = {
   sha: string;
   tree: { sha: string };
@@ -73,11 +96,14 @@ export async function reviewedContent(content: ExperienceDraftContent) {
   return { status: "ready", file } as const;
 }
 
-function editorialBranch({ baseSha, revision }: ReviewedVersion) {
+function editorialBranch(
+  section: Section,
+  { baseSha, revision }: ReviewedVersion
+) {
   const key = createHash("sha256")
     .update(`${baseSha}:${revision}`)
     .digest("hex");
-  return `editorial/experiences-${key}`;
+  return `editorial/${section}-${key}`;
 }
 
 function readSha(sha: string) {
@@ -106,21 +132,44 @@ async function currentBase(github: EditorialGitHub, base: string) {
   if (ref.object.sha !== base) throw new PublicationConflict("base-changed");
 }
 
+async function editorialFiles(github: EditorialGitHub, change: Change) {
+  const content = {
+    path: descriptions[change.section].path,
+    mode: "100644",
+    type: "blob",
+    content: change.file,
+  };
+  if (change.section !== "profile" || !change.portrait) return [content];
+
+  const { path, base64 } = change.portrait;
+  if (!isProfilePortrait(path) || path === defaultPortrait)
+    throw new Error("Invalid profile asset");
+  const { sha } = await github.post<{ sha: string }>("/git/blobs", {
+    encoding: "base64",
+    content: base64,
+  });
+  return [
+    content,
+    { path: `public${path}`, mode: "100644", type: "blob", sha: readSha(sha) },
+  ];
+}
+
 async function prepareCommit(
   github: EditorialGitHub,
   version: ReviewedVersion,
-  file: string
+  change: Change
 ): Promise<ExpectedCommit> {
   const base = await github.get<Commit>(`/git/commits/${version.baseSha}`);
   if (base.sha !== version.baseSha) throw new Error("Unexpected base commit");
   const tree = await github.post<{ sha: string }>("/git/trees", {
     base_tree: readSha(base.tree.sha),
-    tree: [{ path: contentPath, mode: "100644", type: "blob", content: file }],
+    tree: await editorialFiles(github, change),
   });
   if (tree.sha === base.tree.sha) throw new Error("Empty editorial tree");
 
   return {
-    branch: editorialBranch(version),
+    section: change.section,
+    branch: editorialBranch(change.section, version),
     base: version.baseSha,
     tree: readSha(tree.sha),
   };
@@ -174,7 +223,7 @@ async function ensureBranch(
   if (existing) return exactCommit(github, existing.object.sha, expected);
 
   const commit = await github.post<Commit>("/git/commits", {
-    message: "content: update portfolio experiences",
+    message: descriptions[expected.section].title,
     tree: expected.tree,
     parents: [expected.base],
   });
@@ -201,11 +250,11 @@ async function openDraftPull(
   let pull;
   try {
     pull = await github.post<Pull>("/pulls", {
-      title: "content: update portfolio experiences",
+      title: descriptions[expected.section].title,
       head: expected.branch,
       base: baseBranch,
       draft: true,
-      body: "Atualização editorial de Experiências em PT-BR e EN. Confira o diff e os checks antes do merge manual.",
+      body: descriptions[expected.section].body,
     });
   } catch (error) {
     const existing = await findPull(github, expected);
@@ -217,10 +266,10 @@ async function openDraftPull(
   return pull;
 }
 
-export async function createExperiencePull(
+async function createEditorialPull(
   github: EditorialGitHub,
   version: ReviewedVersion,
-  file: string,
+  change: Change,
   confirmSnapshot: () => Promise<void>
 ) {
   async function confirmCurrent() {
@@ -229,7 +278,7 @@ export async function createExperiencePull(
   }
 
   await confirmCurrent();
-  const expected = await prepareCommit(github, version, file);
+  const expected = await prepareCommit(github, version, change);
   const previous = await findPull(github, expected);
   if (previous) return verifyPull(github, previous, expected);
 
@@ -240,4 +289,32 @@ export async function createExperiencePull(
   await confirmCurrent();
   const pull = await openDraftPull(github, expected);
   return verifyPull(github, pull, expected);
+}
+
+export function createExperiencePull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  file: string,
+  confirmSnapshot: () => Promise<void>
+) {
+  return createEditorialPull(
+    github,
+    version,
+    { section: "experiences", file },
+    confirmSnapshot
+  );
+}
+
+export function createProfilePull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  change: { file: string; portrait: DraftPortrait | null },
+  confirmSnapshot: () => Promise<void>
+) {
+  return createEditorialPull(
+    github,
+    version,
+    { section: "profile", ...change },
+    confirmSnapshot
+  );
 }

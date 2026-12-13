@@ -19,7 +19,7 @@ export function EditorialShell({
       <AdminHeader {...navigation} />
       <div className="grid flex-1 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="hidden flex-col gap-8 border-r border-border/60 p-4 lg:flex">
-          <AdminNavigation />
+          <AdminNavigation section={navigation.section} />
           <p className="mt-auto flex items-center gap-2 border-t border-border/60 pt-4 text-sm text-muted-foreground">
             <LockKeyhole aria-hidden="true" className="size-4 shrink-0" />
             Acesso restrito

@@ -5,6 +5,7 @@ import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { buttonVariants } from "@/components/ui/button";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_URL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
+import type { ProfileCopy } from "@/lib/profile-content";
 
 const SOCIAL_LINKS: {
   label: string;
@@ -44,7 +45,15 @@ const SOCIAL_LINKS: {
   },
 ];
 
-export function HeroSection({ t }: { t: Translator }) {
+export function HeroSection({
+  t,
+  copy,
+  portrait,
+}: {
+  t: Translator;
+  copy: ProfileCopy;
+  portrait: string;
+}) {
   const metrics = [
     {
       value: t("hero.metrics.years.value"),
@@ -83,17 +92,17 @@ export function HeroSection({ t }: { t: Translator }) {
               <h1 className="mt-space-sm text-display max-md:order-3">
                 <span className="block text-foreground">{SITE_AUTHOR}</span>
                 <span className="block font-serif italic text-primary">
-                  {t("hero.title")}
+                  {copy.role}
                 </span>
               </h1>
               <p className="mt-space-sm hidden text-label-md text-primary md:block">
-                {t("hero.subtitle")}
+                {copy.subtitle}
               </p>
               <p className="mt-space-md max-w-2xl text-body-md text-muted-foreground sm:hidden md:text-body-lg max-md:order-5">
-                {t("hero.descriptionShort")}
+                {copy.mobileIntroduction}
               </p>
               <p className="mt-space-md hidden max-w-2xl text-body-md text-muted-foreground sm:block md:text-body-lg max-md:order-5">
-                {t("hero.description")}
+                {copy.introduction}
               </p>
 
               <div
@@ -146,8 +155,8 @@ export function HeroSection({ t }: { t: Translator }) {
               className="relative mx-auto aspect-[4/4.4] w-full max-w-[300px] overflow-hidden rounded-full border border-border/80 bg-surface-container max-md:order-4 max-md:mt-space-md max-md:max-w-[300px]"
             >
               <Image
-                src="/ruanvalente-avatar.jpg"
-                alt={t("hero.portraitAlt")}
+                src={portrait}
+                alt={copy.portraitAlt}
                 fill
                 className="object-cover object-[center_22%]"
                 priority

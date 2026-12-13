@@ -21,12 +21,8 @@ export const TRANSLATIONS = {
     "theme.light": "Light",
     "theme.dark": "Dark",
 
-    "hero.subtitle":
-      "Frontend Engineering & Software Architecture · Web & Mobile · Cloud & AI projects",
     "hero.social.email": "Email",
     "hero.social.portfolio": "Live portfolio",
-    "about.whoiam.p3":
-      "I’ve also contributed to backend and mobile projects. In my own projects and studies, I’m exploring full-stack development, cloud, and AI, including LLMs, agents, MCP, and multi-agent workflows.",
     "projects.filter.label": "Filter projects by engineering domain",
     "projects.filter.all": "All",
     "projects.filter.frontend": "Frontend",
@@ -70,16 +66,10 @@ export const TRANSLATIONS = {
     "skills.item.agile-development": "Agile Development",
     // Hero
     "hero.hello": "Hello, I'm",
-    "hero.title": "Software Engineer",
-    "hero.descriptionShort":
-      "5+ years in software engineering, specializing in frontend and architecture.",
-    "hero.description":
-      "Software Engineer with over five years of experience building scalable, product-focused applications, with a strong background in Frontend Engineering and software architecture.",
     "hero.cta.contact": "Get in touch",
     "hero.cta.projects": "View Projects",
     "hero.status": "Available for new opportunities",
     "hero.social": "Connect with me",
-    "hero.portraitAlt": "Portrait of Ruan Valente",
     "hero.badge.role": "Software Engineer",
     "hero.badge.stack": "React / TypeScript",
     "hero.metrics.years.value": "5+",
@@ -91,14 +81,7 @@ export const TRANSLATIONS = {
     "hero.metrics.specialty.label": "Specialization",
 
     // About
-    "about.titleSans": "The engineer behind the",
-    "about.titleSerif": "work",
     "about.eyebrow": "About",
-    "about.whoiam.title": "Who I Am",
-    "about.whoiam.p1":
-      "I’m a software engineer with over five years of experience building product-focused applications. At Compass UOL, I contribute from technical design through implementation, testing, and ongoing improvements in production.",
-    "about.whoiam.p2":
-      "My frontend work spans React, TypeScript, Next.js, Angular, and the Vue.js ecosystem, including Nuxt and Quasar. I focus on component architecture, micro-frontends, design systems, API integration, accessibility, and performance.",
     "about.focus.titleSans": "My Focus &",
     "about.focus.titleSerif": "Principles",
     "about.focus.item1": "Architecture guided by product needs",
@@ -107,9 +90,6 @@ export const TRANSLATIONS = {
     "about.focus.item4": "Tests and code review for confident changes",
     "about.focus.item5": "Cross-functional collaboration",
     "about.focus.item6": "Experimentation with human oversight",
-    "about.company.position": "Mid-level Frontend Developer at Compass UOL",
-    "about.company.location": "Belém-PA, Brazil",
-    "about.education.title": "Systems Analysis and Development at FACINT",
 
     // Skills
     "skills.titleSans": "Skills for product",
@@ -260,12 +240,8 @@ export const TRANSLATIONS = {
     "theme.light": "Claro",
     "theme.dark": "Escuro",
 
-    "hero.subtitle":
-      "Engenharia Frontend e Arquitetura de Software · Web e Mobile · Projetos em Cloud e IA",
     "hero.social.email": "E-mail",
     "hero.social.portfolio": "Portfólio publicado",
-    "about.whoiam.p3":
-      "Também colaborei em soluções backend e mobile. Em estudos e projetos pessoais, exploro desenvolvimento Fullstack, Cloud e IA, incluindo LLMs, agentes, MCP e fluxos multiagentes.",
     "projects.filter.label": "Filtrar projetos por domínio de engenharia",
     "projects.filter.all": "Todos",
     "projects.filter.frontend": "Frontend",
@@ -309,16 +285,10 @@ export const TRANSLATIONS = {
     "skills.item.agile-development": "Desenvolvimento Ágil",
     // Hero
     "hero.hello": "Olá, eu sou",
-    "hero.title": "Engenheiro de Software",
-    "hero.descriptionShort":
-      "5+ anos em engenharia de software, com foco em Frontend e arquitetura.",
-    "hero.description":
-      "Engenheiro de Software com mais de cinco anos de experiência no desenvolvimento de aplicações escaláveis e orientadas a produto, com sólida atuação em Engenharia Frontend e arquitetura de software.",
     "hero.cta.contact": "Entre em contato",
     "hero.cta.projects": "Ver Projetos",
     "hero.status": "Disponível para novas oportunidades",
     "hero.social": "Conecte-se comigo",
-    "hero.portraitAlt": "Retrato de Ruan Valente",
     "hero.badge.role": "Engenheiro de Software",
     "hero.badge.stack": "React / TypeScript",
     "hero.metrics.years.value": "5+",
@@ -330,14 +300,7 @@ export const TRANSLATIONS = {
     "hero.metrics.specialty.label": "Especialização",
 
     // About
-    "about.titleSans": "O engenheiro por trás do",
-    "about.titleSerif": "trabalho",
     "about.eyebrow": "Sobre",
-    "about.whoiam.title": "Quem Sou",
-    "about.whoiam.p1":
-      "Sou Engenheiro de Software com mais de cinco anos de experiência em aplicações orientadas a produto. Na Compass UOL, atuo da definição técnica à implementação, aos testes e à evolução de aplicações em produção.",
-    "about.whoiam.p2":
-      "Minha especialização inclui React, TypeScript, Next.js, Angular e o ecossistema Vue.js, com Nuxt e Quasar. Trabalho com arquitetura de componentes, Micro Frontends, Design Systems e integração de APIs, com atenção à acessibilidade e à performance.",
     "about.focus.titleSans": "Meu Foco &",
     "about.focus.titleSerif": "Princípios",
     "about.focus.item1": "Decisões de arquitetura orientadas a produto",
@@ -346,9 +309,6 @@ export const TRANSLATIONS = {
     "about.focus.item4": "Testes e revisão para evoluir com confiança",
     "about.focus.item5": "Colaboração entre disciplinas",
     "about.focus.item6": "Experimentação com supervisão humana",
-    "about.company.position": "Desenvolvedor Frontend Pleno na Compass UOL",
-    "about.company.location": "Belém-PA, Brasil",
-    "about.education.title": "Análise e Desenvolvimento de Sistemas na FACINT",
 
     // Skills
     "skills.titleSans": "Habilidades para times de",

@@ -7,6 +7,7 @@ import type React from "react";
 import { ProjectsSection } from "@/components/shared/projects-section";
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
+import { profileForLanguage } from "@/lib/published-profile";
 import { HeroSection } from "@/components/shared/hero-section";
 import { MarqueeSection } from "@/components/shared/marquee-section";
 import { ShowcaseSection } from "@/components/shared/showcase-section";
@@ -42,7 +43,9 @@ describe("axe accessibility audit", () => {
   });
 
   it("hero section has no accessibility violations", async () => {
-    const { container } = render(wrap(<HeroSection t={t} />));
+    const { container } = render(
+      wrap(<HeroSection t={t} {...profileForLanguage("en")} />)
+    );
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -57,7 +60,9 @@ describe("axe accessibility audit", () => {
   });
 
   it("about section has no accessibility violations", async () => {
-    const { container } = render(wrap(<AboutSection t={t} />));
+    const { container } = render(
+      wrap(<AboutSection t={t} copy={profileForLanguage("en").copy} />)
+    );
     expect(await axe(container)).toHaveNoViolations();
   });
 
