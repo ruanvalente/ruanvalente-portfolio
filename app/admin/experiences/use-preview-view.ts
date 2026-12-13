@@ -14,7 +14,19 @@ export function usePreviewView() {
 
   function close() {
     setOpen(false);
-    requestAnimationFrame(() => trigger.current?.focus());
+    requestAnimationFrame(() => {
+      const button = trigger.current;
+      if (button?.isConnected && button.getClientRects().length) {
+        button.focus();
+        return;
+      }
+      const editorTitle = document.getElementById("experience-editor-title");
+      if (editorTitle?.getClientRects().length) {
+        editorTitle.focus();
+        return;
+      }
+      document.getElementById("experience-list-title")?.focus();
+    });
   }
 
   return { open, show, close };

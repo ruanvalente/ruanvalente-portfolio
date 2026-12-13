@@ -167,6 +167,15 @@ test("uses real portfolio cards for both languages, widths and themes without ch
   await preview.getByRole("button", { name: "Voltar à edição" }).click();
   await expect(open).toBeFocused();
   await expect(preview).toHaveCount(0);
+
+  await open.click();
+  await page.getByRole("button", { name: "Nova experiência" }).click();
+  await expect(editor.getByLabel("Empresa")).toHaveValue("");
+  await preview.getByRole("button", { name: "Voltar à edição" }).click();
+  await expect(
+    editor.getByRole("heading", { name: "Editar experiência" })
+  ).toBeFocused();
+  await expect(preview).toHaveCount(0);
   await baseline(page.request);
 });
 
