@@ -1,5 +1,7 @@
 import { createRequire } from "node:module";
 
+import { mockEditorialGitHub } from "./mock-editorial-github.mjs";
+
 const require = createRequire(import.meta.url);
 // Mock the SDK's own dispatcher version without making the fixture an app dependency.
 const fromBlobSdk = createRequire(require.resolve("@vercel/blob"));
@@ -9,6 +11,7 @@ const agent = new MockAgent();
 agent.disableNetConnect();
 agent.enableNetConnect("127.0.0.1");
 setGlobalDispatcher(agent);
+mockEditorialGitHub(agent);
 
 const token = "vercel_blob_rw_draftfixture_local-only";
 const path = "/portfolio-admin/v1/drafts/experiences.json";

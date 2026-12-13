@@ -11,6 +11,7 @@ import {
   type DraftSnapshot,
   type DraftWrite,
 } from "../../lib/admin/draft/contract";
+import { PUBLICATION_ENDPOINT } from "../../lib/admin/draft/publication";
 import { adminQaOrigin } from "../fixtures/admin";
 import { signInAdminFixture } from "../fixtures/admin-session";
 
@@ -66,12 +67,17 @@ async function openReview(page: Page) {
   return page.getByRole("region", { name: "Revisar publicação" });
 }
 
-test("compares both languages side by side and warns before the disconnected publication action", async ({
+test("compares both languages side by side without opening a PR on entry or back", async ({
   page,
   context,
 }, info) => {
   await signInAdminFixture(context);
   const snapshot = await seedReview(page.request);
+  const confirmations: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith(PUBLICATION_ENDPOINT))
+      confirmations.push(request.method());
+  });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ colorScheme: "light" });
   const editor = await openEditor(page, false);
@@ -100,13 +106,10 @@ test("compares both languages side by side and warns before the disconnected pub
   expect(after.y).toBeCloseTo(before.y, 0);
 
   const cta = review.getByRole("button", { name: "Criar PR para revisão" });
-  await expect(
-    review.getByText("A criação de PR será habilitada na próxima etapa.")
-  ).toBeVisible();
   await expect(cta).toHaveAccessibleDescription(
     /O PR será público; o site ainda não muda/
   );
-  await expect(cta).toBeDisabled();
+  await expect(cta).toBeEnabled();
   await page.screenshot({
     path: info.outputPath("revisao-desktop-valida.png"),
     fullPage: true,
@@ -125,6 +128,7 @@ test("compares both languages side by side and warns before the disconnected pub
     editor.getByRole("button", { name: "Prévia", exact: true })
   ).toBeFocused();
   await expect(editor.getByLabel("Cargo (PT-BR)")).toHaveValue(titlePt);
+  expect(confirmations).toEqual([]);
   await clearDraft(page.request);
 });
 
@@ -291,5 +295,99 @@ test("does not compare a new draft base to public data rendered before a deploy"
   ).json()) as DraftSnapshot;
   expect(persisted.revision).toBe(original.revision);
   expect(persisted.baseSha).toBe(original.baseSha);
+  await clearDraft(page.request);
+});
+
+test("opens a single draft PR after explicit desktop confirmation with the reviewed revision", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  const snapshot = await seedReview(page.request);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openEditor(page, false);
+  const review = await openReview(page);
+  const button = review.getByRole("button", { name: "Criar PR para revisão" });
+  await expect(button).toBeEnabled();
+
+  const confirmation = page.waitForResponse(
+    (response) =>
+      response.url().endsWith(PUBLICATION_ENDPOINT) &&
+      response.request().method() === "POST"
+  );
+  await button.evaluate((node) => {
+    if (!(node instanceof HTMLButtonElement))
+      throw new Error("Expected the confirmation button");
+    node.click();
+    node.click();
+  });
+  const response = await confirmation;
+  const result = await response.json();
+  expect(result).toEqual({ status: "opened", number: expect.any(Number) });
+  expect(response.request().postDataJSON()).toEqual({
+    revision: snapshot.revision,
+    baseSha: snapshot.baseSha,
+    confirmed: true,
+  });
+  const link = review.getByRole("link", {
+    name: `Abrir PR #${result.number} no GitHub (nova aba)`,
+  });
+  await expect(link).toHaveAttribute(
+    "href",
+    new RegExp(`/pull/${result.number}$`)
+  );
+  await expect(
+    review.getByText("PR aberto no GitHub. O site ainda não mudou.")
+  ).toBeVisible();
+  await expect(button).toBeDisabled();
+  await page.screenshot({
+    path: info.outputPath("publicacao-desktop-pr-criado.png"),
+    fullPage: true,
+  });
+
+  const repeated = await page.request.post(PUBLICATION_ENDPOINT, {
+    data: response.request().postDataJSON(),
+    headers: { Origin: adminQaOrigin },
+  });
+  expect(await repeated.json()).toEqual(result);
+  await clearDraft(page.request);
+});
+
+test("retries a temporary GitHub failure on mobile without changing the reviewed content", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  const { revision, baseSha, content } = await seedReview(page.request);
+  content.experiences[0].translations.en.title =
+    "Fixture: primeiro envio indisponível";
+  await write(page.request, { operation: "save", revision, baseSha, content });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openEditor(page, true);
+  const review = await openReview(page);
+  const button = review.getByRole("button", { name: "Criar PR para revisão" });
+  await expect(button).toBeEnabled();
+  await button.focus();
+  await page.keyboard.press("Enter");
+  const error = review.getByRole("alert");
+  await expect(error).toContainText("O GitHub não confirmou o PR.");
+  await expect(error).toBeFocused();
+  await expect(review.getByRole("link", { name: /Abrir PR #/ })).toHaveCount(0);
+  await page.screenshot({
+    path: info.outputPath("publicacao-mobile-tentar-novamente.png"),
+    fullPage: true,
+  });
+
+  await button.click();
+  await expect(review.getByRole("link", { name: /Abrir PR #/ })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(320);
+  await page.screenshot({
+    path: info.outputPath("publicacao-mobile-320-texto-200.png"),
+    fullPage: true,
+  });
   await clearDraft(page.request);
 });

@@ -6,16 +6,18 @@
    posições e experiências incluídas, ocultas ou removidas. A contagem
    considera cada experiência afetada uma vez.
 3. Confira **No site** e **No rascunho**. Antes de confirmar, leia o aviso:
-   o conteúdo ficará público assim que o PR for aberto; o site só muda
-   depois de revisão, merge manual e deploy.
+   ao confirmar, o conteúdo será enviado para o repositório público. O
+   site só muda depois de revisão, merge manual e deploy.
 4. **Voltar à edição** preserva a experiência selecionada e o conteúdo
    local. A confirmação fica bloqueada se não houver mudança publicável,
    se faltarem traduções, se houver texto não salvo ou se a base/revisão
    não puder ser confirmada.
 
-O painel ainda não abre PRs. O botão **Criar PR para revisão** fica
-indisponível enquanto o serviço da #77 não estiver conectado. Os testes
-exercitam um serviço simulado, sem chamada ao GitHub.
+5. Quando a publicação estiver configurada, **Criar PR para revisão** abre
+   um PR em rascunho. Só o clique final envia a revisão. Use o link exibido
+   após a confirmação do GitHub. Se não houver confirmação, tente novamente
+   com a mesma revisão. A [configuração da GitHub App](admin-publisher.md)
+   é separada do login.
 
 ## Contrato
 
@@ -25,12 +27,12 @@ valida a revisão e o SHA da base contra o rascunho atual e o build ativo.
 O conteúdo do site carregado na aba também fica vinculado ao seu SHA.
 Se a aba e o rascunho tiverem bases diferentes, a tela não exibe uma
 comparação incorreta: pede que a aba seja recarregada.
-Uma nova validação ocorre antes de repassar somente `revision` e `baseSha`
-à ação de publicação.
+O envio usa apenas a revisão, o SHA da base e a confirmação explícita.
+O servidor lê o conteúdo novamente do armazenamento privado.
 
 Se a base mudar, volte à edição sem descartar: preserve o rascunho antes
 de conciliar o conteúdo com a nova versão publicada. A revisão não faz
 rebase, não sobrescreve o armazenamento e não concede permissão para
-criar PR. A #77 deve revalidar a sessão, a revisão, o conteúdo e a base no
-servidor (incluindo a ponta da main no GitHub), além de tratar reenvios
-sem criar PRs duplicados.
+criar PR. O servidor revalida sessão, conteúdo, revisão e ponta da `main` antes
+de criar a branch e o PR. A mesma revisão reaproveita a branch e um PR
+compatíveis, se já existirem.

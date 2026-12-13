@@ -1,6 +1,13 @@
+import { generateKeyPairSync } from "node:crypto";
 import { defineConfig } from "@playwright/test";
 
 import { adminQaEnv, adminQaOrigin } from "./test/fixtures/admin";
+
+const fixtureKey = generateKeyPairSync("rsa", {
+  modulusLength: 2048,
+  privateKeyEncoding: { type: "pkcs8", format: "pem" },
+  publicKeyEncoding: { type: "spki", format: "pem" },
+}).privateKey;
 
 const baseURL = "http://127.0.0.1:4173";
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
@@ -40,6 +47,10 @@ export default defineConfig({
         VERCEL_BLOB_API_URL: `${adminQaOrigin}/fake-blob`,
         ADMIN_DRAFT_BLOB_TOKEN: "vercel_blob_rw_draftfixture_local-only",
         ADMIN_DRAFT_BASE_SHA: "a".repeat(40),
+        ADMIN_PUBLISH_ENABLED: "true",
+        ADMIN_PUBLISH_APP_ID: "42",
+        ADMIN_PUBLISH_INSTALLATION_ID: "43",
+        ADMIN_PUBLISH_PRIVATE_KEY: fixtureKey,
       },
     },
   ],

@@ -9,8 +9,16 @@ export type ReviewedVersion = { revision: string; baseSha: string };
 export type PublicationCheck =
   "ready" | "base-changed" | "revision-changed" | "unavailable";
 
+export const PUBLICATION_ENDPOINT = "/api/admin/publish/experiences";
+
+export type PublicationPull = { status: "opened" | "recorded"; number: number };
+
 export type PublicationResult =
-  Exclude<PublicationCheck, "ready"> | "submitted";
+  | Exclude<PublicationCheck, "ready">
+  | "invalid"
+  | "no-changes"
+  | "unauthorized"
+  | PublicationPull;
 
 export type PublishReview = (
   reviewed: ReviewedVersion
@@ -47,3 +55,39 @@ export async function checkReviewedVersion(
     return "unavailable";
   }
 }
+
+export const publishReviewedVersion: PublishReview = async (version) => {
+  try {
+    const response = await fetch(PUBLICATION_ENDPOINT, {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...version, confirmed: true }),
+    });
+    const { status, number } = await response.json();
+    if (
+      response.ok &&
+      (status === "opened" || status === "recorded") &&
+      Number.isSafeInteger(number) &&
+      number > 0
+    ) {
+      return { status, number };
+    }
+    if (response.status === 401) return "unauthorized";
+    if (
+      response.status === 409 &&
+      (status === "base-changed" || status === "revision-changed")
+    ) {
+      return status;
+    }
+    if (
+      response.status === 422 &&
+      (status === "invalid" || status === "no-changes")
+    ) {
+      return status;
+    }
+    return "unavailable";
+  } catch {
+    return "unavailable";
+  }
+};

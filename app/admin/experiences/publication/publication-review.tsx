@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { DraftSnapshot } from "@/lib/admin/draft/contract";
 import {
+  type PublicationPull,
   type PublishReview,
   reviewedVersion,
 } from "@/lib/admin/draft/publication";
@@ -52,8 +53,13 @@ const notices = {
     "Não foi possível conferir a revisão. Volte à edição e tente novamente.",
   checking: "Conferindo a revisão salva…",
   sending: "Enviando a revisão confirmada…",
-  submitted: "Solicitação enviada para revisão. O site não mudou.",
-  disconnected: "A criação de PR será habilitada na próxima etapa.",
+  opened: "PR aberto no GitHub. O site ainda não mudou.",
+  recorded:
+    "Já existe um PR fechado para esta revisão. Nenhum novo PR foi aberto.",
+  invalid:
+    "O rascunho não está pronto para publicar. Confira os campos e idiomas.",
+  unauthorized: "Sua sessão expirou. Entre novamente no painel.",
+  disconnected: "A criação de PR está desativada neste ambiente.",
 } as const;
 
 type Notice = keyof typeof notices;
@@ -74,33 +80,55 @@ function contentBlock(
 function ReviewFeedback({
   notice,
   canRetry,
+  pull,
 }: {
   notice: Notice | null;
   canRetry: boolean;
+  pull?: PublicationPull;
 }) {
-  const target = useRef<HTMLParagraphElement>(null);
+  const target = useRef<HTMLDivElement>(null);
   const alert =
     notice === "base-changed" ||
     notice === "revision-changed" ||
-    notice === "unavailable";
+    notice === "unavailable" ||
+    notice === "invalid" ||
+    notice === "unauthorized";
+  const focusFeedback = alert || Boolean(pull);
 
   useEffect(() => {
-    if (alert) target.current?.focus();
-  }, [alert, notice]);
+    if (focusFeedback) target.current?.focus();
+  }, [focusFeedback, notice]);
 
   if (!notice) return null;
   return (
-    <p
+    <div
       id={feedbackId}
       ref={target}
-      tabIndex={alert ? -1 : undefined}
+      tabIndex={focusFeedback ? -1 : undefined}
       role={alert ? "alert" : "status"}
       className="rounded-lg border border-border bg-surface p-[12px] text-sm font-medium wrap-anywhere"
     >
-      {canRetry
-        ? "Não foi possível enviar a revisão. Você pode tentar novamente."
-        : notices[notice]}
-    </p>
+      <p>
+        {canRetry
+          ? "O GitHub não confirmou o PR. Você pode tentar novamente com a mesma revisão."
+          : notices[notice]}
+      </p>
+      {pull ? (
+        <Button
+          variant="link"
+          asChild
+          className={cn(actionClass, "p-0 justify-start")}
+        >
+          <a
+            href={`https://github.com/ruanvalente/ruanvalente-portfolio/pull/${pull.number}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir PR #{pull.number} no GitHub (nova aba)
+          </a>
+        </Button>
+      ) : null}
+    </div>
   );
 }
 
@@ -259,11 +287,13 @@ function ReviewActions({
   onConfirm,
   notice,
   canRetry,
+  pull,
 }: {
   onBack: () => void;
   onConfirm: () => void;
   notice: Notice | null;
   canRetry: boolean;
+  pull?: PublicationPull;
 }) {
   const canConfirm = !notice || canRetry;
   return (
@@ -281,12 +311,12 @@ function ReviewActions({
             O PR será público; o site ainda não muda.
           </p>
           <p>
-            O conteúdo fica público assim que o PR é aberto. O site só muda após
-            o merge manual e o deploy.
+            Ao confirmar, o conteúdo será enviado ao repositório público. O site
+            só muda após o merge manual e o deploy.
           </p>
         </div>
       </div>
-      <ReviewFeedback notice={notice} canRetry={canRetry} />
+      <ReviewFeedback notice={notice} canRetry={canRetry} pull={pull} />
       <div
         role="group"
         aria-label="Ações de publicação"
@@ -340,7 +370,12 @@ export function PublicationReview({
   const flow = usePublicationCheck(blocked ? null : version, publish);
   const unavailable = publish ? null : "disconnected";
   const readiness = flow.check === "ready" ? unavailable : flow.check;
-  const notice = flow.result ?? blocked ?? readiness;
+  const result = flow.result;
+  const pull = result && typeof result === "object" ? result : undefined;
+  const notice =
+    (typeof result === "string" ? result : pull?.status) ??
+    blocked ??
+    readiness;
 
   useEffect(() => {
     if (sameBase) document.getElementById(reviewTitleId)?.focus();
@@ -375,6 +410,7 @@ export function PublicationReview({
         onConfirm={flow.confirm}
         notice={notice}
         canRetry={canRetry}
+        pull={pull}
       />
     </section>
   );
