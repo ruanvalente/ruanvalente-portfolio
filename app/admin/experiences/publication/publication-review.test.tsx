@@ -69,9 +69,7 @@ describe("publication confirmation", () => {
     expect(
       warning.compareDocumentPosition(cta()) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
-    await screen.findByText(
-      "A criação de PR será habilitada na próxima etapa."
-    );
+    await screen.findByText("A criação de PR está desativada neste ambiente.");
     expect(cta()).toHaveAttribute("aria-disabled", "true");
     expect(cta()).toHaveAccessibleDescription(/O PR será público/);
     fireEvent.click(cta());
@@ -164,8 +162,10 @@ describe("publication confirmation", () => {
     fireEvent.click(cta());
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
     expect(publish).toHaveBeenCalledWith({ revision, baseSha });
-    await act(async () => finish("submitted"));
-    expect(screen.getByRole("status")).toHaveTextContent("O site não mudou.");
+    await act(async () => finish({ status: "opened", number: 123 }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "O site ainda não mudou."
+    );
     expect(cta()).toHaveAttribute("aria-disabled", "true");
   });
 
@@ -204,7 +204,7 @@ describe("publication confirmation", () => {
     const publish = vi
       .fn()
       .mockRejectedValueOnce(new Error("fixture"))
-      .mockResolvedValueOnce("submitted");
+      .mockResolvedValueOnce({ status: "opened", number: 123 });
     fetcher.mockImplementation(() => Promise.resolve(response(draft)));
     render(
       <PublicationReview
@@ -222,9 +222,11 @@ describe("publication confirmation", () => {
     fireEvent.click(cta());
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveFocus();
-    expect(alert).toHaveTextContent("Você pode tentar novamente.");
+    expect(alert).toHaveTextContent(
+      "Você pode tentar novamente com a mesma revisão."
+    );
     fireEvent.click(cta());
-    await screen.findByText(/Solicitação enviada para revisão/);
+    await screen.findByText(/PR aberto no GitHub/);
     expect(publish.mock.calls).toEqual([
       [{ revision, baseSha }],
       [{ revision, baseSha }],

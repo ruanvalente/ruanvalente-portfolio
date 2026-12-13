@@ -6,6 +6,7 @@ import { ChevronRight, Eye, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { DraftSnapshot } from "@/lib/admin/draft/contract";
+import { publishReviewedVersion } from "@/lib/admin/draft/publication";
 import { cn } from "@/lib/utils";
 
 import { EditorialShell } from "./editorial/editorial-shell";
@@ -410,9 +411,11 @@ type ReviewSelection = { snapshot: DraftSnapshot; unsaved: boolean };
 export function DraftPanel({
   published,
   publishedBaseSha,
+  publishingEnabled = false,
 }: {
   published: ExperienceEntry[];
   publishedBaseSha: string | null;
+  publishingEnabled?: boolean;
 }) {
   const draft = useExperienceDraft();
   const view = useEditorView(draft);
@@ -477,6 +480,7 @@ export function DraftPanel({
           publishedBaseSha={publishedBaseSha}
           unsaved={review.unsaved}
           onBack={closeReview}
+          publish={publishingEnabled ? publishReviewedVersion : undefined}
         />
       ) : null}
     </EditorialShell>
