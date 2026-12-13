@@ -51,6 +51,7 @@ describe("publication confirmation", () => {
       <PublicationReview
         snapshot={draft}
         published={published}
+        publishedBaseSha={baseSha}
         unsaved={false}
         onBack={vi.fn()}
       />
@@ -117,6 +118,7 @@ describe("publication confirmation", () => {
         <PublicationReview
           snapshot={make()}
           published={published}
+          publishedBaseSha={baseSha}
           unsaved={unsaved}
           onBack={vi.fn()}
           publish={publish}
@@ -145,6 +147,7 @@ describe("publication confirmation", () => {
       <PublicationReview
         snapshot={draft}
         published={published}
+        publishedBaseSha={baseSha}
         unsaved={false}
         onBack={vi.fn()}
         publish={publish}
@@ -177,6 +180,7 @@ describe("publication confirmation", () => {
       <PublicationReview
         snapshot={draft}
         published={published}
+        publishedBaseSha={baseSha}
         unsaved={false}
         onBack={back}
         publish={publish}
@@ -206,6 +210,7 @@ describe("publication confirmation", () => {
       <PublicationReview
         snapshot={draft}
         published={published}
+        publishedBaseSha={baseSha}
         unsaved={false}
         onBack={vi.fn()}
         publish={publish}
@@ -255,6 +260,7 @@ describe("publication confirmation", () => {
       <PublicationReview
         snapshot={newSnapshot()}
         published={published}
+        publishedBaseSha={baseSha}
         unsaved={false}
         onBack={vi.fn()}
         publish={publish}
@@ -264,4 +270,26 @@ describe("publication confirmation", () => {
     expect(cta()).toHaveAttribute("aria-disabled", "true");
     expect(publish).not.toHaveBeenCalled();
   });
+});
+
+it("does not compare a newer draft against the published content from an older tab", () => {
+  const publish = vi.fn();
+  render(
+    <PublicationReview
+      snapshot={newSnapshot()}
+      published={published}
+      publishedBaseSha={"b".repeat(40)}
+      unsaved={false}
+      onBack={vi.fn()}
+      publish={publish}
+    />
+  );
+  const alert = screen.getByRole("alert");
+  expect(alert).toHaveTextContent("recarregue o painel");
+  expect(alert).toHaveFocus();
+  expect(screen.queryByText("Draft English title")).not.toBeInTheDocument();
+  expect(cta()).toHaveAttribute("aria-disabled", "true");
+  fireEvent.click(cta());
+  expect(fetcher).not.toHaveBeenCalled();
+  expect(publish).not.toHaveBeenCalled();
 });

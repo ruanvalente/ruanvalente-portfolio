@@ -45,7 +45,7 @@ const notices = {
     "Mantenha pelo menos uma experiência visível para publicar.",
   incomplete: "Complete as traduções pendentes antes de continuar.",
   "base-changed":
-    "A versão publicada mudou. Volte à edição e confira a nova base antes de revisar novamente. O rascunho não foi sobrescrito.",
+    "A versão publicada mudou. Volte à edição, recarregue o painel e confira a nova base antes de revisar novamente. O rascunho não foi sobrescrito.",
   "revision-changed":
     "A revisão salva mudou em outra aba. Volte à edição e reabra o painel para conferir a nova versão. O conteúdo desta aba foi preservado.",
   unavailable:
@@ -59,10 +59,11 @@ const notices = {
 type Notice = keyof typeof notices;
 
 function contentBlock(
-  comparison: PublicationComparison,
+  comparison: PublicationComparison | null,
   hasVersion: boolean,
   unsaved: boolean
 ): Notice | null {
+  if (!comparison) return "base-changed";
   if (unsaved) return "not-saved";
   if (!comparison.changes.length) return "no-changes";
   if (!hasVersion) return "not-saved";
@@ -207,10 +208,10 @@ function ReviewSummary({
   comparison,
   version,
 }: {
-  comparison: PublicationComparison;
+  comparison: PublicationComparison | null;
   version: string | undefined;
 }) {
-  const count = comparison.changes.length;
+  const count = comparison?.changes.length;
   return (
     <header className="space-y-2">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -221,9 +222,11 @@ function ReviewSummary({
         >
           Revisar publicação
         </h1>
-        <Badge variant="secondary">
-          {count} {count === 1 ? "alteração" : "alterações"}
-        </Badge>
+        {comparison ? (
+          <Badge variant="secondary">
+            {count} {count === 1 ? "alteração" : "alterações"}
+          </Badge>
+        ) : null}
       </div>
       <p className="text-sm text-muted-foreground wrap-anywhere">
         Confira o que vai mudar antes de enviar ao GitHub.
@@ -232,18 +235,20 @@ function ReviewSummary({
         <p>
           <strong>Seção:</strong> Experiências
         </p>
-        <p>
-          <strong>Idiomas afetados:</strong>{" "}
-          {comparison.languages
-            .map((lang) => languageLabel[lang])
-            .join(" e ") || "Nenhum"}
-        </p>
+        {comparison ? (
+          <p>
+            <strong>Idiomas afetados:</strong>{" "}
+            {comparison.languages
+              .map((lang) => languageLabel[lang])
+              .join(" e ") || "Nenhum"}
+          </p>
+        ) : null}
         {version ? (
           <p>
             <strong>Revisão salva:</strong> {version.slice(0, 8)}
           </p>
         ) : null}
-        <TranslationStatus missing={comparison.missing} />
+        {comparison ? <TranslationStatus missing={comparison.missing} /> : null}
       </div>
     </header>
   );
@@ -314,21 +319,23 @@ function ReviewActions({
 export function PublicationReview({
   snapshot,
   published,
+  publishedBaseSha,
   unsaved,
   onBack,
   publish,
 }: {
   snapshot: DraftSnapshot;
   published: ExperienceEntry[];
+  publishedBaseSha: string | null;
   unsaved: boolean;
   onBack: () => void;
   publish?: PublishReview;
 }) {
   const version = reviewedVersion(snapshot);
-  const comparison = comparePublication(
-    published,
-    snapshot.content.experiences
-  );
+  const sameBase = publishedBaseSha === snapshot.baseSha;
+  const comparison = sameBase
+    ? comparePublication(published, snapshot.content.experiences)
+    : null;
   const blocked = contentBlock(comparison, Boolean(version), unsaved);
   const flow = usePublicationCheck(blocked ? null : version, publish);
   const unavailable = publish ? null : "disconnected";
@@ -336,8 +343,8 @@ export function PublicationReview({
   const notice = flow.result ?? blocked ?? readiness;
 
   useEffect(() => {
-    document.getElementById(reviewTitleId)?.focus();
-  }, []);
+    if (sameBase) document.getElementById(reviewTitleId)?.focus();
+  }, [sameBase]);
   const canRetry = flow.result === "unavailable" && flow.check === "ready";
 
   return (
@@ -356,7 +363,7 @@ export function PublicationReview({
         Voltar à edição
       </Button>
       <ReviewSummary comparison={comparison} version={version?.revision} />
-      {comparison.changes.length ? (
+      {comparison?.changes.length ? (
         <ul aria-label="Alterações em experiências" className="space-y-3">
           {comparison.changes.map((change) => (
             <ChangeCard key={change.id} change={change} />
