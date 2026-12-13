@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
@@ -275,4 +276,45 @@ it("creates a bilingual draft, validates its period, changes visibility and reor
     technologies: ["React", "TypeScript"],
     hidden: true,
   });
+});
+
+it("opens the saved revision without replacing unsaved edits", async () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    }
+  );
+  fetcher.mockResolvedValueOnce(json(saved));
+  const { container } = render(<DraftPanel published={content.experiences} />);
+  click("Abrir rascunho");
+  const editor = await screen.findByRole("region", {
+    name: "Editar experiência",
+  });
+  const pt = screen.getByLabelText("Cargo (PT-BR)");
+  fireEvent.change(pt, { target: { value: "Edição local sem salvar" } });
+  fireEvent.click(within(editor).getByRole("button", { name: "Prévia" }));
+  expect(
+    screen.getByText(/Alterações não salvas não aparecem aqui/)
+  ).toBeVisible();
+
+  const frame = container.querySelector("iframe")!;
+  expect(frame).toHaveAttribute("sandbox", "allow-same-origin");
+  expect(frame.src).toContain(`revision=${saved.revision}`);
+  expect(frame.src).not.toContain("Edi%C3%A7%C3%A3o");
+  expect(fetcher).toHaveBeenCalledTimes(1);
+
+  click("EN");
+  click("Escuro");
+  click("Mobile");
+  expect(frame.src).toContain("lang=en");
+  expect(frame.src).toContain("theme=dark");
+  expect(screen.getByRole("button", { name: "Mobile" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  click("Voltar à edição");
+  expect(container.querySelector("iframe")).toBeNull();
+  expect(pt).toHaveValue("Edição local sem salvar");
 });

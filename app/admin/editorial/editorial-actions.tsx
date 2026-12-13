@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import { ArrowRight, Eye } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ const actionClass =
 
 type EditorialActionsProps = {
   advance: keyof typeof nextActions;
-  onAdvance?: () => void;
+  onAdvance?: MouseEventHandler<HTMLButtonElement>;
   advanceDisabled?: boolean;
   onSave?: () => void;
   saveDisabled?: boolean;

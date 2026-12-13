@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FocusEvent, type MouseEventHandler } from "react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import type { Language } from "@/types";
@@ -89,8 +89,16 @@ type ExperienceFormProps = SharedFieldsProps & {
   pending: boolean;
   saveDisabled: boolean;
   onSave: () => void;
+  onPreview: MouseEventHandler<HTMLButtonElement>;
   onRemove: () => void;
 };
+
+function revealKeyboardFocus(event: FocusEvent<HTMLDivElement>) {
+  if (!event.target.matches(":focus-visible")) return;
+  const { top, bottom } = event.target.getBoundingClientRect();
+  if (top >= 0 && bottom <= window.innerHeight) return;
+  event.target.scrollIntoView({ block: "nearest", behavior: "instant" });
+}
 
 export function ExperienceForm({
   entry,
@@ -100,6 +108,7 @@ export function ExperienceForm({
   saveDisabled,
   onChange,
   onSave,
+  onPreview,
   onRemove,
 }: ExperienceFormProps) {
   const [language, setLanguage] = useState<Language>("pt-BR");
@@ -121,7 +130,7 @@ export function ExperienceForm({
   }
 
   return (
-    <Card className="min-w-0 rounded-xl">
+    <Card className="min-w-0 rounded-xl" onFocus={revealKeyboardFocus}>
       <CardContent className="space-y-4 p-[16px] sm:p-6">
         <header className="flex flex-wrap items-start justify-between gap-2">
           <h2
@@ -213,9 +222,10 @@ export function ExperienceForm({
         <EditorialActions
           advance="preview"
           onSave={onSave}
+          onAdvance={onPreview}
           saveDisabled={saveDisabled}
           pending={pending}
-          notice="A prévia estará disponível em uma próxima etapa."
+          notice="A prévia mostra a última versão salva."
         />
       </CardContent>
     </Card>

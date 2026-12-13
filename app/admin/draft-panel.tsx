@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronRight, Plus } from "lucide-react";
+import { ChevronRight, Eye, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,6 +17,8 @@ import {
 } from "./experiences/experience-edits";
 import { ExperienceForm } from "./experiences/experience-form";
 import { ExperienceList } from "./experiences/experience-list";
+import { ExperiencePreview } from "./experiences/experience-preview";
+import { usePreviewView } from "./experiences/use-preview-view";
 import { type DraftFailure, useExperienceDraft } from "./use-experience-draft";
 
 const draftMessages: Record<DraftFailure, string> = {
@@ -191,6 +193,7 @@ function useEditorView(draft: Draft) {
 }
 
 type EditorView = ReturnType<typeof useEditorView>;
+type PreviewView = ReturnType<typeof usePreviewView>;
 
 function ExperiencesTitle({
   editing,
@@ -269,11 +272,13 @@ function DraftWorkspace({
   workspace,
   draft,
   view,
+  preview,
   published,
 }: {
   workspace: Workspace;
   draft: Draft;
   view: EditorView;
+  preview: PreviewView;
   published: ExperienceEntry[];
 }) {
   const { pending, failure, unsaved } = draft;
@@ -288,18 +293,37 @@ function DraftWorkspace({
   const selected = experiences[selectedIndex];
   const saveDisabled = !unsaved || failure === "conflict";
   const save = () => view.save(experiences);
+  const listLayout = preview.open
+    ? !selected && "hidden xl:block"
+    : view.editing && "hidden lg:block";
 
   return (
     <>
       <p
         role="status"
         aria-label="Estado do rascunho"
-        className="text-sm font-medium wrap-anywhere"
+        className={cn(
+          "text-sm font-medium wrap-anywhere",
+          preview.open && "hidden xl:block"
+        )}
       >
         {draftStatus(unsaved, snapshot.persisted)}
       </p>
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
-        <div className={cn("min-w-0", view.editing && "hidden lg:block")}>
+      <div
+        className={cn(
+          "grid min-w-0 gap-5",
+          preview.open
+            ? "items-start xl:grid-cols-2"
+            : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]"
+        )}
+      >
+        <div
+          className={cn(
+            "min-w-0",
+            listLayout,
+            preview.open && selected && "hidden"
+          )}
+        >
           <ExperienceList
             entries={experiences}
             published={published}
@@ -308,6 +332,16 @@ function DraftWorkspace({
             onSelect={view.select}
             onMove={draft.reorder}
           />
+          <Button
+            type="button"
+            variant="outline"
+            className={cn("mt-3", flexibleButton, selected && "lg:hidden")}
+            disabled={pending}
+            onClick={preview.show}
+          >
+            <Eye aria-hidden="true" />
+            Prévia
+          </Button>
           {unsaved ? (
             <Button
               type="button"
@@ -324,7 +358,12 @@ function DraftWorkspace({
           <section
             id="experience-editor"
             aria-labelledby="experience-editor-title"
-            className={cn("min-w-0", !view.editing && "hidden lg:block")}
+            className={cn(
+              "min-w-0",
+              preview.open
+                ? "hidden xl:block"
+                : !view.editing && "hidden lg:block"
+            )}
           >
             <ExperienceForm
               key={selected.id}
@@ -334,19 +373,29 @@ function DraftWorkspace({
               pending={pending}
               onChange={draft.changeExperience}
               onSave={save}
+              onPreview={preview.show}
               saveDisabled={saveDisabled}
               onRemove={() => view.remove(selected.id)}
             />
           </section>
         ) : null}
+        {preview.open ? (
+          <ExperiencePreview
+            snapshot={snapshot}
+            unsaved={unsaved}
+            onBack={preview.close}
+          />
+        ) : null}
       </div>
-      <DraftRecovery
-        persisted={snapshot.persisted}
-        failure={failure}
-        pending={pending}
-        onReload={view.reload}
-        onDiscard={view.discard}
-      />
+      <div className={cn(preview.open && "hidden xl:block")}>
+        <DraftRecovery
+          persisted={snapshot.persisted}
+          failure={failure}
+          pending={pending}
+          onReload={view.reload}
+          onDiscard={view.discard}
+        />
+      </div>
     </>
   );
 }
@@ -354,22 +403,32 @@ function DraftWorkspace({
 export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
   const draft = useExperienceDraft();
   const view = useEditorView(draft);
+  const preview = usePreviewView();
+  const onBack = view.editing ? view.showList : undefined;
 
   useDraftUnloadWarning(draft.unsaved);
 
   return (
-    <EditorialShell onBack={view.editing ? view.showList : undefined}>
-      <div className="mx-auto w-full max-w-6xl space-y-5 px-[16px] py-5 sm:px-6 sm:py-7">
-        <ExperiencesTitle
-          editing={view.editing}
-          pending={draft.pending}
-          onCreate={draft.workspace ? view.create : undefined}
-        />
+    <EditorialShell onBack={preview.open ? preview.close : onBack}>
+      <div
+        className={cn(
+          "mx-auto w-full space-y-5 px-[16px] py-5 sm:px-6 sm:py-7",
+          preview.open ? "max-w-[90rem]" : "max-w-6xl"
+        )}
+      >
+        <div className={cn(preview.open && "hidden xl:block")}>
+          <ExperiencesTitle
+            editing={view.editing}
+            pending={draft.pending}
+            onCreate={draft.workspace ? view.create : undefined}
+          />
+        </div>
         {draft.workspace ? (
           <DraftWorkspace
             workspace={draft.workspace}
             draft={draft}
             view={view}
+            preview={preview}
             published={published}
           />
         ) : (

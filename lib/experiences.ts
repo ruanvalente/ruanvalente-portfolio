@@ -173,8 +173,8 @@ export function publishedExperienceDraft(): ExperienceDraftContent {
   return { schemaVersion: 1, experiences };
 }
 
-export function readExperiences(lang: Language) {
-  return experiences.map(
+export function readExperiences(lang: Language, entries = experiences) {
+  return entries.map(
     ({ id, company, period, technologies, translations, previousRole }) => ({
       id,
       company,

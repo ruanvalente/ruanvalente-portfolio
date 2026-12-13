@@ -15,11 +15,13 @@ function chunk<T>(items: T[], size: number): T[][] {
 export function ExperiencesSection({
   lang,
   t,
+  items = readExperiences(lang),
 }: {
   lang: Language;
   t: Translator;
+  items?: ReturnType<typeof readExperiences>;
 }) {
-  const rows = chunk(readExperiences(lang), 2);
+  const rows = chunk(items, 2);
 
   return (
     <section

@@ -23,7 +23,8 @@
   }
 }
 
-:root {
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
   --font-mono: "JetBrains Mono Digits";
   --background: 0 0% 6.3%;
