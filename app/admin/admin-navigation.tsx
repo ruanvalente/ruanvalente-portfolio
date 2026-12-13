@@ -11,7 +11,16 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-import { ADMIN_EXPERIENCES_PATH } from "@/lib/admin/config";
+import {
+  ADMIN_EXPERIENCES_PATH,
+  ADMIN_PUBLICATIONS_PATH,
+} from "@/lib/admin/config";
+import { cn } from "@/lib/utils";
+
+const navLink =
+  "flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const activeLink = "bg-primary/12 text-primary";
+export type AdminSection = "experiences" | "publications";
 
 const upcomingContent = [
   { label: "Perfil e foto", Icon: ImageIcon },
@@ -23,8 +32,10 @@ const upcomingContent = [
 
 export function AdminNavigation({
   onSelectCurrent,
+  section = "experiences",
 }: {
   onSelectCurrent?: MouseEventHandler<HTMLAnchorElement>;
+  section?: AdminSection;
 }) {
   return (
     <nav aria-label="Navegação do painel" className="space-y-5">
@@ -35,20 +46,22 @@ export function AdminNavigation({
         <ul className="space-y-1">
           <li>
             <Link
-              aria-current="page"
+              aria-current={section === "experiences" ? "page" : undefined}
               href={ADMIN_EXPERIENCES_PATH}
-              onClick={onSelectCurrent}
-              className="flex min-h-11 items-center gap-[8px] rounded-lg bg-primary/12 px-[8px] py-2 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              onClick={section === "experiences" ? onSelectCurrent : undefined}
+              className={cn(navLink, section === "experiences" && activeLink)}
             >
               <BriefcaseBusiness
                 aria-hidden="true"
                 className="size-[16px] shrink-0"
               />
               <span className="min-w-0 wrap-anywhere">Experiências</span>
-              <ChevronRight
-                aria-hidden="true"
-                className="ml-auto size-[16px] shrink-0"
-              />
+              {section === "experiences" ? (
+                <ChevronRight
+                  aria-hidden="true"
+                  className="ml-auto size-4 shrink-0"
+                />
+              ) : null}
             </Link>
           </li>
           {upcomingContent.map(({ label, Icon }) => (
@@ -70,14 +83,26 @@ export function AdminNavigation({
           Fluxo
         </p>
         <ul>
-          <li className="flex min-h-10 items-center gap-2 px-2 py-1 text-sm text-muted-foreground">
-            <GitPullRequest
-              aria-hidden="true"
-              className="size-[16px] shrink-0"
-            />
-            <span>
-              Publicações<span className="sr-only"> (em breve)</span>
-            </span>
+          <li>
+            <Link
+              href={ADMIN_PUBLICATIONS_PATH}
+              prefetch={false}
+              aria-current={section === "publications" ? "page" : undefined}
+              onClick={section === "publications" ? onSelectCurrent : undefined}
+              className={cn(navLink, section === "publications" && activeLink)}
+            >
+              <GitPullRequest
+                aria-hidden="true"
+                className="size-[16px] shrink-0"
+              />
+              <span className="min-w-0 wrap-anywhere">Publicações</span>
+              {section === "publications" ? (
+                <ChevronRight
+                  aria-hidden="true"
+                  className="ml-auto size-4 shrink-0"
+                />
+              ) : null}
+            </Link>
           </li>
         </ul>
       </div>

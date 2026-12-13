@@ -28,11 +28,14 @@ type ReviewMarker = {
   has_unresolved_findings?: unknown;
 };
 
-type Pull = {
+export type EditorialPull = {
   number: number;
   state: "open" | "closed";
   draft: boolean;
   comments: number;
+  merged?: boolean;
+  merge_commit_sha?: string | null;
+  merged_at?: string | null;
   user: { id: number; type: string };
   base: { ref: string; repo: { full_name: string } };
   head: { ref: string; sha: string; repo: { full_name: string } };
@@ -116,8 +119,8 @@ export function interpretCodexReview(
   return { state, headSha };
 }
 
-async function editorialPull(github: GitHubReader, number: number) {
-  const pull = await github.find<Pull>(`/pulls/${number}`);
+export async function editorialPull(github: GitHubReader, number: number) {
+  const pull = await github.find<EditorialPull>(`/pulls/${number}`);
   if (
     pull?.number !== number ||
     pull.user?.id !== editorialBotId ||
@@ -132,18 +135,26 @@ async function editorialPull(github: GitHubReader, number: number) {
   return pull;
 }
 
-function inactiveReview(pull: Pull): CodexReview | null {
+function inactiveReview(
+  pull: EditorialPull,
+  includeClosed: boolean
+): CodexReview | null {
   const headSha = pull.head.sha;
-  if (pull.state === "closed") return { headSha, state: "closed" };
+  if (pull.state === "closed" && !includeClosed)
+    return { headSha, state: "closed" };
   if (pull.draft) return { headSha, state: "draft" };
   if (pull.comments > maxComments) return { headSha, state: "unavailable" };
   return null;
 }
 
-export async function readCodexReview(github: GitHubReader, number: number) {
+export async function readCodexReview(
+  github: GitHubReader,
+  number: number,
+  includeClosed = false
+) {
   const pull = await editorialPull(github, number);
   if (!pull) return null;
-  const inactive = inactiveReview(pull);
+  const inactive = inactiveReview(pull, includeClosed);
   if (inactive) return inactive;
 
   const comments = await github.get<Comment[]>(
@@ -151,7 +162,7 @@ export async function readCodexReview(github: GitHubReader, number: number) {
   );
   const latest = await editorialPull(github, number);
   if (!latest) return null;
-  const latestInactive = inactiveReview(latest);
+  const latestInactive = inactiveReview(latest, includeClosed);
   if (latestInactive) return latestInactive;
   if (latest.head.sha !== pull.head.sha) {
     return { state: "stale", headSha: latest.head.sha } as const;

@@ -18,6 +18,7 @@ export type PublicationPull = {
   number: number;
   headSha: string;
   draft: boolean;
+  historyPending?: true;
 };
 
 export type PublicationResult =
@@ -71,7 +72,8 @@ export const publishReviewedVersion: PublishReview = async (version) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...version, confirmed: true }),
     });
-    const { status, number, headSha, draft } = await response.json();
+    const { status, number, headSha, draft, historyPending } =
+      await response.json();
     if (
       response.ok &&
       (status === "opened" || status === "recorded") &&
@@ -79,7 +81,13 @@ export const publishReviewedVersion: PublishReview = async (version) => {
       isGitSha(headSha) &&
       typeof draft === "boolean"
     ) {
-      return { status, number, headSha, draft };
+      return {
+        status,
+        number,
+        headSha,
+        draft,
+        ...(historyPending === true ? { historyPending } : {}),
+      };
     }
     if (response.status === 401) return "unauthorized";
     if (

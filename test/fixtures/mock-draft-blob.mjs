@@ -78,3 +78,69 @@ agent
     });
   })
   .persist();
+
+const history = new Map();
+const historyPath = /^\/portfolio-admin\/v1\/publications\/\d+\.json\?cache=0$/;
+const historyOrigin = new URL(blobUrl).origin;
+const blobApi = agent.get("http://127.0.0.1:4183");
+
+agent
+  .get(historyOrigin)
+  .intercept({ path: historyPath, method: "GET", headers: authHeaders })
+  .reply(({ path }) => {
+    const stored = history.get(path.split("?")[0].slice(1));
+    return stored
+      ? reply(200, stored.content, {
+          etag: stored.meta.etag,
+          "Content-Type": "application/json",
+        })
+      : reply(404);
+  })
+  .persist();
+
+blobApi
+  .intercept({
+    path: /^\/fake-blob\/\?pathname=portfolio-admin%2Fv1%2Fpublications%2F\d+\.json$/,
+    method: "PUT",
+    headers: {
+      ...authHeaders,
+      "x-vercel-blob-access": "private",
+      "x-allow-overwrite": "0",
+    },
+  })
+  .reply(({ path, body }) => {
+    const pathname = new URLSearchParams(path.split("?")[1]).get("pathname");
+    if (history.has(pathname))
+      return reply(409, { error: { code: "blob_already_exists" } });
+    const content = typeof body === "string" ? body : body.toString();
+    const record = JSON.parse(content);
+    if ("content" in record || "token" in record)
+      return reply(400, { error: { code: "bad_request" } });
+    const url = `${historyOrigin}/${pathname}`;
+    const meta = {
+      pathname,
+      url,
+      downloadUrl: `${url}?download=1`,
+      etag: `"${record.revision}"`,
+      contentType: "application/json",
+      size: content.length,
+      uploadedAt: record.recordedAt,
+    };
+    history.set(pathname, { content, meta });
+    return reply(200, meta);
+  })
+  .persist();
+
+blobApi
+  .intercept({
+    path: /^\/fake-blob\/?\?limit=20&prefix=portfolio-admin%2Fv1%2Fpublications%2F$/,
+    method: "GET",
+    headers: authHeaders,
+  })
+  .reply(() =>
+    reply(200, {
+      blobs: Array.from(history.values(), (entry) => entry.meta),
+      hasMore: false,
+    })
+  )
+  .persist();

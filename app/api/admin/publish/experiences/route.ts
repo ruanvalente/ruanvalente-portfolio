@@ -15,6 +15,8 @@ import {
   withEditorialGitHub,
 } from "@/lib/admin/publish/github";
 
+import { rememberPublication } from "@/lib/admin/publish/status/history";
+
 function reply(status: string, code: number) {
   return Response.json({ status }, { status: code, headers: adminHeaders() });
 }
@@ -82,7 +84,18 @@ export async function POST(request: Request) {
     const result = await withEditorialGitHub(publisher, (github) =>
       createExperiencePull(github, version, content.file, confirmSnapshot)
     );
-    return Response.json(result, { headers: adminHeaders() });
+    const recorded = await rememberPublication(
+      config.token,
+      version,
+      result
+    ).then(
+      () => true,
+      () => false
+    );
+    return Response.json(
+      recorded ? result : { ...result, historyPending: true },
+      { headers: adminHeaders() }
+    );
   } catch (error) {
     if (error instanceof PublicationConflict) return reply(error.reason, 409);
     return reply("unavailable", 503);

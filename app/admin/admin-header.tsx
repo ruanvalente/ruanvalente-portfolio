@@ -15,7 +15,7 @@ import {
 import { ADMIN_AUTH_PATH } from "@/lib/admin/config";
 import { LANGUAGE_PATHS } from "@/lib/locale";
 
-import { AdminNavigation } from "./admin-navigation";
+import { AdminNavigation, type AdminSection } from "./admin-navigation";
 
 function AdminAccount() {
   const logoutForm = useId();
@@ -75,9 +75,17 @@ function AdminBack({ href, onBack }: { href?: string; onBack?: () => void }) {
   );
 }
 
-export type AdminHeaderProps = { backHref?: string; onBack?: () => void };
+export type AdminHeaderProps = {
+  backHref?: string;
+  onBack?: () => void;
+  section?: AdminSection;
+};
 
-export function AdminHeader({ backHref, onBack }: AdminHeaderProps = {}) {
+export function AdminHeader({
+  backHref,
+  onBack,
+  section,
+}: AdminHeaderProps = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
   const hasBack = Boolean(backHref || onBack);
@@ -149,6 +157,7 @@ export function AdminHeader({ backHref, onBack }: AdminHeaderProps = {}) {
         onKeyDown={handleEscape}
       >
         <AdminNavigation
+          section={section}
           onSelectCurrent={(event) => {
             event.preventDefault();
             closeMenu();

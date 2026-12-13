@@ -49,13 +49,14 @@ export function mockEditorialGitHub(agent) {
   const pullsByNumber = new Map();
   const reviewFixtures = new Map();
   const firstFailures = new Set();
+  const publications = new Map();
 
   function intercept(method, path, respond, authorization = `Bearer ${token}`) {
     api
       .intercept({
         path,
         method,
-        headers: { authorization },
+        ...(authorization === null ? {} : { headers: { authorization } }),
       })
       .reply((request) => {
         const [statusCode, data = ""] = respond(request);
@@ -105,6 +106,21 @@ export function mockEditorialGitHub(agent) {
       const number = Number(path.split("/").at(-1));
       const pull = pullsByNumber.get(number);
       if (!pull) return [404];
+      const publication = publications.get(number);
+      if (publication?.merge) {
+        return [
+          200,
+          {
+            ...pull,
+            draft: false,
+            state: "closed",
+            merged: true,
+            merged_at: "2026-12-13T20:00:00Z",
+            merge_commit_sha: publication.merge,
+          },
+        ];
+      }
+      if (publication) return [200, { ...pull, draft: false }];
       const fixture = reviewFixtures.get(number);
       if (!fixture) return [200, pull];
       const sha =
@@ -132,6 +148,81 @@ export function mockEditorialGitHub(agent) {
       return [200, comments];
     },
     `Bearer ${readToken}`
+  );
+
+  intercept(
+    "GET",
+    /^\/repos\/ruanvalente\/ruanvalente-portfolio\/actions\/workflows\/ci\.yml\/runs\?.+$/,
+    ({ path }) => {
+      const query = new URLSearchParams(path.split("?")[1]);
+      const sha = query.get("head_sha");
+      const branch = query.get("branch");
+      const event = query.get("event");
+      const pull = Array.from(pulls.values()).find(
+        (candidate) => candidate.head.sha === sha
+      );
+      if (!pull && event === "pull_request")
+        return [200, { workflow_runs: [] }];
+      const publication = publications.get(pull?.number);
+      const run = {
+        id: 9001,
+        path: ".github/workflows/ci.yml",
+        head_sha: sha,
+        head_branch: branch,
+        event,
+        status: "completed",
+        conclusion: publication?.red ? "failure" : "success",
+        repository: { full_name: repo },
+      };
+      return [200, { workflow_runs: [run] }];
+    },
+    null
+  );
+
+  const vercelBot = { id: 35613825, type: "Bot" };
+  intercept(
+    "GET",
+    /^\/repos\/ruanvalente\/ruanvalente-portfolio\/deployments\?.+$/,
+    ({ path }) => {
+      const sha = new URLSearchParams(path.split("?")[1]).get("sha");
+      const exact = {
+        id: 9000,
+        sha,
+        environment: "Production",
+        original_environment: "Production",
+        creator: vercelBot,
+      };
+      if (sha === base) return [200, [exact]];
+      if (sha === "c".repeat(40)) return [200, [{ ...exact, id: 9002 }]];
+      return [
+        200,
+        [
+          { ...exact, sha: base },
+          { ...exact, environment: "Preview" },
+        ],
+      ];
+    },
+    null
+  );
+  intercept(
+    "GET",
+    /^\/repos\/ruanvalente\/ruanvalente-portfolio\/deployments\/90(?:00|02)\/statuses\?per_page=1$/,
+    ({ path }) => {
+      return [
+        200,
+        [
+          {
+            id: 9003,
+            environment: "Production",
+            creator: vercelBot,
+            environment_url:
+              "https://ruanvalente-portfolio-fixture-ruan-valentes-projects.vercel.app",
+            state: path.includes("/9002/") ? "failure" : "success",
+          },
+        ],
+      ];
+    },
+    null
   );
 
   intercept(
@@ -214,6 +305,23 @@ export function mockEditorialGitHub(agent) {
     };
     pulls.set(input.head, pull);
     pullsByNumber.set(pull.number, pull);
+    if (source.includes("Fixture: Status")) {
+      const merge = source.includes("Status Publicado")
+        ? base
+        : source.includes("Status Deploy Falhou")
+          ? "c".repeat(40)
+          : source.includes("Status SHA incorreto")
+            ? "d".repeat(40)
+            : null;
+      publications.set(pull.number, {
+        red: source.includes("Status CI Falhou"),
+        merge,
+      });
+      reviewFixtures.set(pull.number, {
+        mode: "automatic",
+        count: merge ? 1 : 0,
+      });
+    }
     if (source.includes("Fixture: Codex automático")) {
       reviewFixtures.set(pull.number, { mode: "automatic", count: 0 });
     }
