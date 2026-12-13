@@ -20,30 +20,42 @@ export type PublicationRecord = ReviewedVersion & {
   recordedAt: string;
 };
 
+function recordFields(input: unknown): Record<string, unknown> {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("Invalid publication record");
+  }
+  return input as Record<string, unknown>;
+}
+
+function recordString(value: unknown, valid: (text: string) => boolean) {
+  if (typeof value !== "string" || !valid(value)) {
+    throw new Error("Invalid publication record");
+  }
+  return value;
+}
+
 function parseRecord(input: unknown, number: number): PublicationRecord {
-  const entry = input as Partial<PublicationRecord> | null;
+  const entry = recordFields(input);
   if (
-    entry?.schema !== 1 ||
+    entry.schema !== 1 ||
     entry.number !== number ||
-    entry.author !== ADMIN_GITHUB_ID ||
-    !isGitSha(entry.openedHeadSha) ||
-    !isGitSha(entry.baseSha) ||
-    typeof entry.revision !== "string" ||
-    !/^[a-f0-9-]{36}$/.test(entry.revision) ||
-    typeof entry.recordedAt !== "string" ||
-    !Number.isFinite(Date.parse(entry.recordedAt))
+    entry.author !== ADMIN_GITHUB_ID
   ) {
     throw new Error("Invalid publication record");
   }
-  const { revision, baseSha, openedHeadSha, recordedAt } = entry;
+
   return {
     schema: 1,
     number,
     author: ADMIN_GITHUB_ID,
-    revision,
-    baseSha,
-    openedHeadSha,
-    recordedAt,
+    revision: recordString(entry.revision, (value) =>
+      /^[a-f0-9-]{36}$/.test(value)
+    ),
+    baseSha: recordString(entry.baseSha, isGitSha),
+    openedHeadSha: recordString(entry.openedHeadSha, isGitSha),
+    recordedAt: recordString(entry.recordedAt, (value) =>
+      Number.isFinite(Date.parse(value))
+    ),
   };
 }
 

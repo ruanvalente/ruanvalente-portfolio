@@ -90,7 +90,9 @@ export function CodexReviewPanel({ pull }: { pull: PublicationPull }) {
           <code>{headSha}</code>
         </p>
       </div>
-      <ReviewInstructions review={review} />
+      {review ? (
+        <ReviewInstructions state={review.state} headSha={review.headSha} />
+      ) : null}
       {evidence ? (
         <a
           className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"

@@ -63,6 +63,34 @@ describe("private publication history", () => {
     expect(body).not.toContain("test-token");
   });
 
+  it.each([
+    [null],
+    [[]],
+    [{ ...record, schema: 2 }],
+    [{ ...record, number: 12 }],
+    [{ ...record, author: "6674233" }],
+    [{ ...record, revision: 42 }],
+    [{ ...record, revision: "invalid" }],
+    [{ ...record, baseSha: "other" }],
+    [{ ...record, openedHeadSha: "c".repeat(39) }],
+    [{ ...record, recordedAt: 12 }],
+    [{ ...record, recordedAt: "not-a-date" }],
+  ])("rejects corrupted or unbound persisted records", async (value) => {
+    blob.get.mockResolvedValueOnce(fromStorage(value));
+    await expect(readPublicationRecord("test-token", 11)).rejects.toThrow(
+      "Invalid publication record"
+    );
+  });
+
+  it("returns only approved metadata even with extra stored fields", async () => {
+    blob.get.mockResolvedValueOnce(
+      fromStorage({ ...record, content: "not part of the record" })
+    );
+    await expect(readPublicationRecord("test-token", 11)).resolves.toEqual(
+      record
+    );
+  });
+
   it("retries idempotently only with the same record", async () => {
     blob.put.mockRejectedValue(new Error("record exists"));
     blob.get

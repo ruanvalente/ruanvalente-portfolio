@@ -16,6 +16,8 @@ import type { PublicationProgress } from "@/lib/admin/publish/status/publication
 import type { Signal } from "@/lib/admin/publish/status/signals";
 import { cn } from "@/lib/utils";
 
+import { presentPublication } from "./publication-presentation";
+
 const ciLabels = {
   unknown: "CI sem confirmação",
   pending: "CI em andamento",
@@ -34,14 +36,14 @@ const codexLabels = {
   stale: "Revisão de outro commit",
   unavailable: "Revisão do Codex sem confirmação",
   closed: "PR fechado",
-} as const;
+} satisfies Record<PublicationProgress["codex"]["state"], string>;
 
 const prLabels = {
   draft: "PR em rascunho",
   open: "PR aberto",
   merged: "PR integrado",
   closed: "PR fechado sem merge",
-} as const;
+} satisfies Record<PublicationProgress["state"], string>;
 
 const deployLabels = {
   unknown: "Sem confirmação da Vercel",
@@ -49,7 +51,7 @@ const deployLabels = {
   success: "Deploy de produção concluído",
   failed: "Deploy de produção falhou",
   inactive: "Deploy de produção inativo",
-} as const;
+} satisfies Record<Signal["state"], string>;
 
 type Tone = "neutral" | "success" | "pending" | "failed";
 
@@ -61,38 +63,13 @@ const glyph = {
   failed: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200",
 } as const;
 
-function signalTone(signal?: Signal | null): Tone {
-  if (
-    signal?.state === "success" ||
-    signal?.state === "failed" ||
-    signal?.state === "pending"
-  )
-    return signal.state;
-  return "neutral";
-}
-
-function overall(progress: PublicationProgress, live: boolean) {
-  const { state, ci, codex, production, mainCI } = progress;
-  if (live) return "Publicado";
-  if (state === "closed") return "Encerrado sem publicação";
-  if (production?.state === "failed" || mainCI?.state === "failed")
-    return "Falhou";
-  if (state === "merged") {
-    if (production?.state === "pending") return "Em deploy";
-    if (production?.state === "success") return "Deploy concluído";
-    return "Status desconhecido";
-  }
-  if (ci.state === "failed" || codex.state === "findings") return "Falhou";
-  if (
-    ci.state === "pending" ||
-    codex.state === "running" ||
-    codex.state === "requested"
-  )
-    return "Em validação";
-  if (state === "draft" || ci.state === "success")
-    return "Aguardando revisão ou merge";
-  return "Status desconhecido";
-}
+const signalTone = {
+  unknown: "neutral",
+  pending: "pending",
+  success: "success",
+  failed: "failed",
+  inactive: "neutral",
+} satisfies Record<Signal["state"], Tone>;
 
 function Step({
   title,
@@ -137,16 +114,6 @@ function Step({
   );
 }
 
-function siteNotice(progress: PublicationProgress, live: boolean) {
-  if (live) return "O site está servindo a versão deste PR em produção.";
-  if (!progress.mergeSha)
-    return "O site segue na versão anterior a esta publicação.";
-  if (progress.currentSha && progress.currentSha !== progress.mergeSha) {
-    return "O site segue em outra versão. Este PR ainda não é a versão atual.";
-  }
-  return "O painel não confirmou que esta versão está no ar no endereço de produção.";
-}
-
 export function PublicationTimeline({
   progress,
   pullUrl,
@@ -164,28 +131,19 @@ export function PublicationTimeline({
     production,
     currentSha,
   } = progress;
-  const live = Boolean(
-    mergeSha && mergeSha === currentSha && production?.state === "success"
-  );
-  const pendingMerge = state === "open" || state === "draft";
-  const codexDetail = codexLabels[codex.state];
+  const view = presentPublication(progress);
   const productionDetail = production
     ? deployLabels[production.state]
     : "Ainda não iniciado por este PR";
-  const mergeDetail = pendingMerge
-    ? "Aguardando revisão humana e merge no GitHub"
-    : mergeSha
-      ? `Integrado em main: ${mergeSha}`
-      : "Nenhum merge confirmado";
   const Verdict = ci.state === "success" ? Check : Clock;
 
   return (
     <div className="space-y-3">
       <Badge
-        variant={live ? "default" : "secondary"}
+        variant={view.isPublished ? "default" : "secondary"}
         className="h-auto whitespace-normal"
       >
-        {overall(progress, live)}
+        {view.label}
       </Badge>
       <Card className="rounded-xl">
         <CardContent className="space-y-4 p-4 sm:p-5">
@@ -207,13 +165,13 @@ export function PublicationTimeline({
               title="CI do PR"
               detail={ciLabels[ci.state]}
               Icon={Verdict}
-              tone={signalTone(ci)}
+              tone={signalTone[ci.state]}
               href={ci.href}
               linkLabel="Ver CI do PR"
             />
             <Step
               title="Revisão técnica"
-              detail={codexDetail}
+              detail={codexLabels[codex.state]}
               Icon={Bot}
               href={
                 codex.evidence
@@ -224,7 +182,7 @@ export function PublicationTimeline({
             />
             <Step
               title="Merge manual"
-              detail={mergeDetail}
+              detail={view.mergeDetail}
               Icon={GitMerge}
               tone={mergeSha ? "success" : "neutral"}
             />
@@ -233,7 +191,7 @@ export function PublicationTimeline({
                 title="CI da main"
                 detail={ciLabels[mainCI.state]}
                 Icon={Check}
-                tone={signalTone(mainCI)}
+                tone={signalTone[mainCI.state]}
                 href={mainCI.href}
                 linkLabel="Ver CI da main"
               />
@@ -242,7 +200,7 @@ export function PublicationTimeline({
               title="Deploy de produção"
               detail={productionDetail}
               Icon={Rocket}
-              tone={signalTone(production)}
+              tone={signalTone[production?.state ?? "unknown"]}
               href={production?.href}
               linkLabel="Ver deploy confirmado pela Vercel"
             />
@@ -251,21 +209,19 @@ export function PublicationTimeline({
       </Card>
       <p className="flex items-start gap-2 text-sm text-muted-foreground">
         <LockKeyhole aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-        {siteNotice(progress, live)}
+        {view.siteNotice}
       </p>
       {currentSha ? (
         <p className="text-sm text-muted-foreground">
           Commit servido nesta consulta: <code>{currentSha}</code>
         </p>
       ) : null}
-      {pendingMerge ? (
+      {view.awaitingMerge ? (
         <div className="text-sm">
-          <ReviewInstructions review={codex} />
+          <ReviewInstructions state={codex.state} headSha={codex.headSha} />
         </div>
       ) : null}
-      {ci.state === "failed" ||
-      mainCI?.state === "failed" ||
-      production?.state === "failed" ? (
+      {view.showFailure ? (
         <p className="flex items-start gap-2 text-sm">
           <TriangleAlert
             aria-hidden="true"
