@@ -1,6 +1,7 @@
 import type { ExperienceDraftContent } from "@/lib/experiences";
 
 export const DRAFT_ENDPOINT = "/api/admin/drafts/experiences";
+export const DRAFT_BASE_HEADER = "x-portfolio-base-sha";
 export const DRAFT_MAX_BYTES = 64 * 1024;
 
 export type DraftSnapshot = {

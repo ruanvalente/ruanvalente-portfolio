@@ -135,10 +135,12 @@ export function ExperiencePreview({
   snapshot,
   unsaved,
   onBack,
+  onReview,
 }: {
   snapshot: DraftSnapshot;
   unsaved: boolean;
   onBack: () => void;
+  onReview: () => void;
 }) {
   const [language, setLanguage] = useState<Language>("pt-BR");
   const [theme, setTheme] = useState<ResolvedTheme>("light");
@@ -199,10 +201,7 @@ export function ExperiencePreview({
             <ArrowLeft aria-hidden="true" />
             Voltar à edição
           </Button>
-          <EditorialActions
-            advance="review"
-            notice="A revisão da publicação será habilitada na próxima etapa."
-          />
+          <EditorialActions advance="review" onAdvance={onReview} />
         </CardContent>
       </Card>
     </section>

@@ -207,7 +207,7 @@ test("mobile preview preserves unsaved text, focus and layout at 320 pixels and 
   await expect(frame.getByText("Alteração ainda não salva QA")).toHaveCount(0);
   await expect(
     preview.getByRole("button", { name: "Revisar publicação" })
-  ).toBeDisabled();
+  ).toBeEnabled();
   await page.screenshot({
     path: info.outputPath("previa-mobile-pt-br-escuro.png"),
     fullPage: true,

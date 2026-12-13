@@ -5,6 +5,7 @@ import { ChevronRight, Eye, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import type { DraftSnapshot } from "@/lib/admin/draft/contract";
 import { cn } from "@/lib/utils";
 
 import { EditorialShell } from "./editorial/editorial-shell";
@@ -18,6 +19,7 @@ import {
 import { ExperienceForm } from "./experiences/experience-form";
 import { ExperienceList } from "./experiences/experience-list";
 import { ExperiencePreview } from "./experiences/experience-preview";
+import { PublicationReview } from "./experiences/publication/publication-review";
 import { usePreviewView } from "./experiences/use-preview-view";
 import { type DraftFailure, useExperienceDraft } from "./use-experience-draft";
 
@@ -273,12 +275,14 @@ function DraftWorkspace({
   draft,
   view,
   preview,
+  onReview,
   published,
 }: {
   workspace: Workspace;
   draft: Draft;
   view: EditorView;
   preview: PreviewView;
+  onReview: () => void;
   published: ExperienceEntry[];
 }) {
   const { pending, failure, unsaved } = draft;
@@ -384,6 +388,7 @@ function DraftWorkspace({
             snapshot={snapshot}
             unsaved={unsaved}
             onBack={preview.close}
+            onReview={onReview}
           />
         ) : null}
       </div>
@@ -400,17 +405,33 @@ function DraftWorkspace({
   );
 }
 
+type ReviewSelection = { snapshot: DraftSnapshot; unsaved: boolean };
+
 export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
   const draft = useExperienceDraft();
   const view = useEditorView(draft);
   const preview = usePreviewView();
+  const [review, setReview] = useState<ReviewSelection | null>(null);
   const onBack = view.editing ? view.showList : undefined;
 
   useDraftUnloadWarning(draft.unsaved);
 
+  function openReview() {
+    if (!draft.workspace) return;
+    setReview({ snapshot: draft.workspace.snapshot, unsaved: draft.unsaved });
+  }
+
+  function closeReview() {
+    setReview(null);
+    preview.close();
+  }
+
+  const workspaceBack = preview.open ? preview.close : onBack;
+
   return (
-    <EditorialShell onBack={preview.open ? preview.close : onBack}>
+    <EditorialShell onBack={review ? closeReview : workspaceBack}>
       <div
+        hidden={Boolean(review)}
         className={cn(
           "mx-auto w-full space-y-5 px-[16px] py-5 sm:px-6 sm:py-7",
           preview.open ? "max-w-[90rem]" : "max-w-6xl"
@@ -429,6 +450,7 @@ export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
             draft={draft}
             view={view}
             preview={preview}
+            onReview={openReview}
             published={published}
           />
         ) : (
@@ -442,6 +464,14 @@ export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
           </>
         )}
       </div>
+      {review ? (
+        <PublicationReview
+          snapshot={review.snapshot}
+          published={published}
+          unsaved={review.unsaved}
+          onBack={closeReview}
+        />
+      ) : null}
     </EditorialShell>
   );
 }
