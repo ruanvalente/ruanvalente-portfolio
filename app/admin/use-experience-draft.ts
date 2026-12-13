@@ -1,11 +1,17 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   DRAFT_ENDPOINT,
   type DraftSnapshot,
   type DraftWrite,
 } from "@/lib/admin/draft/contract";
-import type { Language } from "@/types";
+import {
+  moveExperience,
+  newExperience,
+  normalizeExperienceDraft,
+  type Direction,
+  type ExperienceEntry,
+} from "./experiences/experience-edits";
 
 export type DraftFailure =
   "invalid" | "unauthorized" | "conflict" | "unavailable";
@@ -63,16 +69,22 @@ function openWorkspace(
 export function useExperienceDraft() {
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [requestState, setRequestState] = useState<RequestState>("idle");
+  const inFlight = useRef(false);
 
   const pending = requestState === "pending";
   const failure = requestState === "idle" || pending ? null : requestState;
   const unsaved = Boolean(
-    workspace && workspace.content !== workspace.snapshot.content
+    workspace &&
+    JSON.stringify(workspace.content) !==
+      JSON.stringify(workspace.snapshot.content)
   );
 
   async function request(change?: DraftWrite) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setRequestState("pending");
     const result = await fetchDraft(change);
+    inFlight.current = false;
 
     if (result.failure) {
       setRequestState(result.failure);
@@ -89,22 +101,53 @@ export function useExperienceDraft() {
     setWorkspace((previous) => previous && { ...previous, selectedId });
   }
 
-  function changeTitle(language: Language, title: string) {
-    setWorkspace((previous) => {
-      if (!previous) return previous;
+  function edit(update: (previous: Workspace) => Workspace) {
+    if (inFlight.current) return;
+    setWorkspace((previous) => previous && update(previous));
+  }
 
-      const experiences = previous.content.experiences.map((entry) => {
-        if (entry.id !== previous.selectedId) return entry;
+  function changeExperience(entry: ExperienceEntry) {
+    edit((previous) => ({
+      ...previous,
+      content: {
+        ...previous.content,
+        experiences: previous.content.experiences.map((item) =>
+          item.id === entry.id ? entry : item
+        ),
+      },
+    }));
+  }
 
-        return {
-          ...entry,
-          translations: {
-            ...entry.translations,
-            [language]: { ...entry.translations[language], title },
-          },
-        };
-      });
+  function addExperience() {
+    const entry = newExperience(crypto.randomUUID());
+    edit((previous) => ({
+      ...previous,
+      selectedId: entry.id,
+      content: {
+        ...previous.content,
+        experiences: [...previous.content.experiences, entry],
+      },
+    }));
+  }
 
+  function removeExperience(id: string) {
+    edit((previous) => {
+      const experiences = previous.content.experiences.filter(
+        (entry) => entry.id !== id
+      );
+      return {
+        ...previous,
+        selectedId: experiences[0]?.id ?? "",
+        content: { ...previous.content, experiences },
+      };
+    });
+  }
+
+  function reorder(id: string, direction: Direction) {
+    edit((previous) => {
+      const existing = previous.content.experiences;
+      const experiences = moveExperience(existing, id, direction);
+      if (experiences === existing) return previous;
       return { ...previous, content: { ...previous.content, experiences } };
     });
   }
@@ -116,7 +159,11 @@ export function useExperienceDraft() {
     const version = { revision, baseSha };
     const change: DraftWrite =
       operation === "save"
-        ? { ...version, operation, content: workspace.content }
+        ? {
+            ...version,
+            operation,
+            content: normalizeExperienceDraft(workspace.content),
+          }
         : { ...version, operation };
 
     void request(change);
@@ -128,7 +175,10 @@ export function useExperienceDraft() {
     failure,
     unsaved,
     selectExperience,
-    changeTitle,
+    changeExperience,
+    addExperience,
+    removeExperience,
+    reorder,
     load: () => void request(),
     save: () => write("save"),
     discard: () => write("discard"),

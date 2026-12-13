@@ -1,41 +1,15 @@
 import content from "@/content/experiences.json";
 import type { Language } from "@/types";
 
-type Period = { start: string; end: string | null };
+import {
+  formatExperiencePeriod,
+  isExperienceMonth,
+  type Period,
+} from "./experience-period";
+
 type Translation = { title: string; description: string };
 
-const monthPattern = /^[1-9]\d{3}-(0[1-9]|1[0-2])$/;
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const months: Record<Language, readonly string[]> = {
-  en: [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ],
-  "pt-BR": [
-    "Jan",
-    "Fev",
-    "Mar",
-    "Abr",
-    "Mai",
-    "Jun",
-    "Jul",
-    "Ago",
-    "Set",
-    "Out",
-    "Nov",
-    "Dez",
-  ],
-};
 
 function invalid(path: string, message: string): never {
   throw new Error(`Invalid experience content at ${path}: ${message}`);
@@ -56,7 +30,7 @@ function text(value: unknown, path: string): string {
 }
 
 function month(value: unknown, path: string): string {
-  if (typeof value !== "string" || !monthPattern.test(value)) {
+  if (!isExperienceMonth(value)) {
     invalid(path, "expected a month in YYYY-MM format");
   }
   return value;
@@ -122,6 +96,14 @@ function readPreviousRole(value: unknown, path: string, draft: boolean) {
   };
 }
 
+function readHidden(value: unknown, path: string, draft: boolean) {
+  if (value === undefined) return undefined;
+  if (!draft || typeof value !== "boolean") {
+    invalid(path, "visibility belongs only to drafts and must be boolean");
+  }
+  return value || undefined;
+}
+
 function parseExperiences(value: unknown, draft: boolean) {
   const root = object(value, "root");
   if (root.schemaVersion !== 1) {
@@ -162,6 +144,7 @@ function parseExperiences(value: unknown, draft: boolean) {
         `${path}.translations`,
         (value, path) => readTranslation(value, path, draft)
       ),
+      hidden: readHidden(item.hidden, `${path}.hidden`, draft),
       previousRole: readPreviousRole(
         item.previousRole,
         `${path}.previousRole`,
@@ -190,27 +173,18 @@ export function publishedExperienceDraft(): ExperienceDraftContent {
   return { schemaVersion: 1, experiences };
 }
 
-function formatPeriod({ start, end }: Period, lang: Language) {
-  function formatMonth(value: string) {
-    return `${months[lang][Number(value.slice(5)) - 1]} ${value.slice(0, 4)}`;
-  }
-  return end === null
-    ? `${formatMonth(start)} — ${lang === "en" ? "Present" : "Atual"}`
-    : `${formatMonth(start)} - ${formatMonth(end)}`;
-}
-
 export function readExperiences(lang: Language) {
   return experiences.map(
     ({ id, company, period, technologies, translations, previousRole }) => ({
       id,
       company,
-      period: formatPeriod(period, lang),
+      period: formatExperiencePeriod(period, lang),
       technologies,
       ...translations[lang],
       isCurrent: period.end === null,
       previousRole: previousRole && {
         title: previousRole.title[lang],
-        period: formatPeriod(previousRole.period, lang),
+        period: formatExperiencePeriod(previousRole.period, lang),
       },
     })
   );

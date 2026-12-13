@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import content from "@/content/experiences.json";
-import { parseExperienceContent, readExperiences } from "@/lib/experiences";
+import {
+  parseExperienceContent,
+  parseExperienceDraft,
+  readExperiences,
+} from "@/lib/experiences";
 
 describe("experience content", () => {
   it("preserves the JSON order and shared fields in both locales", () => {
@@ -135,4 +139,25 @@ describe("experience content", () => {
       })
     ).toThrow("at experiences.celk.previousRole.period.end");
   });
+});
+
+it("persists hidden entries only in the private format and rejects invalid visibility", () => {
+  const visible = { ...content.experiences[0], hidden: false };
+  const hidden = { ...visible, hidden: true };
+  const doc = { schemaVersion: 1, experiences: [hidden] };
+
+  expect(parseExperienceDraft(doc).experiences[0].hidden).toBe(true);
+  expect(
+    parseExperienceDraft({ ...doc, experiences: [visible] }).experiences[0]
+      .hidden
+  ).toBeUndefined();
+  expect(() =>
+    parseExperienceDraft({
+      ...doc,
+      experiences: [{ ...hidden, hidden: "true" }],
+    })
+  ).toThrow("at experiences.compass.hidden");
+  expect(() => parseExperienceContent(doc)).toThrow(
+    "at experiences.compass.hidden"
+  );
 });

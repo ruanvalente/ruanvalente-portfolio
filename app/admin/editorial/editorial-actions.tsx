@@ -12,7 +12,7 @@ const actionClass =
 
 type EditorialActionsProps = {
   advance: keyof typeof nextActions;
-  onAdvance: () => void;
+  onAdvance?: () => void;
   advanceDisabled?: boolean;
   onSave?: () => void;
   saveDisabled?: boolean;
@@ -33,7 +33,7 @@ export function EditorialActions({
 }: EditorialActionsProps) {
   const { label, Icon } = nextActions[advance];
   const canSave = !(pending || saveDisabled);
-  const canAdvance = !(pending || advanceDisabled);
+  const canAdvance = Boolean(onAdvance) && !(pending || advanceDisabled);
 
   return (
     <div
