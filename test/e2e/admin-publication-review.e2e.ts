@@ -247,3 +247,49 @@ test("blocks a changed deployed base, focuses the warning and returns without ov
   expect(current.revision).toBe(snap.revision);
   await clearDraft(page.request);
 });
+
+test("does not compare a new draft base to public data rendered before a deploy", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  const original = await seedReview(page.request);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const newBase = "b".repeat(40);
+
+  await page.route(`**${DRAFT_ENDPOINT}`, async (route) => {
+    const response = await route.fetch();
+    const draft = (await response.json()) as DraftSnapshot;
+    await route.fulfill({
+      response,
+      json: { ...draft, baseSha: newBase },
+      headers: { ...response.headers(), [DRAFT_BASE_HEADER]: newBase },
+    });
+  });
+  const editor = await openEditor(page, true);
+  const review = await openReview(page);
+  const alert = review.getByRole("alert");
+  await expect(alert).toHaveText(/recarregue o painel/);
+  await expect(alert).toBeFocused();
+  await expect(
+    review.getByRole("list", { name: "Alterações em experiências" })
+  ).toHaveCount(0);
+  await expect(
+    review.getByRole("button", { name: "Criar PR para revisão" })
+  ).toBeDisabled();
+  await page.screenshot({
+    path: info.outputPath("revisao-mobile-aba-desatualizada.png"),
+    fullPage: true,
+  });
+
+  await review
+    .getByRole("button", { name: "Voltar à edição", exact: true })
+    .click();
+  await expect(editor.getByLabel("Cargo (PT-BR)")).toHaveValue(titlePt);
+  const persisted = (await (
+    await page.request.get(DRAFT_ENDPOINT)
+  ).json()) as DraftSnapshot;
+  expect(persisted.revision).toBe(original.revision);
+  expect(persisted.baseSha).toBe(original.baseSha);
+  await clearDraft(page.request);
+});

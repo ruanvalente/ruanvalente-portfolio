@@ -33,7 +33,12 @@ afterEach(() => vi.unstubAllGlobals());
 
 it("loads only when opened and distinguishes a published baseline from a saved draft", async () => {
   fetcher.mockResolvedValueOnce(json(empty));
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   expect(fetcher).not.toHaveBeenCalled();
   click("Abrir rascunho");
   expect(
@@ -52,7 +57,12 @@ it("can edit two translations on one experience and only confirms save on succes
   next.content.experiences[1].translations.en.title = "";
   next.content.experiences[1].translations["pt-BR"].title = "Novo";
   fetcher.mockResolvedValueOnce(json(empty)).mockResolvedValueOnce(json(next));
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   await screen.findByRole("button", { name: "Editar CELK Sistemas" });
   click("Editar CELK Sistemas");
@@ -87,7 +97,12 @@ it("does not discard unsaved changes on conflict until explicitly reloading", as
     .mockResolvedValueOnce(json(saved))
     .mockResolvedValueOnce(json({}, 409))
     .mockResolvedValueOnce(json(saved));
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   const pt = await screen.findByLabelText("Cargo (PT-BR)");
   fireEvent.change(pt, { target: { value: "Minha edição" } });
@@ -105,7 +120,12 @@ it("does not discard unsaved changes on conflict until explicitly reloading", as
 
 it("asks for explicit confirmation before discarding a stored draft", async () => {
   fetcher.mockResolvedValueOnce(json(saved)).mockResolvedValueOnce(json(empty));
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   await screen.findByRole("button", { name: "Descartar rascunho" });
   click("Descartar rascunho");
@@ -133,7 +153,12 @@ it.each([
   "displays the failure when a request returns %s",
   async (status, expected) => {
     fetcher.mockResolvedValueOnce(json({}, status));
-    render(<DraftPanel published={content.experiences} />);
+    render(
+      <DraftPanel
+        published={content.experiences}
+        publishedBaseSha={saved.baseSha}
+      />
+    );
     click("Abrir rascunho");
     expect(await screen.findByRole("alert")).toHaveTextContent(expected);
   }
@@ -141,7 +166,12 @@ it.each([
 
 it("handles disconnected storage without reporting a successful save", async () => {
   fetcher.mockRejectedValueOnce(new Error("offline"));
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   expect(await screen.findByRole("alert")).toHaveTextContent("Tente novamente");
   expect(screen.queryByText("Rascunho salvo")).not.toBeInTheDocument();
@@ -156,7 +186,12 @@ it("disables editing and does not confirm a save while the request is pending", 
   result.content.experiences[0].translations["pt-BR"].title = "Novo cargo";
 
   fetcher.mockResolvedValueOnce(json(empty)).mockReturnValueOnce(response);
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   const input = await screen.findByLabelText("Cargo (PT-BR)");
   fireEvent.change(input, { target: { value: "Novo cargo" } });
@@ -186,7 +221,12 @@ it("can save an empty list after explicitly removing the last draft entry", asyn
   fetcher
     .mockResolvedValueOnce(json(onlyOne))
     .mockResolvedValueOnce(json(withoutEntries));
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   await screen.findByRole("button", { name: "Remover do rascunho" });
   click("Remover do rascunho");
@@ -219,7 +259,12 @@ it("creates a bilingual draft, validates its period, changes visibility and reor
         json({ ...saved, content: JSON.parse(request.body).content })
       )
     );
-  render(<DraftPanel published={content.experiences} />);
+  render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   await screen.findByRole("button", { name: "Nova experiência" });
   click("Nova experiência");
@@ -287,7 +332,12 @@ it("opens the saved revision without replacing unsaved edits", async () => {
     }
   );
   fetcher.mockResolvedValueOnce(json(saved));
-  const { container } = render(<DraftPanel published={content.experiences} />);
+  const { container } = render(
+    <DraftPanel
+      published={content.experiences}
+      publishedBaseSha={saved.baseSha}
+    />
+  );
   click("Abrir rascunho");
   const editor = await screen.findByRole("region", {
     name: "Editar experiência",

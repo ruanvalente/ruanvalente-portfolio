@@ -407,7 +407,13 @@ function DraftWorkspace({
 
 type ReviewSelection = { snapshot: DraftSnapshot; unsaved: boolean };
 
-export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
+export function DraftPanel({
+  published,
+  publishedBaseSha,
+}: {
+  published: ExperienceEntry[];
+  publishedBaseSha: string | null;
+}) {
   const draft = useExperienceDraft();
   const view = useEditorView(draft);
   const preview = usePreviewView();
@@ -468,6 +474,7 @@ export function DraftPanel({ published }: { published: ExperienceEntry[] }) {
         <PublicationReview
           snapshot={review.snapshot}
           published={published}
+          publishedBaseSha={publishedBaseSha}
           unsaved={review.unsaved}
           onBack={closeReview}
         />

@@ -22,6 +22,9 @@ exercitam um serviço simulado, sem chamada ao GitHub.
 A comparação usa a versão salva que estava na prévia. A UI não troca a
 revisão ao detectar outra mais recente. Uma leitura autenticada e sem cache
 valida a revisão e o SHA da base contra o rascunho atual e o build ativo.
+O conteúdo do site carregado na aba também fica vinculado ao seu SHA.
+Se a aba e o rascunho tiverem bases diferentes, a tela não exibe uma
+comparação incorreta: pede que a aba seja recarregada.
 Uma nova validação ocorre antes de repassar somente `revision` e `baseSha`
 à ação de publicação.
 
