@@ -12,6 +12,7 @@ const deps = vi.hoisted(() => ({
   publisherConfig: vi.fn(),
   withClient: vi.fn(),
   createPull: vi.fn(),
+  remember: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
@@ -32,6 +33,10 @@ vi.mock("@/lib/admin/publish/github", async (load) => ({
 vi.mock("@/lib/admin/publish/content-pr", async (load) => ({
   ...(await load<typeof import("@/lib/admin/publish/content-pr")>()),
   createExperiencePull: deps.createPull,
+}));
+
+vi.mock("@/lib/admin/publish/status/history", () => ({
+  rememberPublication: deps.remember,
 }));
 
 const origin = "https://admin.example.test";
@@ -74,6 +79,7 @@ beforeEach(() => {
   deps.withClient
     .mockReset()
     .mockImplementation(async (_config, run) => run(client));
+  deps.remember.mockReset().mockResolvedValue(undefined);
   deps.createPull.mockReset().mockResolvedValue({
     status: "opened",
     number: 123,
@@ -169,6 +175,22 @@ describe("publication route", () => {
       version,
       expect.stringContaining("Synthetic QA"),
       expect.any(Function)
+    );
+  });
+
+  it("keeps a confirmed PR visible if writing the private history fails", async () => {
+    deps.remember.mockRejectedValue(new Error("private credential"));
+    const response = await submit();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      status: "opened",
+      number: 123,
+      historyPending: true,
+    });
+    expect(deps.remember).toHaveBeenCalledWith(
+      "fixture",
+      version,
+      expect.objectContaining({ number: 123 })
     );
   });
 

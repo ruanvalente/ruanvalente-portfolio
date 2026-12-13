@@ -15,9 +15,10 @@ it("opens the mobile navigation and closes with Escape or the active item", asyn
   const active = screen.getByRole("link", { name: "Experiências" });
   expect(active).toHaveAttribute("aria-current", "page");
   expect(active).toHaveFocus();
-  expect(
-    screen.queryByRole("link", { name: "Publicações" })
-  ).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Publicações" })).toHaveAttribute(
+    "href",
+    "/admin/publicacoes"
+  );
   await user.keyboard("{Escape}");
   expect(trigger).toHaveAttribute("aria-expanded", "false");
   expect(trigger).toHaveFocus();

@@ -50,7 +50,7 @@ function appJwt({ appId, privateKey }: PublisherConfig) {
 
 async function github<T>(
   path: string,
-  token: string,
+  token: string | null,
   method = "GET",
   data?: unknown
 ): Promise<T> {
@@ -61,7 +61,7 @@ async function github<T>(
     signal: AbortSignal.timeout(5_000),
     headers: {
       Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       "Content-Type": "application/json",
       "X-GitHub-Api-Version": "2026-03-10",
     },
@@ -119,4 +119,9 @@ export async function withEditorialGitHub<T>(
     // Revocation must not hide a confirmed PR if GitHub is temporarily unavailable.
     await github("/installation/token", token, "DELETE").catch(() => undefined);
   }
+}
+
+// Both endpoints expose public metadata for this fixed repository.
+export function readPublicEditorialStatus<T>(path: string) {
+  return github<T>(`/repos/${EDITORIAL_REPO}${path}`, null);
 }

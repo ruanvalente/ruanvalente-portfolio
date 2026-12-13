@@ -47,6 +47,8 @@ export default defineConfig({
         VERCEL_BLOB_API_URL: `${adminQaOrigin}/fake-blob`,
         ADMIN_DRAFT_BLOB_TOKEN: "vercel_blob_rw_draftfixture_local-only",
         ADMIN_DRAFT_BASE_SHA: "a".repeat(40),
+        VERCEL_ENV: "production",
+        VERCEL_GIT_COMMIT_SHA: "a".repeat(40),
         ADMIN_PUBLISH_ENABLED: "true",
         ADMIN_PUBLISH_APP_ID: "42",
         ADMIN_PUBLISH_INSTALLATION_ID: "43",

@@ -11,7 +11,16 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-import { ADMIN_EXPERIENCES_PATH, ADMIN_PROFILE_PATH } from "@/lib/admin/config";
+import {
+  ADMIN_EXPERIENCES_PATH,
+  ADMIN_PROFILE_PATH,
+  ADMIN_PUBLICATIONS_PATH,
+} from "@/lib/admin/config";
+import { cn } from "@/lib/utils";
+
+const navLink =
+  "flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const activeLink = "bg-primary/12 text-primary";
 
 const upcomingContent = [
   { label: "Projetos", Icon: Layers },
@@ -35,7 +44,8 @@ const implemented = [
   },
 ] as const;
 
-export type AdminSection = (typeof implemented)[number]["section"];
+export type AdminSection =
+  (typeof implemented)[number]["section"] | "publications";
 
 export function AdminNavigation({
   onSelectCurrent,
@@ -59,7 +69,7 @@ export function AdminNavigation({
                   aria-current={active ? "page" : undefined}
                   href={href}
                   onClick={active ? onSelectCurrent : undefined}
-                  className={`flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${active ? "bg-primary/12 text-primary" : ""}`}
+                  className={cn(navLink, active && activeLink)}
                 >
                   <Icon aria-hidden="true" className="size-4 shrink-0" />
                   <span className="min-w-0 wrap-anywhere">{label}</span>
@@ -92,14 +102,26 @@ export function AdminNavigation({
           Fluxo
         </p>
         <ul>
-          <li className="flex min-h-10 items-center gap-2 px-2 py-1 text-sm text-muted-foreground">
-            <GitPullRequest
-              aria-hidden="true"
-              className="size-[16px] shrink-0"
-            />
-            <span>
-              Publicações<span className="sr-only"> (em breve)</span>
-            </span>
+          <li>
+            <Link
+              href={ADMIN_PUBLICATIONS_PATH}
+              prefetch={false}
+              aria-current={section === "publications" ? "page" : undefined}
+              onClick={section === "publications" ? onSelectCurrent : undefined}
+              className={cn(navLink, section === "publications" && activeLink)}
+            >
+              <GitPullRequest
+                aria-hidden="true"
+                className="size-[16px] shrink-0"
+              />
+              <span className="min-w-0 wrap-anywhere">Publicações</span>
+              {section === "publications" ? (
+                <ChevronRight
+                  aria-hidden="true"
+                  className="ml-auto size-4 shrink-0"
+                />
+              ) : null}
+            </Link>
           </li>
         </ul>
       </div>

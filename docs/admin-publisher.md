@@ -5,7 +5,8 @@ Para editar texto e foto de perfil, veja [Perfil e foto](admin-profile.md).
 Na etapa **Revisar publicação**, confira as duas traduções e o aviso do repositório
 público. **Criar PR para revisão** envia apenas a versão salva que você conferiu.
 O painel mostra o link quando o GitHub confirma o PR em rascunho. O site não muda
-até o merge manual e o deploy. Veja [como pedir revisão do Codex](admin-codex-review.md).
+até o merge manual e o deploy. Veja [como pedir revisão do Codex](admin-codex-review.md) e
+[como acompanhar o PR e o deploy](admin-publications.md).
 Abrir a prévia, revisar ou voltar à edição não
 envia nada ao GitHub.
 

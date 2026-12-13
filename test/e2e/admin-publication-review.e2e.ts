@@ -507,3 +507,113 @@ test("shows the manual fallback on mobile without sending a comment or suggestin
   expect(methods).toEqual(["GET", "GET", "GET"]);
   await clearDraft(page.request);
 });
+
+async function seedPublicationStatus(page: Page, state: string) {
+  const initial = await seedReview(page.request);
+  initial.content.experiences[0].translations.en.title = `Fixture: Status ${state}`;
+  const saved = await write(page.request, {
+    operation: "save",
+    baseSha: initial.baseSha,
+    revision: initial.revision,
+    content: initial.content,
+  });
+  const result = await page.request.post(PUBLICATION_ENDPOINT, {
+    data: { revision: saved.revision, baseSha: saved.baseSha, confirmed: true },
+    headers: { Origin: adminQaOrigin },
+  });
+  expect(result.status()).toBe(200);
+  const pull = await result.json();
+  expect(pull).not.toHaveProperty("historyPending");
+  return { number: pull.number as number, saved };
+}
+
+test("tracks CI and Codex independently, confirms manual merge is pending and lists the private history", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  const { number, saved } = await seedPublicationStatus(page, "CI Passou");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/admin/publicacoes");
+  const history = page.getByRole("list", { name: "Histórico de publicações" });
+  const link = history.getByRole("link", { name: `Acompanhar PR #${number}` });
+  await expect(link).toBeVisible();
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Acompanhar PR" })
+  ).toBeVisible();
+  await expect(page.getByText("CI passou", { exact: true })).toBeVisible();
+  await expect(page.getByText("Codex em revisão")).toBeVisible();
+  await expect(
+    page.getByText("Aguardando revisão humana e merge no GitHub")
+  ).toBeVisible();
+  await expect(page.getByText(/O site segue na versão anterior/)).toBeVisible();
+  await expect(page.getByText("@codex review", { exact: false })).toHaveCount(
+    0
+  );
+  await page.screenshot({
+    path: info.outputPath("status-desktop-ci-e-codex.png"),
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({
+    path: info.outputPath("status-mobile-ci-e-codex.png"),
+    fullPage: true,
+  });
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(320);
+  const refresh = page.getByRole("button", { name: "Atualizar status" });
+  await refresh.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Codex sem pendências")).toBeVisible();
+  await expect(page.getByText(/O site segue na versão anterior/)).toBeVisible();
+  const now = (await (
+    await page.request.get(DRAFT_ENDPOINT)
+  ).json()) as DraftSnapshot;
+  expect(now.revision).toBe(saved.revision);
+  await clearDraft(page.request);
+});
+
+test("distinguishes a failed CI, failed deploy, wrong SHA and exact SHA serving Production", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [state, detail] of [
+    ["CI Falhou", "CI falhou ou foi interrompida"],
+    ["Deploy Falhou", "Deploy de produção falhou"],
+    ["SHA incorreto", "Sem confirmação da Vercel"],
+    ["Publicado", "O site está servindo a versão deste PR em produção."],
+  ] as const) {
+    const { number } = await seedPublicationStatus(page, state);
+    await page.goto(`/admin/publicacoes/${number}`);
+    await expect(page.getByText(detail, { exact: true })).toBeVisible();
+    await expect(page.getByText("Publicado", { exact: true })).toHaveCount(
+      state === "Publicado" ? 1 : 0
+    );
+    if (state === "Deploy Falhou" || state === "Publicado") {
+      await page.screenshot({
+        path: info.outputPath(`status-${state.replaceAll(" ", "-")}.png`),
+        fullPage: true,
+      });
+    }
+  }
+  await clearDraft(page.request);
+});
+
+test("does not expose details or private history without the owner session", async ({
+  page,
+}) => {
+  for (const path of ["/admin/publicacoes", "/admin/publicacoes/7010"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page.getByText("Histórico de publicações")).toHaveCount(0);
+    await expect(page.getByText("Acompanhar PR")).toHaveCount(0);
+  }
+});
