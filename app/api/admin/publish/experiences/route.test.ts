@@ -74,9 +74,12 @@ beforeEach(() => {
   deps.withClient
     .mockReset()
     .mockImplementation(async (_config, run) => run(client));
-  deps.createPull
-    .mockReset()
-    .mockResolvedValue({ status: "opened", number: 123 });
+  deps.createPull.mockReset().mockResolvedValue({
+    status: "opened",
+    number: 123,
+    headSha: "d".repeat(40),
+    draft: true,
+  });
 });
 
 describe("publication route", () => {
@@ -143,13 +146,23 @@ describe("publication route", () => {
     deps.createPull.mockImplementationOnce(
       async (_gh, _version, _file, check) => {
         await check();
-        return { status: "opened", number: 123 };
+        return {
+          status: "opened",
+          number: 123,
+          headSha: "d".repeat(40),
+          draft: true,
+        };
       }
     );
     const response = await submit();
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
-    expect(await response.json()).toEqual({ status: "opened", number: 123 });
+    expect(await response.json()).toEqual({
+      status: "opened",
+      number: 123,
+      headSha: "d".repeat(40),
+      draft: true,
+    });
     expect(deps.readDraft).toHaveBeenCalledTimes(2);
     expect(deps.createPull).toHaveBeenCalledWith(
       client,

@@ -1,3 +1,5 @@
+import { isGitHubNumber, isGitSha } from "@/lib/admin/publish/review-contract";
+
 import {
   DRAFT_BASE_HEADER,
   DRAFT_ENDPOINT,
@@ -11,7 +13,12 @@ export type PublicationCheck =
 
 export const PUBLICATION_ENDPOINT = "/api/admin/publish/experiences";
 
-export type PublicationPull = { status: "opened" | "recorded"; number: number };
+export type PublicationPull = {
+  status: "opened" | "recorded";
+  number: number;
+  headSha: string;
+  draft: boolean;
+};
 
 export type PublicationResult =
   | Exclude<PublicationCheck, "ready">
@@ -64,14 +71,15 @@ export const publishReviewedVersion: PublishReview = async (version) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...version, confirmed: true }),
     });
-    const { status, number } = await response.json();
+    const { status, number, headSha, draft } = await response.json();
     if (
       response.ok &&
       (status === "opened" || status === "recorded") &&
-      Number.isSafeInteger(number) &&
-      number > 0
+      isGitHubNumber(number) &&
+      isGitSha(headSha) &&
+      typeof draft === "boolean"
     ) {
-      return { status, number };
+      return { status, number, headSha, draft };
     }
     if (response.status === 401) return "unauthorized";
     if (

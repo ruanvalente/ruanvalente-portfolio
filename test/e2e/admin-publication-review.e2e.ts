@@ -323,7 +323,12 @@ test("opens a single draft PR after explicit desktop confirmation with the revie
   });
   const response = await confirmation;
   const result = await response.json();
-  expect(result).toEqual({ status: "opened", number: expect.any(Number) });
+  expect(result).toEqual({
+    status: "opened",
+    number: expect.any(Number),
+    headSha: expect.stringMatching(/^[a-f0-9]{40}$/),
+    draft: true,
+  });
   expect(response.request().postDataJSON()).toEqual({
     revision: snapshot.revision,
     baseSha: snapshot.baseSha,
@@ -389,5 +394,116 @@ test("retries a temporary GitHub failure on mobile without changing the reviewed
     path: info.outputPath("publicacao-mobile-320-texto-200.png"),
     fullPage: true,
   });
+  await clearDraft(page.request);
+});
+
+async function openCodexFixture(page: Page, mobile: boolean, title: string) {
+  const { revision, baseSha, content } = await seedReview(page.request);
+  content.experiences[0].translations.en.title = title;
+  await write(page.request, { operation: "save", revision, baseSha, content });
+  await openEditor(page, mobile);
+  const review = await openReview(page);
+  await review.getByRole("button", { name: "Criar PR para revisão" }).click();
+  const panel = review.getByRole("region", { name: "Revisão do Codex" });
+  await expect(panel).toBeVisible();
+  return { panel, review };
+}
+
+test("reads the automatic review for its current head and drops a result after the head moves", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const { panel, review } = await openCodexFixture(
+    page,
+    false,
+    "Fixture: Codex automático"
+  );
+
+  await expect(panel.getByText("Ready for review")).toBeVisible();
+  await expect(review.getByRole("link", { name: /Abrir PR #/ })).toBeVisible();
+  await panel.screenshot({
+    path: info.outputPath("codex-desktop-ready-for-review.png"),
+  });
+
+  const refresh = panel.getByRole("button", {
+    name: "Atualizar status da revisão",
+  });
+  await refresh.focus();
+  await page.keyboard.press("Enter");
+  await expect(panel.getByText("Revisão do Codex em andamento")).toBeVisible();
+  await expect(panel.getByText("@codex review", { exact: false })).toHaveCount(
+    0
+  );
+
+  await refresh.click();
+  await expect(
+    panel.getByText("Revisão do Codex concluída sem pendências")
+  ).toBeVisible();
+  await expect(
+    panel.getByRole("link", { name: /Ver evidência/ })
+  ).toHaveAttribute("href", /#issuecomment-8001$/);
+  await panel.screenshot({
+    path: info.outputPath("codex-desktop-mesmo-commit.png"),
+  });
+
+  await refresh.click();
+  await expect(panel.getByText(/O commit mudou/)).toBeVisible();
+  await expect(panel.getByText(/concluída sem pendências/)).toHaveCount(0);
+  await expect(panel.getByText("e".repeat(40), { exact: true })).toBeVisible();
+  await expect(panel.getByRole("link", { name: /Ver evidência/ })).toHaveCount(
+    0
+  );
+  await panel.screenshot({
+    path: info.outputPath("codex-desktop-commit-alterado.png"),
+  });
+  await clearDraft(page.request);
+});
+
+test("shows the manual fallback on mobile without sending a comment or suggesting a duplicate", async ({
+  page,
+  context,
+}, info) => {
+  await signInAdminFixture(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { panel } = await openCodexFixture(page, true, "Fixture: Codex manual");
+  const methods: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.endsWith("/review"))
+      methods.push(request.method());
+  });
+  const refresh = panel.getByRole("button", {
+    name: "Atualizar status da revisão",
+  });
+  await refresh.click();
+  await expect(panel.getByText("Aguardando o início da revisão")).toBeVisible();
+  await expect(panel.locator("pre")).toContainText(
+    /@codex review\s+Commit: [a-f0-9]{40}/
+  );
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(320);
+  await panel.screenshot({
+    path: info.outputPath("codex-mobile-pedido-manual.png"),
+  });
+
+  await refresh.click();
+  await expect(panel.getByText("Pedido manual enviado")).toBeVisible();
+  await expect(panel.getByText(/Não envie outro pedido/)).toBeVisible();
+  await expect(panel.locator("pre")).toHaveCount(0);
+  await expect(
+    panel.getByRole("link", { name: /Ver evidência/ })
+  ).toHaveAttribute("href", /#issuecomment-8002$/);
+  await refresh.click();
+  await expect(
+    panel.getByText("Não foi possível confirmar a revisão do Codex.")
+  ).toBeVisible();
+  await expect(
+    panel.getByRole("link", { name: /Ver evidência/ })
+  ).toHaveAttribute("href", /#issuecomment-8003$/);
+  expect(methods).toEqual(["GET", "GET", "GET"]);
   await clearDraft(page.request);
 });

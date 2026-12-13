@@ -7,7 +7,38 @@ const prefix = `/repos/${repo}`;
 const base = "a".repeat(40);
 const baseTree = "b".repeat(40);
 const token = "editorial-fixture-only";
+const readToken = "editorial-read-fixture-only";
 const hash = (value) => createHash("sha1").update(value).digest("hex");
+
+function reviewComments(mode, count, sha) {
+  const bot = { id: 199175422, type: "Bot" };
+  if (mode === "automatic") {
+    const running = count === 0;
+    const code_review = {
+      commit_sha: sha,
+      status: running ? "running" : "completed",
+      has_unresolved_findings: running ? null : false,
+    };
+    return [
+      {
+        id: 8001,
+        user: bot,
+        body: `<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 ${JSON.stringify({ code_review })} -->`,
+      },
+    ];
+  }
+  if (count === 0) return [];
+  const manual = {
+    id: 8002,
+    user: { id: 6674232, type: "User" },
+    body: `@codex review\n\nCommit: ${sha}`,
+  };
+  if (count === 1) return [manual];
+  return [
+    manual,
+    { id: 8003, user: bot, body: "You have reached your Codex usage limit." },
+  ];
+}
 
 export function mockEditorialGitHub(agent) {
   const api = agent.get("https://api.github.com");
@@ -15,6 +46,8 @@ export function mockEditorialGitHub(agent) {
   const commits = new Map([[base, { sha: base, tree: { sha: baseTree } }]]);
   const refs = new Map([["main", base]]);
   const pulls = new Map();
+  const pullsByNumber = new Map();
+  const reviewFixtures = new Map();
   const firstFailures = new Set();
 
   function intercept(method, path, respond, authorization = `Bearer ${token}`) {
@@ -40,15 +73,66 @@ export function mockEditorialGitHub(agent) {
     "/app/installations/43/access_tokens",
     ({ body }) => {
       const requested = JSON.parse(body);
-      const limited =
-        requested.repositories?.join(",") === name &&
-        requested.permissions?.contents === "write" &&
-        requested.permissions?.pull_requests === "write";
-      return limited ? [201, { token }] : [403];
+      if (requested.repositories?.join(",") !== name) return [403];
+      const permissions = requested.permissions;
+      if (
+        permissions?.pull_requests === "read" &&
+        Object.keys(permissions).length === 1
+      ) {
+        return [201, { token: readToken }];
+      }
+      if (
+        permissions?.contents === "write" &&
+        permissions?.pull_requests === "write"
+      ) {
+        return [201, { token }];
+      }
+      return [403];
     },
     /^Bearer ey/
   );
   intercept("DELETE", "/installation/token", () => [204]);
+  intercept(
+    "DELETE",
+    "/installation/token",
+    () => [204],
+    `Bearer ${readToken}`
+  );
+  intercept(
+    "GET",
+    /^\/repos\/ruanvalente\/ruanvalente-portfolio\/pulls\/\d+$/,
+    ({ path }) => {
+      const number = Number(path.split("/").at(-1));
+      const pull = pullsByNumber.get(number);
+      if (!pull) return [404];
+      const fixture = reviewFixtures.get(number);
+      if (!fixture) return [200, pull];
+      const sha =
+        fixture.mode === "automatic" && fixture.count >= 3
+          ? "e".repeat(40)
+          : pull.head.sha;
+      return [200, { ...pull, draft: false, head: { ...pull.head, sha } }];
+    },
+    `Bearer ${readToken}`
+  );
+  intercept(
+    "GET",
+    /^\/repos\/ruanvalente\/ruanvalente-portfolio\/issues\/\d+\/comments\?per_page=100$/,
+    ({ path }) => {
+      const number = Number(path.split("/").at(-2));
+      const fixture = reviewFixtures.get(number);
+      const pull = pullsByNumber.get(number);
+      if (!fixture || !pull) return [404];
+      const comments = reviewComments(
+        fixture.mode,
+        fixture.count,
+        pull.head.sha
+      );
+      fixture.count += 1;
+      return [200, comments];
+    },
+    `Bearer ${readToken}`
+  );
 
   intercept(
     "GET",
@@ -123,10 +207,19 @@ export function mockEditorialGitHub(agent) {
       number: 7000 + pulls.size,
       state: "open",
       draft: true,
-      base: { ref: "main", sha: base },
+      comments: 3,
+      user: { id: 368299899, type: "Bot" },
+      base: { ref: "main", sha: base, repo: { full_name: repo } },
       head: { ref: input.head, sha, repo: { full_name: repo } },
     };
     pulls.set(input.head, pull);
+    pullsByNumber.set(pull.number, pull);
+    if (source.includes("Fixture: Codex automático")) {
+      reviewFixtures.set(pull.number, { mode: "automatic", count: 0 });
+    }
+    if (source.includes("Fixture: Codex manual")) {
+      reviewFixtures.set(pull.number, { mode: "manual", count: 0 });
+    }
     return [201, pull];
   });
 }

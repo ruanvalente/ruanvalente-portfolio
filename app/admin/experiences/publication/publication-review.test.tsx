@@ -162,10 +162,15 @@ describe("publication confirmation", () => {
     fireEvent.click(cta());
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(1));
     expect(publish).toHaveBeenCalledWith({ revision, baseSha });
-    await act(async () => finish({ status: "opened", number: 123 }));
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "O site ainda não mudou."
+    await act(async () =>
+      finish({
+        status: "opened",
+        number: 123,
+        headSha: "d".repeat(40),
+        draft: true,
+      })
     );
+    expect(screen.getByText(/O site ainda não mudou/)).toBeVisible();
     expect(cta()).toHaveAttribute("aria-disabled", "true");
   });
 
@@ -204,7 +209,12 @@ describe("publication confirmation", () => {
     const publish = vi
       .fn()
       .mockRejectedValueOnce(new Error("fixture"))
-      .mockResolvedValueOnce({ status: "opened", number: 123 });
+      .mockResolvedValueOnce({
+        status: "opened",
+        number: 123,
+        headSha: "d".repeat(40),
+        draft: true,
+      });
     fetcher.mockImplementation(() => Promise.resolve(response(draft)));
     render(
       <PublicationReview

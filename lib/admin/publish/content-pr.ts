@@ -153,10 +153,14 @@ async function verifyPull(
   }
 
   await exactCommit(github, pull.head.sha, expected);
-  if (pull.state === "open")
-    return { status: "opened", number: pull.number } as const;
+  const result = {
+    number: pull.number,
+    headSha: pull.head.sha,
+    draft: pull.draft,
+  };
+  if (pull.state === "open") return { status: "opened", ...result } as const;
   if (pull.state === "closed")
-    return { status: "recorded", number: pull.number } as const;
+    return { status: "recorded", ...result } as const;
   throw new Error("Unexpected editorial PR state");
 }
 
