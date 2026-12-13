@@ -1,5 +1,6 @@
 import { adminAuthForHost, hasAdminSession } from "@/lib/admin/auth";
 import { adminHeaders } from "@/lib/admin/config";
+import { DRAFT_BASE_HEADER } from "@/lib/admin/draft/contract";
 import {
   draftConfig,
   parseDraftWrite,
@@ -29,7 +30,9 @@ export async function GET(request: Request) {
     if (denied) return denied;
     const config = draftConfig();
     if (!config) return errorResponse("unavailable", 503);
-    return Response.json(await readDraft(config), { headers: adminHeaders() });
+    return Response.json(await readDraft(config), {
+      headers: { ...adminHeaders(), [DRAFT_BASE_HEADER]: config.baseSha },
+    });
   } catch {
     return errorResponse("unavailable", 503);
   }

@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
+import { DRAFT_BASE_HEADER } from "@/lib/admin/draft/contract";
 import { GET, PUT } from "./route";
 
 const stubs = vi.hoisted(() => ({
@@ -24,6 +25,7 @@ vi.mock("@/lib/admin/draft/store", () => ({
   readDraftJson: stubs.json,
 }));
 
+const baseSha = "a".repeat(40);
 const origin = "https://example.invalid";
 const url = origin + "/api/admin/drafts/experiences";
 const get = () => GET(new Request(url));
@@ -35,7 +37,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   stubs.admin.mockReturnValue({ origin });
   stubs.allowed.mockResolvedValue(true);
-  stubs.config.mockReturnValue({ token: "not exposed" });
+  stubs.config.mockReturnValue({ token: "not exposed", baseSha });
 });
 
 it("returns 404 without auth configuration and does not touch storage", async () => {
@@ -48,7 +50,9 @@ it("returns 404 without auth configuration and does not touch storage", async ()
 it("requires authorization and same origin before reading or writing", async () => {
   expect((await put({})).status).toBe(403);
   stubs.allowed.mockResolvedValue(false);
-  expect((await get()).status).toBe(401);
+  const denied = await get();
+  expect(denied.status).toBe(401);
+  expect(denied.headers.get(DRAFT_BASE_HEADER)).toBeNull();
   expect((await put()).status).toBe(401);
   expect(stubs.read).not.toHaveBeenCalled();
   expect(stubs.write).not.toHaveBeenCalled();
@@ -70,6 +74,7 @@ it("does not disclose storage configuration on success or errors", async () => {
   const r = await get();
   expect(r.status).toBe(200);
   expect(r.headers.get("Cache-Control")).toBe("private, no-store");
+  expect(r.headers.get(DRAFT_BASE_HEADER)).toBe(baseSha);
   expect(await r.json()).toEqual({ revision: null, content: {} });
   stubs.config.mockReturnValueOnce(null).mockReturnValueOnce(null);
   expect((await get()).status).toBe(503);
