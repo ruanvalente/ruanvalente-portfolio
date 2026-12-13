@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import sharp from "sharp";
 
+import published from "../../content/profile.json";
+
 import { adminQaOrigin } from "../fixtures/admin";
 import { signInAdminFixture } from "../fixtures/admin-session";
 
@@ -8,6 +10,11 @@ test.use({ baseURL: adminQaOrigin });
 
 const draftPath = "/api/admin/drafts/profile";
 const publishPath = "/api/admin/publish/profile";
+const liveCopy = published.translations["pt-BR"];
+const draftRole =
+  liveCopy.role === "Cargo sintético de QA"
+    ? "Outro cargo sintético de QA"
+    : "Cargo sintético de QA";
 
 test("keeps profile and photo drafts private, then opens an exact reviewed editorial PR", async ({
   page,
@@ -29,7 +36,7 @@ test("keeps profile and photo drafts private, then opens an exact reviewed edito
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Perfil e foto"
   );
-  await page.getByLabel("Título profissional").fill("Cargo sintético de QA");
+  await page.getByLabel("Título profissional").fill(draftRole);
   await page
     .getByLabel("Texto alternativo da foto")
     .fill("Retrato sintético para QA");
@@ -118,11 +125,19 @@ test("keeps profile and photo drafts private, then opens an exact reviewed edito
   await expect(preview.getByRole("link", { name: /Abrir PR #/ })).toBeVisible();
 
   await page.goto("/pt-br");
-  await expect(page.getByRole("heading", { level: 1 })).not.toContainText(
-    "Cargo sintético de QA"
-  );
+  const hero = page.locator("#hero");
   await expect(
-    page.getByRole("img", { name: "Retrato de Ruan Valente" })
-  ).toHaveAttribute("src", /ruanvalente-avatar.jpg/);
-  expect((await page.request.get(snapshot.portrait.path)).status()).toBe(404);
+    hero.getByRole("heading", { level: 1 }).locator("span").last()
+  ).toHaveText(liveCopy.role);
+  const photo = hero.getByRole("img", {
+    name: liveCopy.portraitAlt,
+    exact: true,
+  });
+  const source = new URL((await photo.getAttribute("src"))!, adminQaOrigin);
+  expect(source.searchParams.get("url") ?? source.pathname).toBe(
+    published.portrait
+  );
+  if (snapshot.portrait.path !== published.portrait) {
+    expect((await page.request.get(snapshot.portrait.path)).status()).toBe(404);
+  }
 });

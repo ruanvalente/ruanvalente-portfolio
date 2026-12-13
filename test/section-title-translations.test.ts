@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { TRANSLATIONS } from "@/constants/translations";
+import published from "@/content/profile.json";
 import { createTranslator } from "@/lib/i18n";
 import { profileForLanguage } from "@/lib/published-profile";
 
@@ -50,12 +51,14 @@ describe("section titles", () => {
   it("rebuilds the localized About heading from profile content", () => {
     const { copy: en } = profileForLanguage("en");
     const { copy: pt } = profileForLanguage("pt-BR");
-    expect(`${en.aboutTitle} ${en.aboutEmphasis}`).toBe(
-      "The engineer behind the work"
-    );
-    expect(`${pt.aboutTitle} ${pt.aboutEmphasis}`).toBe(
-      "O engenheiro por trás do trabalho"
-    );
+    expect([en.aboutTitle, en.aboutEmphasis]).toEqual([
+      published.translations.en.aboutTitle,
+      published.translations.en.aboutEmphasis,
+    ]);
+    expect([pt.aboutTitle, pt.aboutEmphasis]).toEqual([
+      published.translations["pt-BR"].aboutTitle,
+      published.translations["pt-BR"].aboutEmphasis,
+    ]);
   });
 
   it("rebuilds the prototype CTA title from its two segments", () => {

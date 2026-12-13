@@ -125,8 +125,12 @@ describe("private profile draft", () => {
   it("only prepares content that has changed and has both languages complete", () => {
     expect(prepareProfilePublication(record)).toBeNull();
     const changed = structuredClone(record);
-    changed.profile.translations.en.role = "Synthetic QA";
-    expect(prepareProfilePublication(changed)?.file).toContain("Synthetic QA");
+    const nextRole =
+      source.translations.en.role === "Synthetic QA"
+        ? "Another QA title"
+        : "Synthetic QA";
+    changed.profile.translations.en.role = nextRole;
+    expect(prepareProfilePublication(changed)?.file).toContain(nextRole);
     changed.profile.translations["pt-BR"].portraitAlt = "";
     expect(() => prepareProfilePublication(changed)).toThrow(
       "pt-BR.portraitAlt"

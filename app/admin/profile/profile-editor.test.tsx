@@ -2,8 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 
-import source from "@/content/profile.json";
-import { parseProfileContent } from "@/lib/profile-content";
+import { profileFixture } from "@/test/fixtures/profile-copy";
 
 import { ProfileEditor } from "./profile-editor";
 import { ProfilePublish } from "./profile-publish";
@@ -11,7 +10,7 @@ import { ProfilePublish } from "./profile-publish";
 const baseSha = "a".repeat(40);
 const revision = "b".repeat(36);
 const initial = {
-  profile: parseProfileContent(source),
+  profile: profileFixture,
   revision: null,
   baseSha,
   portrait: null,
@@ -21,7 +20,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 it("edits and saves both languages privately, with a preview tied to the server revision", async () => {
   const user = userEvent.setup();
-  const edited = structuredClone(source);
+  const edited = structuredClone(profileFixture);
   edited.translations["pt-BR"].role = "QA fictício";
   edited.translations.en.role = "Synthetic role";
   const fetch = vi
@@ -68,7 +67,7 @@ it("keeps the current form values after a conflict", async () => {
     /Seu texto foi mantido/
   );
   expect(screen.getByLabelText("Título profissional")).toHaveValue(
-    "Engenheiro de Software com QA"
+    "Especialista de QA com QA"
   );
 });
 

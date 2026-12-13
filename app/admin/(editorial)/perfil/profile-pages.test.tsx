@@ -1,8 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
-import source from "@/content/profile.json";
-import { parseProfileContent } from "@/lib/profile-content";
+import { profileFixture } from "@/test/fixtures/profile-copy";
 
 import ProfilePage from "./page";
 import ProfilePreview from "./previa/page";
@@ -29,7 +28,7 @@ vi.mock("next/navigation", () => ({
 const baseSha = "a".repeat(40);
 const revision = "b".repeat(36);
 const stored = {
-  profile: parseProfileContent(source),
+  profile: profileFixture,
   revision,
   baseSha,
   portrait: null,
@@ -54,7 +53,7 @@ it("renders the private editor and explains a storage outage", async () => {
   const page = render(await ProfilePage());
   expect(screen.getByRole("heading", { name: "Perfil e foto" })).toBeVisible();
   expect(screen.getByLabelText("Título profissional")).toHaveValue(
-    "Engenheiro de Software"
+    "Especialista de QA"
   );
   deps.read.mockRejectedValueOnce(new Error("fixture"));
   page.rerender(await ProfilePage());
@@ -71,11 +70,11 @@ it("refuses to substitute another draft for a mismatched private preview", async
 it("shows the photo, alt and the exact localized review without automatically publishing", async () => {
   render(await preview({ revision, lang: "en" }));
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "Software Engineer"
+    "QA Software Specialist"
   );
-  expect(screen.getByText("Portrait of Ruan Valente")).toBeVisible();
+  expect(screen.getByText("Synthetic portrait for QA")).toBeVisible();
   expect(
-    screen.getByRole("img", { name: "Portrait of Ruan Valente" })
+    screen.getByRole("img", { name: "Synthetic portrait for QA" })
   ).toBeVisible();
   expect(screen.getByRole("button", { name: /Criar PR/ })).toBeDisabled();
 });
