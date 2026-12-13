@@ -10,14 +10,16 @@ import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
 import { SectionReveal } from "@/components/shared/section-reveal";
 import { createTranslator } from "@/lib/i18n";
+import { profileForLanguage } from "@/lib/published-profile";
 import type { Language } from "@/types";
 
 export function PortfolioHome({ lang }: { lang: Language }) {
   const t = createTranslator(lang);
+  const { copy, portrait } = profileForLanguage(lang);
 
   return (
     <main id="main" className="bg-background text-foreground">
-      <HeroSection t={t} />
+      <HeroSection t={t} copy={copy} portrait={portrait} />
       <SectionReveal>
         <MarqueeSection t={t} />
       </SectionReveal>
@@ -28,7 +30,7 @@ export function PortfolioHome({ lang }: { lang: Language }) {
         <ProjectsSection t={t} />
       </SectionReveal>
       <SectionReveal>
-        <AboutSection t={t} />
+        <AboutSection t={t} copy={copy} />
       </SectionReveal>
       <SectionReveal>
         <ExperiencesSection lang={lang} t={t} />

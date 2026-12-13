@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { TRANSLATIONS } from "@/constants/translations";
+import published from "@/content/profile.json";
 import { createTranslator } from "@/lib/i18n";
+import { profileForLanguage } from "@/lib/published-profile";
 
 const TITLE_PREFIXES = [
   "skills",
-  "about",
   "about.focus",
   "experience",
   "showcase",
@@ -17,10 +18,6 @@ const EXPECTED_TITLES: Record<string, { en: string; pt: string }> = {
   skills: {
     en: "Skills for product teams",
     pt: "Habilidades para times de produto",
-  },
-  about: {
-    en: "The engineer behind the work",
-    pt: "O engenheiro por trás do trabalho",
   },
   "about.focus": { en: "My Focus & Principles", pt: "Meu Foco & Princípios" },
   experience: {
@@ -51,6 +48,19 @@ describe("section titles", () => {
     }
   );
 
+  it("rebuilds the localized About heading from profile content", () => {
+    const { copy: en } = profileForLanguage("en");
+    const { copy: pt } = profileForLanguage("pt-BR");
+    expect([en.aboutTitle, en.aboutEmphasis]).toEqual([
+      published.translations.en.aboutTitle,
+      published.translations.en.aboutEmphasis,
+    ]);
+    expect([pt.aboutTitle, pt.aboutEmphasis]).toEqual([
+      published.translations["pt-BR"].aboutTitle,
+      published.translations["pt-BR"].aboutEmphasis,
+    ]);
+  });
+
   it("rebuilds the prototype CTA title from its two segments", () => {
     const en = createTranslator("en");
     const pt = createTranslator("pt-BR");
@@ -63,7 +73,7 @@ describe("section titles", () => {
   });
 
   it("removes the old single-string *.title keys", () => {
-    for (const prefix of [...TITLE_PREFIXES, "cta"]) {
+    for (const prefix of [...TITLE_PREFIXES, "about", "cta"]) {
       expect(`${prefix}.title` in TRANSLATIONS.en).toBe(false);
       expect(`${prefix}.title` in TRANSLATIONS["pt-BR"]).toBe(false);
     }

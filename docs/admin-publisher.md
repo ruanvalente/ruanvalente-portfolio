@@ -1,5 +1,7 @@
 # Criar um PR de Experiências pelo painel
 
+Para editar texto e foto de perfil, veja [Perfil e foto](admin-profile.md).
+
 Na etapa **Revisar publicação**, confira as duas traduções e o aviso do repositório
 público. **Criar PR para revisão** envia apenas a versão salva que você conferiu.
 O painel mostra o link quando o GitHub confirma o PR em rascunho. O site não muda

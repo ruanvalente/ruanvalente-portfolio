@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "portrait": "/ruanvalente-avatar.jpg",
+  "translations": {
+    "en": {
+      "role": "Software Engineer",
+      "subtitle": "Frontend Engineering & Software Architecture · Web & Mobile · Cloud & AI projects",
+      "introduction": "Software Engineer with over five years of experience building scalable, product-focused applications, with a strong background in Frontend Engineering and software architecture.",
+      "mobileIntroduction": "5+ years in software engineering, specializing in frontend and architecture.",
+      "portraitAlt": "Portrait of Ruan Valente",
+      "aboutTitle": "The engineer behind the",
+      "aboutEmphasis": "work",
+      "aboutHeading": "Who I Am",
+      "aboutFirst": "I’m a software engineer with over five years of experience building product-focused applications. At Compass UOL, I contribute from technical design through implementation, testing, and ongoing improvements in production.",
+      "aboutSecond": "My frontend work spans React, TypeScript, Next.js, Angular, and the Vue.js ecosystem, including Nuxt and Quasar. I focus on component architecture, micro-frontends, design systems, API integration, accessibility, and performance.",
+      "aboutThird": "I’ve also contributed to backend and mobile projects. In my own projects and studies, I’m exploring full-stack development, cloud, and AI, including LLMs, agents, MCP, and multi-agent workflows.",
+      "location": "Belém-PA, Brazil",
+      "position": "Mid-level Frontend Developer at Compass UOL",
+      "education": "Systems Analysis and Development at FACINT"
+    },
+    "pt-BR": {
+      "role": "Engenheiro de Software",
+      "subtitle": "Engenharia Frontend e Arquitetura de Software · Web e Mobile · Projetos em Cloud e IA",
+      "introduction": "Engenheiro de Software com mais de cinco anos de experiência no desenvolvimento de aplicações escaláveis e orientadas a produto, com sólida atuação em Engenharia Frontend e arquitetura de software.",
+      "mobileIntroduction": "5+ anos em engenharia de software, com foco em Frontend e arquitetura.",
+      "portraitAlt": "Retrato de Ruan Valente",
+      "aboutTitle": "O engenheiro por trás do",
+      "aboutEmphasis": "trabalho",
+      "aboutHeading": "Quem Sou",
+      "aboutFirst": "Sou Engenheiro de Software com mais de cinco anos de experiência em aplicações orientadas a produto. Na Compass UOL, atuo da definição técnica à implementação, aos testes e à evolução de aplicações em produção.",
+      "aboutSecond": "Minha especialização inclui React, TypeScript, Next.js, Angular e o ecossistema Vue.js, com Nuxt e Quasar. Trabalho com arquitetura de componentes, Micro Frontends, Design Systems e integração de APIs, com atenção à acessibilidade e à performance.",
+      "aboutThird": "Também colaborei em soluções backend e mobile. Em estudos e projetos pessoais, exploro desenvolvimento Fullstack, Cloud e IA, incluindo LLMs, agentes, MCP e fluxos multiagentes.",
+      "location": "Belém-PA, Brasil",
+      "position": "Desenvolvedor Frontend Pleno na Compass UOL",
+      "education": "Análise e Desenvolvimento de Sistemas na FACINT"
+    }
+  }
+}

@@ -13,6 +13,7 @@ import Link from "next/link";
 
 import {
   ADMIN_EXPERIENCES_PATH,
+  ADMIN_PROFILE_PATH,
   ADMIN_PUBLICATIONS_PATH,
 } from "@/lib/admin/config";
 import { cn } from "@/lib/utils";
@@ -20,15 +21,31 @@ import { cn } from "@/lib/utils";
 const navLink =
   "flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const activeLink = "bg-primary/12 text-primary";
-export type AdminSection = "experiences" | "publications";
 
 const upcomingContent = [
-  { label: "Perfil e foto", Icon: ImageIcon },
   { label: "Projetos", Icon: Layers },
   { label: "Tecnologias", Icon: CodeXml },
   { label: "Textos e contato", Icon: FileText },
   { label: "SEO e currículos", Icon: Globe },
 ];
+
+const implemented = [
+  {
+    section: "experiences",
+    label: "Experiências",
+    Icon: BriefcaseBusiness,
+    href: ADMIN_EXPERIENCES_PATH,
+  },
+  {
+    section: "profile",
+    label: "Perfil e foto",
+    Icon: ImageIcon,
+    href: ADMIN_PROFILE_PATH,
+  },
+] as const;
+
+export type AdminSection =
+  (typeof implemented)[number]["section"] | "publications";
 
 export function AdminNavigation({
   onSelectCurrent,
@@ -44,26 +61,28 @@ export function AdminNavigation({
           Conteúdo
         </p>
         <ul className="space-y-1">
-          <li>
-            <Link
-              aria-current={section === "experiences" ? "page" : undefined}
-              href={ADMIN_EXPERIENCES_PATH}
-              onClick={section === "experiences" ? onSelectCurrent : undefined}
-              className={cn(navLink, section === "experiences" && activeLink)}
-            >
-              <BriefcaseBusiness
-                aria-hidden="true"
-                className="size-[16px] shrink-0"
-              />
-              <span className="min-w-0 wrap-anywhere">Experiências</span>
-              {section === "experiences" ? (
-                <ChevronRight
-                  aria-hidden="true"
-                  className="ml-auto size-4 shrink-0"
-                />
-              ) : null}
-            </Link>
-          </li>
+          {implemented.map(({ section: item, label, Icon, href }) => {
+            const active = item === section;
+            return (
+              <li key={item}>
+                <Link
+                  aria-current={active ? "page" : undefined}
+                  href={href}
+                  onClick={active ? onSelectCurrent : undefined}
+                  className={cn(navLink, active && activeLink)}
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  <span className="min-w-0 wrap-anywhere">{label}</span>
+                  {active ? (
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="ml-auto size-4 shrink-0"
+                    />
+                  ) : null}
+                </Link>
+              </li>
+            );
+          })}
           {upcomingContent.map(({ label, Icon }) => (
             <li
               className="flex min-h-10 items-center gap-2 px-2 py-1 text-sm text-muted-foreground"
