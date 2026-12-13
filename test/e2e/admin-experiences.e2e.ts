@@ -71,7 +71,7 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
   await expect(page.getByRole("radio", { name: "EN Completa" })).toBeChecked();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole("button", { name: "Prévia" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Prévia" })).toBeEnabled();
   await page.screenshot({
     path: info.outputPath("editor-en-mobile.png"),
     fullPage: true,
