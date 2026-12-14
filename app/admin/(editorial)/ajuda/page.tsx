@@ -98,6 +98,23 @@ function BlockedActions() {
           </dd>
         </div>
         <div>
+          <dt className="font-semibold">A revisão do Codex não iniciou</dt>
+          <dd>
+            Depois de marcar Ready for review, confira a conversa do PR. Se não
+            houver pedido ativo nem revisão válida para o commit atual e o
+            painel mostrar um comentário de revisão, copie o texto completo,
+            incluindo a linha <code>Commit:</code>, e publique no PR com a conta
+            conectada ao Codex. Volte ao painel e use Atualizar status.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Revisão solicitada ou em andamento</dt>
+          <dd>
+            Se aparecer Revisão do Codex solicitada ou Codex em revisão, aguarde
+            e use Atualizar status. Não envie outro pedido para o mesmo commit.
+          </dd>
+        </div>
+        <div>
           <dt className="font-semibold">
             CI falhou ou Codex apontou pendências
           </dt>

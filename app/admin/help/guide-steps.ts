@@ -64,7 +64,7 @@ export const guideSteps = [
     caption: "Mobile · detalhes de uma publicação simulada · dados fictícios",
     alt: "Detalhes da publicação com etapas separadas para PR, CI, Codex, merge e deploy.",
     instructions: [
-      "Em Publicações, abra o item correspondente e use Atualizar status. Se o Codex não iniciar após Ready for review, comente @codex review uma vez no GitHub.",
+      "Em Publicações, abra o item correspondente e use Atualizar status. Se o Codex não iniciar, veja a orientação em Se uma etapa bloquear.",
       "Com CI verde e Codex sem pendências no commit atual, revise e faça o merge manual no GitHub.",
       "Volte ao painel e confira o deploy. PR criado ou merge concluído não significa que a nova versão já está no ar.",
     ],

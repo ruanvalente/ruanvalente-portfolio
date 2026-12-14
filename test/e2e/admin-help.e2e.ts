@@ -134,6 +134,16 @@ test("opens help from the mobile menu and fits 320px at 200% text", async ({
   await expect(
     page.getByText("Conflito no rascunho", { exact: true })
   ).toBeVisible();
+  const blockers = page.getByRole("region", { name: "Se uma etapa bloquear" });
+  await expect(
+    blockers.getByText("A revisão do Codex não iniciou")
+  ).toBeVisible();
+  await expect(
+    blockers.getByText(/copie o texto completo, incluindo a linha Commit:/)
+  ).toBeVisible();
+  await expect(
+    blockers.getByText(/Não envie outro pedido para o mesmo commit/)
+  ).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(320);
