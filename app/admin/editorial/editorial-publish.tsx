@@ -1,0 +1,160 @@
+"use client";
+
+import { useRef, useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import type { ReviewedVersion } from "@/lib/admin/draft/publication";
+import { TECHNOLOGY_PUBLISH_ENDPOINT } from "@/lib/admin/technologies/contract";
+import { isGitHubNumber } from "@/lib/admin/publish/review-contract";
+
+const sections = {
+  profile: {
+    endpoint: "/api/admin/publish/profile",
+    noChanges: "A revisão salva é igual ao perfil que já está no ar.",
+    invalid: "Complete os dois idiomas, inclusive os textos alternativos.",
+    confirmation: "Conferi a foto e os dois idiomas desta revisão.",
+    cannotPublish:
+      "Complete os textos em PT-BR e EN antes de enviar ao GitHub.",
+  },
+  technologies: {
+    endpoint: TECHNOLOGY_PUBLISH_ENDPOINT,
+    noChanges: "A revisão salva é igual ao catálogo publicado.",
+    invalid: "Confira a revisão e as referências do catálogo.",
+    confirmation: "Conferi a faixa e as competências nos dois idiomas.",
+    cannotPublish: "Salve alterações no catálogo antes de enviar ao GitHub.",
+  },
+} as const;
+
+type EditorialSection = keyof typeof sections;
+type Settings = (typeof sections)[EditorialSection];
+
+const copy: Record<string, string> = {
+  "base-changed": "A versão publicada mudou. Volte ao editor e confira a base.",
+  "revision-changed":
+    "Existe outra revisão salva. Volte ao editor para conferi-la.",
+  unauthorized: "Sua sessão expirou. Entre novamente no painel.",
+  unavailable:
+    "O GitHub não confirmou o PR. Tente de novo com esta revisão salva.",
+};
+
+type Result =
+  | { kind: "error"; text: string }
+  | { kind: "opened" | "recorded"; number: number };
+
+async function submitEditorial(
+  version: ReviewedVersion,
+  settings: Settings
+): Promise<Result> {
+  try {
+    const response = await fetch(settings.endpoint, {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...version, confirmed: true }),
+    });
+    const { status, number } = await response.json();
+    if (
+      response.ok &&
+      (status === "opened" || status === "recorded") &&
+      isGitHubNumber(number)
+    ) {
+      return { kind: status, number };
+    }
+    const messages: Record<string, string> = {
+      ...copy,
+      "no-changes": settings.noChanges,
+      invalid: settings.invalid,
+    };
+    return {
+      kind: "error",
+      text: Object.hasOwn(messages, status)
+        ? messages[status]
+        : copy.unavailable,
+    };
+  } catch {
+    return { kind: "error", text: copy.unavailable };
+  }
+}
+
+function PublishedPull({
+  result,
+}: {
+  result: Exclude<Result, { kind: "error" }>;
+}) {
+  const message =
+    result.kind === "opened"
+      ? "PR criado em rascunho. A revisão e o merge são feitos no GitHub."
+      : "Esta revisão já tem um PR fechado no GitHub.";
+  return (
+    <div role="status" className="space-y-2 text-sm wrap-anywhere">
+      <p>{message}</p>
+      <a
+        className="inline-flex min-h-11 items-center font-medium text-primary underline"
+        href={`https://github.com/ruanvalente/ruanvalente-portfolio/pull/${result.number}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir PR #{result.number} no GitHub (nova aba)
+      </a>
+    </div>
+  );
+}
+
+export function EditorialPublish({
+  section,
+  version,
+  enabled,
+  valid,
+}: {
+  section: EditorialSection;
+  version: ReviewedVersion;
+  enabled: boolean;
+  valid: boolean;
+}) {
+  const settings = sections[section];
+  const [confirmed, setConfirmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<Result | null>(null);
+  const inFlight = useRef(false);
+
+  if (!enabled)
+    return <p className="text-sm">Publicação desativada neste ambiente.</p>;
+  if (!valid) return <p className="text-sm">{settings.cannotPublish}</p>;
+  if (result && result.kind !== "error")
+    return <PublishedPull result={result} />;
+
+  async function publish() {
+    if (!confirmed || inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    setResult(await submitEditorial(version, settings));
+    setBusy(false);
+    inFlight.current = false;
+  }
+
+  return (
+    <div className="space-y-2 text-sm wrap-anywhere">
+      <p>
+        O PR será público. O site não muda até a revisão, o merge manual e o
+        deploy.
+      </p>
+      <label className="flex min-h-11 cursor-pointer items-start gap-2">
+        <input
+          type="checkbox"
+          className="mt-1 accent-primary"
+          checked={confirmed}
+          onChange={(event) => setConfirmed(event.target.checked)}
+        />
+        {settings.confirmation}
+      </label>
+      <Button
+        type="button"
+        disabled={!confirmed || busy}
+        onClick={() => void publish()}
+      >
+        {busy ? "Enviando revisão…" : "Criar PR para revisão"}
+      </Button>
+      {result?.kind === "error" ? <p role="alert">{result.text}</p> : null}
+    </div>
+  );
+}

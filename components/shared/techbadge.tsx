@@ -12,9 +12,11 @@ import {
   SiVuedotjs,
 } from "react-icons/si";
 
+import type { TechnologyIcon } from "@/lib/technology-catalog";
+
 import { Badge } from "../ui/badge";
 
-const ICON_MAP: Record<string, React.ReactElement> = {
+const ICON_MAP: Record<TechnologyIcon, React.ReactElement> = {
   HTML5: <SiHtml5 aria-hidden="true" className="w-4 h-4 text-orange-500" />,
   CSS3: <SiCss aria-hidden="true" className="w-4 h-4 text-blue-500" />,
   JavaScript: (
@@ -36,13 +38,19 @@ const ICON_MAP: Record<string, React.ReactElement> = {
   ),
 };
 
-export function TechBadge({ name }: { name: string }) {
+export function TechBadge({
+  name,
+  icon,
+}: {
+  name: string;
+  icon: TechnologyIcon | null;
+}) {
   return (
     <Badge
       variant="outline"
       className="inline-flex items-center gap-space-xs rounded-full px-2.5 py-1 text-label-sm border-border/80 bg-muted/50 text-on-surface-variant"
     >
-      {ICON_MAP[name]}
+      {icon ? ICON_MAP[icon] : null}
       {name}
     </Badge>
   );

@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "html5",
+      "name": "HTML5",
+      "alias": "HTML5",
+      "icon": "HTML5",
+      "archived": false
+    },
+    {
+      "id": "css3",
+      "name": "CSS3",
+      "alias": "CSS3",
+      "icon": "CSS3",
+      "archived": false
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "alias": "JavaScript",
+      "icon": "JavaScript",
+      "archived": false
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "alias": "TypeScript",
+      "icon": "TypeScript",
+      "archived": false
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "alias": "React",
+      "icon": "React",
+      "archived": false
+    },
+    {
+      "id": "next-js",
+      "name": "Next.js",
+      "alias": "Next.js",
+      "icon": "Next.js",
+      "archived": false
+    },
+    {
+      "id": "vue-js",
+      "name": "Vue.js",
+      "alias": "Vue.js",
+      "icon": "Vue.js",
+      "archived": false
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "alias": "Angular",
+      "icon": "Angular",
+      "archived": false
+    },
+    {
+      "id": "node-js",
+      "name": "Node.js",
+      "alias": "Node.js",
+      "icon": "Node.js",
+      "archived": false
+    },
+    {
+      "id": "software-architecture",
+      "name": "Software Architecture",
+      "ptBr": "Arquitetura de Software",
+      "alias": "skills.item.software-architecture",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "micro-frontends",
+      "name": "Micro Frontends",
+      "alias": "Micro Frontends",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "component-architecture",
+      "name": "Component Architecture",
+      "ptBr": "Arquitetura de Componentes",
+      "alias": "skills.item.component-architecture",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "rest-apis",
+      "name": "REST APIs",
+      "ptBr": "APIs REST",
+      "alias": "skills.item.rest-apis",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "technical-leadership",
+      "name": "Technical Leadership",
+      "ptBr": "Liderança Técnica",
+      "alias": "skills.item.technical-leadership",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "alias": "Nuxt",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "quasar",
+      "name": "Quasar",
+      "alias": "Quasar",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "alias": "NestJS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "alias": "Java",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "alias": "Spring",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ruby-on-rails",
+      "name": "Ruby on Rails",
+      "alias": "Ruby on Rails",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "alias": "PostgreSQL",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "alias": "Supabase",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "alias": "Flutter",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "alias": "Dart",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ionic",
+      "name": "Ionic",
+      "alias": "Ionic",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "azure",
+      "name": "Azure",
+      "alias": "Azure",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "alias": "AWS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "alias": "Docker",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "alias": "Git",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "alias": "GitHub Actions",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD",
+      "alias": "CI/CD",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "alias": "Vercel",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ai-agents",
+      "name": "AI Agents",
+      "ptBr": "Agentes de IA",
+      "alias": "skills.item.ai-agents",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "large-language-models",
+      "name": "Large Language Models",
+      "ptBr": "Modelos de Linguagem (LLMs)",
+      "alias": "skills.item.large-language-models",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "model-context-protocol",
+      "name": "Model Context Protocol",
+      "alias": "Model Context Protocol",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "multi-agent-systems",
+      "name": "Multi-Agent Systems",
+      "ptBr": "Sistemas Multiagentes",
+      "alias": "skills.item.multi-agent-systems",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "agentic-workflows",
+      "name": "Agentic Workflows",
+      "ptBr": "Fluxos Agênticos",
+      "alias": "skills.item.agentic-workflows",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "automated-testing",
+      "name": "Automated Testing",
+      "ptBr": "Testes Automatizados",
+      "alias": "skills.item.automated-testing",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "ptBr": "Revisão de Código",
+      "alias": "skills.item.code-review",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "web-accessibility",
+      "name": "Web Accessibility",
+      "ptBr": "Acessibilidade Web",
+      "alias": "skills.item.web-accessibility",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "web-performance",
+      "name": "Web Performance",
+      "ptBr": "Performance Web",
+      "alias": "skills.item.web-performance",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "alias": "Jest",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "alias": "Vitest",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "react-testing-library",
+      "name": "React Testing Library",
+      "alias": "React Testing Library",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "design-systems",
+      "name": "Design Systems",
+      "alias": "Design Systems",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "design-tokens",
+      "name": "Design Tokens",
+      "alias": "Design Tokens",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "product-thinking",
+      "name": "Product Thinking",
+      "ptBr": "Visão de Produto",
+      "alias": "skills.item.product-thinking",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "agile-development",
+      "name": "Agile Development",
+      "ptBr": "Desenvolvimento Ágil",
+      "alias": "skills.item.agile-development",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "quasar-framework",
+      "name": "Quasar Framework",
+      "alias": "Quasar Framework",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "rest-apis-2",
+      "name": "REST APIs",
+      "alias": "REST APIs",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "oracle-cloud-commerce-occ",
+      "name": "Oracle Cloud Commerce (OCC)",
+      "alias": "Oracle Cloud Commerce (OCC)",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "web-performance-2",
+      "name": "Web Performance",
+      "alias": "Web Performance",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "accessibility-wcag",
+      "name": "Accessibility (WCAG)",
+      "alias": "Accessibility (WCAG)",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "clean-code",
+      "name": "Clean Code",
+      "alias": "Clean Code",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "code-review-2",
+      "name": "Code Review",
+      "alias": "Code Review",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "scrum",
+      "name": "Scrum",
+      "alias": "Scrum",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "kanban",
+      "name": "Kanban",
+      "alias": "Kanban",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "react-js",
+      "name": "React.js",
+      "alias": "React.js",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "angularjs",
+      "name": "AngularJS",
+      "alias": "AngularJS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "material-ui",
+      "name": "Material UI",
+      "alias": "Material UI",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "alias": "MySQL",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "oracle-database",
+      "name": "Oracle Database",
+      "alias": "Oracle Database",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "api-integration",
+      "name": "API Integration",
+      "alias": "API Integration",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "mobile-development",
+      "name": "Mobile Development",
+      "alias": "Mobile Development",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "web-development",
+      "name": "Web Development",
+      "alias": "Web Development",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "alias": "Performance",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "responsiveness",
+      "name": "Responsiveness",
+      "alias": "Responsiveness",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "angular-material",
+      "name": "Angular Material",
+      "alias": "Angular Material",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "scss",
+      "name": "SCSS",
+      "alias": "SCSS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "alias": "Bootstrap",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "adonisjs",
+      "name": "AdonisJS",
+      "alias": "AdonisJS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "alias": "CSS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "alias": "HTML",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "alias": "GitLab",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "alias": "ESLint",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "agile-methodologies",
+      "name": "Agile Methodologies",
+      "alias": "Agile Methodologies",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "continuous-integration",
+      "name": "Continuous Integration",
+      "alias": "Continuous Integration",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind",
+      "alias": "Tailwind",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "daisyui",
+      "name": "DaisyUI",
+      "alias": "DaisyUI",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "alias": "RabbitMQ",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "alias": "Ruby",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "rails",
+      "name": "Rails",
+      "alias": "Rails",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "hotwire",
+      "name": "Hotwire",
+      "alias": "Hotwire",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "alias": "Bun",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "elysia",
+      "name": "Elysia",
+      "alias": "Elysia",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "alias": "SQLite",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "alias": "Firebase",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "pwa",
+      "name": "PWA",
+      "alias": "PWA",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "swiftui",
+      "name": "SwiftUI",
+      "alias": "SwiftUI",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "swiftdata",
+      "name": "SwiftData",
+      "alias": "SwiftData",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ios",
+      "name": "iOS",
+      "alias": "iOS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "ipados",
+      "name": "iPadOS",
+      "alias": "iPadOS",
+      "icon": null,
+      "archived": false
+    },
+    {
+      "id": "sharp",
+      "name": "Sharp",
+      "alias": "Sharp",
+      "icon": null,
+      "archived": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "architecture",
+      "name": {
+        "en": "Software Engineering & Architecture",
+        "pt-BR": "Engenharia de Software e Arquitetura"
+      },
+      "description": {
+        "en": "Component architecture, integrations and technical decisions from professional work.",
+        "pt-BR": "Arquitetura de componentes, integrações e decisões técnicas da atuação profissional."
+      },
+      "items": [
+        "software-architecture",
+        "micro-frontends",
+        "component-architecture",
+        "rest-apis",
+        "technical-leadership"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": {
+        "en": "Frontend Engineering",
+        "pt-BR": "Engenharia Frontend"
+      },
+      "description": {
+        "en": "The core stack for accessible, maintainable web applications.",
+        "pt-BR": "Stack principal para aplicações web acessíveis e fáceis de manter."
+      },
+      "items": [
+        "typescript",
+        "react",
+        "next-js",
+        "angular",
+        "vue-js",
+        "nuxt",
+        "quasar"
+      ]
+    },
+    {
+      "id": "backend",
+      "name": {
+        "en": "Backend & Fullstack Development",
+        "pt-BR": "Desenvolvimento Backend e Fullstack"
+      },
+      "description": {
+        "en": "Professional backend collaboration, plus full-stack projects with Rails and Supabase.",
+        "pt-BR": "Colaboração profissional em backend e projetos Fullstack com Rails e Supabase."
+      },
+      "items": [
+        "node-js",
+        "nestjs",
+        "java",
+        "spring",
+        "ruby-on-rails",
+        "postgresql",
+        "supabase"
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": {
+        "en": "Mobile Engineering",
+        "pt-BR": "Engenharia Mobile"
+      },
+      "description": {
+        "en": "Professional web and mobile delivery, with Flutter and Ionic.",
+        "pt-BR": "Entrega profissional de aplicações web e mobile com Flutter e Ionic."
+      },
+      "items": ["flutter", "dart", "ionic"]
+    },
+    {
+      "id": "cloud",
+      "name": {
+        "en": "Cloud & DevOps",
+        "pt-BR": "Cloud e DevOps"
+      },
+      "description": {
+        "en": "Tools used to support delivery and personal projects.",
+        "pt-BR": "Ferramentas usadas na entrega de software e em projetos pessoais."
+      },
+      "items": [
+        "azure",
+        "aws",
+        "docker",
+        "git",
+        "github-actions",
+        "ci-cd",
+        "vercel"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": {
+        "en": "AI & Agentic Engineering",
+        "pt-BR": "IA e Agentic Engineering"
+      },
+      "description": {
+        "en": "Areas of study and personal experimentation.",
+        "pt-BR": "Áreas de estudo e experimentação pessoal."
+      },
+      "items": [
+        "ai-agents",
+        "large-language-models",
+        "model-context-protocol",
+        "multi-agent-systems",
+        "agentic-workflows"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": {
+        "en": "Software Quality",
+        "pt-BR": "Qualidade de Software"
+      },
+      "description": {
+        "en": "Quality practices and tools backed by professional and project work.",
+        "pt-BR": "Práticas e ferramentas de qualidade aplicadas em experiências e projetos."
+      },
+      "items": [
+        "automated-testing",
+        "code-review",
+        "web-accessibility",
+        "web-performance",
+        "jest",
+        "vitest",
+        "react-testing-library"
+      ]
+    },
+    {
+      "id": "design",
+      "name": {
+        "en": "Design Systems & Product Engineering",
+        "pt-BR": "Design Systems e Engenharia de Produto"
+      },
+      "description": {
+        "en": "Reusable interfaces and collaboration with product teams.",
+        "pt-BR": "Interfaces reutilizáveis e colaboração com equipes de produto."
+      },
+      "items": [
+        "design-systems",
+        "design-tokens",
+        "product-thinking",
+        "agile-development"
+      ]
+    }
+  ],
+  "featured": [
+    "html5",
+    "css3",
+    "javascript",
+    "typescript",
+    "react",
+    "next-js",
+    "vue-js",
+    "angular",
+    "node-js"
+  ]
+}

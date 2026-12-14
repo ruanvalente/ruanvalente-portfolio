@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type React from "react";
+import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 
 import { ContactSection } from "@/components/shared/contact-section";
 import { CtaSection } from "@/components/shared/cta-section";
@@ -26,15 +27,24 @@ describe("skills section", () => {
     "identifies the AI skills as study in %s",
     (lang, description) => {
       const { container } = render(
-        <SkillsSection t={createTranslator(lang)} />
+        <SkillsSection
+          t={createTranslator(lang)}
+          lang={lang}
+          catalog={technologyCatalogFixture()}
+        />
       );
       expect(screen.getByText(description)).toBeInTheDocument();
-      expect(container.querySelectorAll("article")).toHaveLength(8);
+      expect(container.querySelectorAll("article")).toHaveLength(1);
     }
   );
 
   it("renders the title in two segments with the serif accent on the last word", () => {
-    const { container } = render(<SkillsSection t={createTranslator("en")} />);
+    const { container } = render(
+      <SkillsSection
+        t={createTranslator("en")}
+        catalog={technologyCatalogFixture()}
+      />
+    );
     const heading = screen.getByRole("heading", {
       name: "Skills for product teams",
     });
@@ -51,7 +61,12 @@ describe("skills section", () => {
   });
 
   it("renders every skill as a pill and no icon inside the cards", () => {
-    const { container } = render(<SkillsSection t={createTranslator("en")} />);
+    const { container } = render(
+      <SkillsSection
+        t={createTranslator("en")}
+        catalog={technologyCatalogFixture()}
+      />
+    );
     expect(container.querySelectorAll("article svg")).toHaveLength(0);
     expect(screen.getByText("Web Accessibility")).toBeInTheDocument();
     expect(screen.getByText("AI Agents")).toBeInTheDocument();

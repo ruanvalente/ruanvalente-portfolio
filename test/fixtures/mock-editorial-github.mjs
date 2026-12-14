@@ -254,11 +254,13 @@ export function mockEditorialGitHub(agent) {
     const { base_tree, tree } = JSON.parse(body);
     if (base_tree !== baseTree) return [422];
     const [content, photo] = tree;
-    const experienceOnly =
-      content?.path === "content/experiences.json" && tree.length === 1;
+    const contentOnly =
+      ["content/experiences.json", "content/technologies.json"].includes(
+        content?.path
+      ) && tree.length === 1;
     const noOtherProfileFiles =
       content?.path === "content/profile.json" && tree.length <= 2;
-    if (!experienceOnly && !noOtherProfileFiles) return [422];
+    if (!contentOnly && !noOtherProfileFiles) return [422];
     if (
       photo &&
       (!/^public\/portfolio-profile-[a-f0-9]{32}\.webp$/.test(photo.path) ||
@@ -282,7 +284,7 @@ export function mockEditorialGitHub(agent) {
   intercept("POST", `${prefix}/git/refs`, ({ body }) => {
     const { ref, sha } = JSON.parse(body);
     if (
-      !/^refs\/heads\/editorial\/(?:experiences|profile)-[a-f0-9]{64}$/.test(
+      !/^refs\/heads\/editorial\/(?:experiences|profile|technologies)-[a-f0-9]{64}$/.test(
         ref
       )
     )

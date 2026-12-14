@@ -15,6 +15,7 @@ import {
   ADMIN_EXPERIENCES_PATH,
   ADMIN_PROFILE_PATH,
   ADMIN_PUBLICATIONS_PATH,
+  ADMIN_TECHNOLOGIES_PATH,
 } from "@/lib/admin/config";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,6 @@ const activeLink = "bg-primary/12 text-primary";
 
 const upcomingContent = [
   { label: "Projetos", Icon: Layers },
-  { label: "Tecnologias", Icon: CodeXml },
   { label: "Textos e contato", Icon: FileText },
   { label: "SEO e currículos", Icon: Globe },
 ];
@@ -41,6 +41,12 @@ const implemented = [
     label: "Perfil e foto",
     Icon: ImageIcon,
     href: ADMIN_PROFILE_PATH,
+  },
+  {
+    section: "technologies",
+    label: "Tecnologias",
+    Icon: CodeXml,
+    href: ADMIN_TECHNOLOGIES_PATH,
   },
 ] as const;
 

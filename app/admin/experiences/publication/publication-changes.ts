@@ -1,3 +1,4 @@
+import { readTechnologyName } from "@/lib/published-technologies";
 import type { Language } from "@/types";
 
 import { formatExperiencePeriod } from "@/lib/experience-period";
@@ -28,7 +29,9 @@ function entryFields(entry?: ExperienceEntry) {
   return [
     entry?.company,
     entry && formatExperiencePeriod(entry.period, "pt-BR"),
-    entry?.technologies.join("\n"),
+    entry?.technologies
+      .map((ref) => readTechnologyName(ref, "pt-BR"))
+      .join("\n"),
     entry?.previousRole &&
       formatExperiencePeriod(entry.previousRole.period, "pt-BR"),
   ];

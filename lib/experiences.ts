@@ -1,4 +1,5 @@
 import content from "@/content/experiences.json";
+import { readTechnologyName } from "@/lib/published-technologies";
 import type { Language } from "@/types";
 
 import {
@@ -179,7 +180,7 @@ export function readExperiences(lang: Language, entries = experiences) {
       id,
       company,
       period: formatExperiencePeriod(period, lang),
-      technologies,
+      technologies: technologies.map((ref) => readTechnologyName(ref, lang)),
       ...translations[lang],
       isCurrent: period.end === null,
       previousRole: previousRole && {

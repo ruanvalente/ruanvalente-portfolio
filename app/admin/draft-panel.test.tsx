@@ -11,6 +11,13 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { publishedExperienceDraft } from "@/lib/experiences";
 import { DraftPanel } from "./draft-panel";
 
+vi.mock("@/lib/published-technologies", async (original) => ({
+  ...(await original<typeof import("@/lib/published-technologies")>()),
+  readPublishedTechnologies: (
+    await import("@/test/fixtures/technology-catalog")
+  ).technologyCatalogFixture,
+}));
+
 const content = publishedExperienceDraft();
 const saved = {
   revision: "test-revision",
@@ -290,7 +297,8 @@ it("creates a bilingual draft, validates its period, changes visibility and reor
   fireEvent.click(screen.getByRole("radio", { name: "EN Pendente" }));
   change("Cargo (EN)", "Frontend QA EN");
   change("Descrição (EN)", "Draft test");
-  change("Tecnologias", " React\n\n TypeScript ");
+  change("Tecnologias", "react");
+  change("Tecnologias", "typescript");
   fireEvent.click(
     screen.getByLabelText("Ocultar esta experiência na próxima publicação")
   );
@@ -318,7 +326,7 @@ it("creates a bilingual draft, validates its period, changes visibility and reor
       "pt-BR": { title: "Frontend QA", description: "Teste de rascunho" },
       en: { title: "Frontend QA EN", description: "Draft test" },
     },
-    technologies: ["React", "TypeScript"],
+    technologies: ["react", "typescript"],
     hidden: true,
   });
 });

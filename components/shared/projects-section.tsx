@@ -1,3 +1,5 @@
+import { readTechnologyName } from "@/lib/published-technologies";
+import type { Language } from "@/types";
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -6,7 +8,13 @@ import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
 import { ProjectFilter } from "./project-filter";
 import type { Translator } from "@/lib/i18n";
 
-export function ProjectsSection({ t }: { t: Translator }) {
+export function ProjectsSection({
+  t,
+  lang = "en",
+}: {
+  t: Translator;
+  lang?: Language;
+}) {
   return (
     <section id="projects" className="section scroll-mt-16 py-20 lg:py-24">
       <div className="wrap">
@@ -46,7 +54,7 @@ export function ProjectsSection({ t }: { t: Translator }) {
                             variant="outline"
                             className="rounded-full border-border/80 text-on-surface-variant"
                           >
-                            {tag}
+                            {readTechnologyName(tag, lang)}
                           </Badge>
                         </li>
                       ))}

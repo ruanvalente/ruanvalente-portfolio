@@ -1,3 +1,4 @@
+import publishedCatalog from "../../content/technologies.json";
 import { expect, test } from "@playwright/test";
 
 import { adminQaOrigin } from "../fixtures/admin";
@@ -47,13 +48,27 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
     .getByLabel("Descrição (PT-BR)", { exact: true })
     .fill("Descrição fictícia para validar a edição bilíngue.");
   const tech = page.getByLabel("Tecnologias", { exact: true });
-  await tech.fill("React\n\n TypeScript ");
+  const activeTechnologies = publishedCatalog.items.filter(
+    ({ archived }) => !archived
+  );
+  const selectedTechnologies = activeTechnologies.slice(0, 2);
+  const names = selectedTechnologies.map((item) =>
+    "ptBr" in item ? item.ptBr : item.name
+  );
+  for (const item of selectedTechnologies) await tech.selectOption(item.id);
   await expect(
     page.getByText("Tradução pendente. Ainda não está pronta para publicar.")
   ).toBeVisible();
   await save.click();
   await expect(status).toHaveText("Rascunho salvo");
-  await expect(tech).toHaveValue("React\nTypeScript");
+  for (const name of names) {
+    await expect(
+      page.getByRole("button", {
+        name: `Remover ${name} desta lista`,
+        exact: true,
+      })
+    ).toBeVisible();
+  }
   await page.screenshot({
     path: info.outputPath("editor-pt-br-desktop.png"),
     fullPage: true,
@@ -122,7 +137,14 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
   await expect(page.getByLabel("Mês final", { exact: true })).toHaveValue(
     "2026-04"
   );
-  await expect(tech).toHaveValue("React\nTypeScript");
+  for (const name of names) {
+    await expect(
+      page.getByRole("button", {
+        name: `Remover ${name} desta lista`,
+        exact: true,
+      })
+    ).toBeVisible();
+  }
   await expect(visibilityCheckbox).toBeChecked();
   await page.getByRole("radio", { name: "EN Completa" }).check();
   await expect(page.getByLabel("Cargo (EN)", { exact: true })).toHaveValue(
@@ -133,16 +155,32 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
   const english = page.getByRole("radio", { name: "EN Completa" });
   await english.focus();
   for (let step = 0; step < 3; step++) await page.keyboard.press("Tab");
-  await expect(tech).toBeFocused();
-  await expect(tech).toBeInViewport({ ratio: 1 });
-  for (let step = 0; step < 3; step++) await page.keyboard.press("Tab");
-  await expect(save).toBeFocused();
+  if (activeTechnologies.length > selectedTechnologies.length) {
+    await expect(tech).toBeFocused();
+    await expect(tech).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Tab");
+  } else {
+    await expect(tech).toBeDisabled();
+  }
+
+  if (selectedTechnologies.length) {
+    const firstAction =
+      selectedTechnologies.length > 1
+        ? `Descer ${names[0]}`
+        : `Remover ${names[0]} desta lista`;
+    await expect(
+      page.getByRole("button", { name: firstAction, exact: true })
+    ).toBeFocused();
+  } else {
+    await expect(visibilityCheckbox).toBeFocused();
+  }
+  await save.focus();
   await expect(save).toBeInViewport({ ratio: 1 });
   const fits = await page
     .getByRole("region", { name: "Editar experiência" })
     .evaluate((element) => {
       const controls = Array.from(
-        element.querySelectorAll("input, textarea, button")
+        element.querySelectorAll("input, textarea, select, button")
       );
       return (
         controls.every(
