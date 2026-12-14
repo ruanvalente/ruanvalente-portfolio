@@ -15,6 +15,7 @@ import { checkedSeoImage } from "./media";
 
 export type SeoStore = NonNullable<ReturnType<typeof draftConfig>>;
 export type ImageChange = { language: Language; image: SeoImage | null };
+type SeoRecord = SeoSnapshot & { defaultImages: Language[] };
 type SeoChange = Pick<SeoSnapshot, "baseSha" | "revision"> & {
   content: SeoContent;
   media: ImageChange | null;
@@ -47,12 +48,22 @@ async function stored({ token }: SeoStore) {
   const input = (await readDraftJson(
     blob.stream,
     maxRecord
-  )) as Partial<SeoSnapshot> | null;
+  )) as Partial<SeoRecord> | null;
   const version = seoVersion(input?.baseSha, input?.revision);
   if (!version?.revision) throw new Error("Invalid SEO revision");
   const content = parseSeoContent(input?.content, true);
   const images = checkedImages(content, input?.images ?? {});
-  return { snapshot: { ...version, content, images }, etag: blob.blob.etag };
+  const defaults = Array.isArray(input?.defaultImages)
+    ? input.defaultImages
+    : [];
+  const defaultImages = seoLanguages.filter(
+    (lang) => defaults.includes(lang) && content[lang].image === null
+  );
+  return {
+    snapshot: { ...version, content, images },
+    defaultImages,
+    etag: blob.blob.etag,
+  };
 }
 
 function fallback(baseSha: string): SeoSnapshot {
@@ -63,21 +74,33 @@ export async function readSeoDraft(config: SeoStore) {
   return (await stored(config))?.snapshot ?? fallback(config.baseSha);
 }
 
-function nextSnapshot(before: SeoSnapshot, change: SeoChange, baseSha: string) {
+function nextSnapshot(
+  before: SeoSnapshot,
+  change: SeoChange,
+  baseSha: string,
+  defaultImages: Set<Language>
+) {
   const content = parseSeoContent(change.content, true);
   const images = { ...before.images };
+  const deployed =
+    before.baseSha === baseSha ? before.content : readPublishedSeo();
+
+  if (change.media) {
+    const { language, image } = change.media;
+    if (image) {
+      images[language] = image;
+      defaultImages.delete(language);
+    } else {
+      delete images[language];
+      defaultImages.add(language);
+    }
+  }
+
+  // The form can request a reset or upload, but never choose a stored image path.
   for (const language of seoLanguages) {
-    // Image paths in the form are deliberately ignored: only stored or normalized assets are accepted.
-    const replacing = change.media?.language === language;
-    const selected = replacing ? change.media?.image : images[language];
-    if (selected) images[language] = selected;
-    else delete images[language];
-    content[language].image = replacing
-      ? (selected?.path ?? null)
-      : (selected?.path ??
-        (before.baseSha === baseSha
-          ? before.content[language].image
-          : readPublishedSeo()[language].image));
+    content[language].image = defaultImages.has(language)
+      ? null
+      : (images[language]?.path ?? deployed[language].image);
   }
   return { revision: crypto.randomUUID(), baseSha, content, images };
 }
@@ -91,10 +114,12 @@ export async function saveSeoDraft(config: SeoStore, change: SeoChange) {
     (change.baseSha !== before.baseSha && !change.rebase)
   )
     return null;
-  const snapshot = nextSnapshot(before, change, config.baseSha);
+  const defaultImages = new Set(current?.defaultImages);
+  const snapshot = nextSnapshot(before, change, config.baseSha, defaultImages);
+  const record: SeoRecord = { ...snapshot, defaultImages: [...defaultImages] };
 
   try {
-    await put(path, JSON.stringify(snapshot), {
+    await put(path, JSON.stringify(record), {
       token: config.token,
       access: "private",
       contentType: "application/json",

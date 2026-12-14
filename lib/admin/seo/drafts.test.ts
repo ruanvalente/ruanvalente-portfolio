@@ -2,6 +2,7 @@
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import source from "@/content/seo.json";
+import * as seo from "@/lib/published-seo";
 import { seoImageSize } from "@/lib/seo-content";
 
 import { readSeoDraft, reviewSeoDraft, saveSeoDraft } from "./drafts";
@@ -117,6 +118,62 @@ describe("SEO revision storage and publication", () => {
     ).metadata();
     expect(metadata).toMatchObject({ ...seoImageSize, format: "webp" });
     expect(metadata.exif).toBeUndefined();
+  });
+
+  it("preserves an explicit default image after rebasing onto a new deployment", async () => {
+    const image = (letter: string) => `/portfolio-og-${letter.repeat(32)}.webp`;
+    const custom = {
+      en: { ...source.en, image: image("a"), alt: "Illustration" },
+      "pt-BR": { ...source["pt-BR"], image: image("b"), alt: "Ilustração" },
+    };
+    const nextConfig = { ...config, baseSha: "b".repeat(40) };
+    const read = vi.spyOn(seo, "readPublishedSeo").mockReturnValue(custom);
+    try {
+      const saved = await saveSeoDraft(config, {
+        ...edit,
+        content: custom,
+        media: { language: "en", image: null },
+      });
+      expect(saved?.content.en.image).toBeNull();
+      const previousRecord = JSON.parse(blob.put.mock.lastCall![1]);
+      const deployed = {
+        en: custom.en,
+        "pt-BR": { ...custom["pt-BR"], image: image("c") },
+      };
+      read.mockReturnValue(deployed);
+      const change = {
+        ...edit,
+        baseSha: nextConfig.baseSha,
+        revision: saved!.revision,
+        content: { ...deployed, en: { ...deployed.en, image: image("f") } },
+      };
+      blob.get.mockResolvedValueOnce(stored(previousRecord));
+      expect(await saveSeoDraft(nextConfig, change)).toBeNull();
+      blob.get.mockResolvedValueOnce(stored(previousRecord));
+      const rebased = await saveSeoDraft(nextConfig, {
+        ...change,
+        rebase: true,
+      });
+      expect(rebased?.content.en.image).toBeNull();
+      expect(rebased?.content["pt-BR"].image).toBe(image("c"));
+      expect(reviewSeoDraft(rebased!)).toEqual({
+        content: { ...deployed, en: { ...deployed.en, image: null } },
+        images: [],
+      });
+      const rebasedRecord = JSON.parse(blob.put.mock.lastCall![1]);
+      blob.get.mockResolvedValueOnce(stored(rebasedRecord));
+      const upload = await normalizeSeoImage(await sample());
+      const updated = await saveSeoDraft(nextConfig, {
+        ...change,
+        revision: rebased!.revision,
+        media: { language: "en", image: upload },
+      });
+      expect(updated?.content.en.image).toBe(upload.path);
+      expect(reviewSeoDraft(updated!)?.images).toEqual([upload]);
+      expect(JSON.parse(blob.put.mock.lastCall![1]).defaultImages).toEqual([]);
+    } finally {
+      read.mockRestore();
+    }
   });
 
   it("checks revision, deployed base and ETag even after explicit rebase", async () => {
