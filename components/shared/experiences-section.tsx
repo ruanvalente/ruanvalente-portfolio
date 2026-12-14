@@ -3,17 +3,22 @@ import type { Translator } from "@/lib/i18n";
 import type { Language } from "@/types";
 
 import { ExperienceCard } from "./experience-card";
+import { ExperienceEntrance } from "./experience-entrance";
 import styles from "./experiences-section.module.css";
 import { SectionHeader, SectionTitle } from "./section-header";
+
+const timelineId = "experience-timeline";
 
 export function ExperiencesSection({
   lang,
   t,
   items = readExperiences(lang),
+  revealOnScroll = false,
 }: {
   lang: Language;
   t: Translator;
   items?: ReturnType<typeof readExperiences>;
+  revealOnScroll?: boolean;
 }) {
   return (
     <section
@@ -32,7 +37,12 @@ export function ExperiencesSection({
             />
           }
         />
-        <ol role="list" data-ui="career-path" className={styles.timeline}>
+        <ol
+          id={timelineId}
+          role="list"
+          data-ui="career-path"
+          className={styles.timeline}
+        >
           {items.map((item) => (
             <li
               key={item.id}
@@ -53,6 +63,7 @@ export function ExperiencesSection({
             </li>
           ))}
         </ol>
+        {revealOnScroll && <ExperienceEntrance timelineId={timelineId} />}
       </div>
     </section>
   );

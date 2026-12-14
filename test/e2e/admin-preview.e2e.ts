@@ -85,7 +85,10 @@ test("uses real portfolio cards for both languages, widths and themes without ch
   await signInAdminFixture(context);
   await saveFixture(page.request);
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({
+    colorScheme: "light",
+    reducedMotion: "no-preference",
+  });
   await openWorkspace(page);
   const editor = page.getByRole("region", { name: "Editar experiência" });
   const preview = page.getByRole("region", { name: "Prévia", exact: true });
@@ -100,6 +103,10 @@ test("uses real portfolio cards for both languages, widths and themes without ch
   const section = frame.locator("#experience");
   const firstEntry = section.locator("[data-ui=career-path] > li").first();
   await expect(section.getByRole("heading", { name: ptTitle })).toBeVisible();
+  const firstCard = firstEntry.locator(":scope > .card");
+  await firstCard.scrollIntoViewIfNeeded();
+  await expect(firstCard).toHaveCSS("animation-name", "none");
+  await expect(section.locator("[data-experience-entered]")).toHaveCount(0);
   await expect(frame.getByText(hiddenCompany)).toHaveCount(0);
   await expect(frame.getByText("Textos pendentes neste idioma")).toHaveCount(0);
   await expect(firstEntry).toHaveCSS(
