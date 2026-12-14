@@ -148,7 +148,25 @@ test("replaces each resume privately and publishes only the explicitly approved 
     content: "html { font-size: 200% !important; }",
   });
   const checkbox = pt.getByRole("checkbox", { name: /Conferi o PDF em PT-BR/ });
-  await checkbox.focus();
+  const discard = pt.getByRole("button", {
+    name: "Descartar rascunho (PT-BR)",
+  });
+  await privatePt.focus();
+  await page.keyboard.press("Tab");
+  await expect(discard).toBeFocused();
+  expect(
+    await discard.evaluate((button) => {
+      const range = document.createRange();
+      const text = button.firstChild;
+      if (!text) return false;
+      range.setStart(text, 0);
+      range.setEnd(text, "Descartar".length);
+      return (
+        range.getClientRects().length === 1 && button.matches(":focus-visible")
+      );
+    })
+  ).toBe(true);
+  await expect(pt.getByText("Nenhum PDF selecionado")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320
   );

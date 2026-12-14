@@ -115,12 +115,15 @@ export function ResumeEditor({
         <input
           ref={picker}
           id={`resume-file-${locale}`}
-          className="block min-h-11 w-full min-w-0 text-sm"
+          className="block min-h-11 w-full min-w-0 text-[0px] file:mr-0 file:min-h-11 file:max-w-full file:text-[0.8125rem] file:underline sm:file:text-sm"
           type="file"
           accept=".pdf,application/pdf"
           disabled={busy}
           onChange={(event) => setFile(event.target.files?.[0] ?? null)}
         />
+        <p className="text-sm text-muted-foreground">
+          {file?.name ?? "Nenhum PDF selecionado"}
+        </p>
         <Button
           type="submit"
           className="h-auto min-h-11 max-w-full whitespace-normal"
@@ -149,7 +152,7 @@ export function ResumeEditor({
           <Button
             type="button"
             variant="outline"
-            className="block h-auto min-h-11 max-w-full whitespace-normal"
+            className="block h-auto min-h-11 max-w-full px-2 whitespace-normal wrap-normal sm:px-4"
             disabled={busy}
             onClick={() => void update(null)}
           >
