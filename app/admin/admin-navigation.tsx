@@ -2,6 +2,7 @@ import type { MouseEventHandler } from "react";
 import {
   BriefcaseBusiness,
   ChevronRight,
+  CircleHelp,
   CodeXml,
   FileText,
   GitPullRequest,
@@ -13,6 +14,7 @@ import Link from "next/link";
 
 import {
   ADMIN_EXPERIENCES_PATH,
+  ADMIN_HELP_PATH,
   ADMIN_PROFILE_PATH,
   ADMIN_PUBLICATIONS_PATH,
   ADMIN_TECHNOLOGIES_PATH,
@@ -50,8 +52,19 @@ const implemented = [
   },
 ] as const;
 
+const editorialFlow = [
+  {
+    section: "publications",
+    label: "Publicações",
+    Icon: GitPullRequest,
+    href: ADMIN_PUBLICATIONS_PATH,
+  },
+  { section: "help", label: "Ajuda", Icon: CircleHelp, href: ADMIN_HELP_PATH },
+] as const;
+
 export type AdminSection =
-  (typeof implemented)[number]["section"] | "publications";
+  | (typeof implemented)[number]["section"]
+  | (typeof editorialFlow)[number]["section"];
 
 export function AdminNavigation({
   onSelectCurrent,
@@ -107,28 +120,30 @@ export function AdminNavigation({
         <p className="px-2 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
           Fluxo
         </p>
-        <ul>
-          <li>
-            <Link
-              href={ADMIN_PUBLICATIONS_PATH}
-              prefetch={false}
-              aria-current={section === "publications" ? "page" : undefined}
-              onClick={section === "publications" ? onSelectCurrent : undefined}
-              className={cn(navLink, section === "publications" && activeLink)}
-            >
-              <GitPullRequest
-                aria-hidden="true"
-                className="size-[16px] shrink-0"
-              />
-              <span className="min-w-0 wrap-anywhere">Publicações</span>
-              {section === "publications" ? (
-                <ChevronRight
-                  aria-hidden="true"
-                  className="ml-auto size-4 shrink-0"
-                />
-              ) : null}
-            </Link>
-          </li>
+        <ul className="space-y-1">
+          {editorialFlow.map(({ section: item, label, Icon, href }) => {
+            const active = item === section;
+            return (
+              <li key={item}>
+                <Link
+                  href={href}
+                  prefetch={false}
+                  aria-current={active ? "page" : undefined}
+                  onClick={active ? onSelectCurrent : undefined}
+                  className={cn(navLink, active && activeLink)}
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  <span className="min-w-0 wrap-anywhere">{label}</span>
+                  {active ? (
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="ml-auto size-4 shrink-0"
+                    />
+                  ) : null}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </nav>

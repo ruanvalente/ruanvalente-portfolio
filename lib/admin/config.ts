@@ -1,4 +1,5 @@
 export const ADMIN_PATH = "/admin";
+export const ADMIN_HELP_PATH = `${ADMIN_PATH}/ajuda`;
 export const ADMIN_EXPERIENCES_PATH = `${ADMIN_PATH}/experiencias`;
 export const ADMIN_PROFILE_PATH = `${ADMIN_PATH}/perfil`;
 export const ADMIN_TECHNOLOGIES_PATH = `${ADMIN_PATH}/tecnologias`;

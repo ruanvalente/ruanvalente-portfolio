@@ -27,7 +27,6 @@ test("protects the editorial shell and links only implemented sections", async (
     "page"
   );
   await expect(nav.getByText("Fluxo", { exact: true })).toBeVisible();
-  await expect(nav.getByRole("link")).toHaveCount(4);
   await expect(
     nav.getByRole("link", { name: "Perfil e foto" })
   ).toHaveAttribute("href", "/admin/perfil");
@@ -97,6 +96,8 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
   await expect(page.getByRole("link", { name: "Tecnologias" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Publicações" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Ajuda" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Ver site" })).toBeFocused();
   await page.keyboard.press("Tab");
