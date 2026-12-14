@@ -258,6 +258,7 @@ export function mockEditorialGitHub(agent) {
       [
         "content/experiences.json",
         "content/technologies.json",
+        "content/copy.json",
         "content/projects.json",
       ].includes(content?.path) && tree.length === 1;
     const noOtherProfileFiles =
@@ -286,7 +287,7 @@ export function mockEditorialGitHub(agent) {
   intercept("POST", `${prefix}/git/refs`, ({ body }) => {
     const { ref, sha } = JSON.parse(body);
     if (
-      !/^refs\/heads\/editorial\/(?:experiences|profile|technologies|projects)-[a-f0-9]{64}$/.test(
+      !/^refs\/heads\/editorial\/(?:copy|experiences|profile|technologies|projects)-[a-f0-9]{64}$/.test(
         ref
       )
     )

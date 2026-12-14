@@ -3,7 +3,8 @@ import Image from "next/image";
 import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 
 import { buttonVariants } from "@/components/ui/button";
-import { INSTAGRAM_URL, SITE_AUTHOR, SITE_URL } from "@/lib/site";
+import publishedCopy from "@/content/copy.json";
+import { SITE_AUTHOR, SITE_URL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
 import type { ProfileCopy } from "@/lib/profile-content";
 
@@ -15,25 +16,25 @@ const SOCIAL_LINKS: {
 }[] = [
   {
     label: "GitHub",
-    href: "https://github.com/ruanvalente",
+    href: publishedCopy.contact.github,
     icon: FaGithub,
     external: true,
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ruan-valente",
+    href: publishedCopy.contact.linkedin,
     icon: FaLinkedinIn,
     external: true,
   },
   {
     label: "hero.social.email",
-    href: "mailto:contato.ruanvalente@gmail.com",
+    href: `mailto:${publishedCopy.contact.email}`,
     icon: Mail,
     external: false,
   },
   {
     label: "Instagram",
-    href: INSTAGRAM_URL,
+    href: publishedCopy.contact.instagram,
     icon: FaInstagram,
     external: true,
   },

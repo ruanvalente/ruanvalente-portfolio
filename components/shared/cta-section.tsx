@@ -6,14 +6,22 @@ import { CopyEmailButton } from "./copy-email-button";
 import { SITE_EMAIL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
 
-export function CtaSection({ t }: { t: Translator }) {
+export function CtaSection({
+  t,
+  email = SITE_EMAIL,
+  preview = false,
+}: {
+  t: Translator;
+  email?: string;
+  preview?: boolean;
+}) {
   return (
     <section
       id="cta"
       className="section relative scroll-mt-16 overflow-hidden py-20 lg:py-24"
     >
       <div className="cta-pattern tri-pattern" aria-hidden="true" />
-      <div className="wrap text-center">
+      <div className="wrap text-center wrap-anywhere">
         <h2 className="text-headline-lg-mobile font-semibold md:text-headline-lg md:font-bold">
           <span className="block">{t("cta.titleSans")}</span>{" "}
           <span className="block font-serif font-medium italic">
@@ -25,7 +33,7 @@ export function CtaSection({ t }: { t: Translator }) {
         </p>
         <div className="mx-auto mt-space-lg flex max-w-md flex-col items-center gap-space-sm">
           <a
-            href="#about"
+            href={preview ? undefined : "#about"}
             className={buttonVariants({
               variant: "default",
               size: "lg",
@@ -38,11 +46,13 @@ export function CtaSection({ t }: { t: Translator }) {
             <CopyEmailButton
               size="lg"
               labelKey="cta.copy"
+              email={email}
+              disabled={preview}
               className="bg-card"
             />
           </span>
           <a
-            href={`mailto:${SITE_EMAIL}`}
+            href={preview ? undefined : `mailto:${email}`}
             className={cn(
               buttonVariants({
                 variant: "outline",
@@ -51,7 +61,7 @@ export function CtaSection({ t }: { t: Translator }) {
               })
             )}
           >
-            {SITE_EMAIL}
+            {email}
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>

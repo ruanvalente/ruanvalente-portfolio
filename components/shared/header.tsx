@@ -13,16 +13,8 @@ import { useLanguage } from "@/context/language-context";
 import { DownloadCloudIcon, Menu, X } from "lucide-react";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { navigationLinks } from "@/lib/copy-navigation";
 import { getResumePath } from "@/lib/getResume";
-
-const NAV_MENU = [
-  { key: "nav.showcase", href: "#showcase" },
-  { key: "nav.projects", href: "#projects" },
-  { key: "nav.about", href: "#about" },
-  { key: "nav.experience", href: "#experience" },
-  { key: "nav.skills", href: "#skills" },
-  { key: "nav.contact", href: "#contact" },
-] as const;
 
 function NavList({
   onNavigate,
@@ -41,7 +33,7 @@ function NavList({
           : "flex items-center gap-4 xl:gap-5"
       }
     >
-      {NAV_MENU.map(({ key, href }) => (
+      {navigationLinks.map(({ key, href }) => (
         <li key={key}>
           <a
             href={href}
@@ -49,7 +41,7 @@ function NavList({
             className={
               mobile
                 ? "flex min-h-11 items-center rounded-sm text-lg text-foreground/90 transition-colors hover:text-primary"
-                : "flex min-h-11 items-center whitespace-nowrap rounded-sm text-sm text-foreground/90 transition-colors hover:text-primary"
+                : "flex min-h-11 items-center max-w-24 rounded-sm text-sm wrap-anywhere text-foreground/90 transition-colors hover:text-primary"
             }
           >
             {t(key)}

@@ -1,4 +1,7 @@
+import copyData from "../../content/copy.json";
 import { expect, test, type Page } from "@playwright/test";
+
+const copyLabels = copyData.strings;
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.route("**/*", async (route) => {
@@ -20,17 +23,19 @@ test.describe("contact without JavaScript", () => {
 
     const contact = page.locator("#contact");
     const emailLink = contact.getByRole("link", {
-      name: /^email contato\.ruanvalente@gmail\.com$/i,
+      name: `${copyLabels.en["contact.email"]} ${copyData.contact.email}`,
     });
 
     await expect(emailLink).toBeVisible();
     await expect(emailLink).toHaveAttribute(
       "href",
-      "mailto:contato.ruanvalente@gmail.com"
+      `mailto:${copyData.contact.email}`
     );
     await expect(contact.getByRole("textbox")).toHaveCount(0);
     await expect(
-      contact.getByRole("button", { name: "Open email app" })
+      contact.getByRole("button", {
+        name: copyLabels["en"]["contact.form.openMail"],
+      })
     ).toHaveCount(0);
   });
 });
@@ -51,17 +56,20 @@ test("announces a failed copy and makes the address selectable", async ({
   await page.goto("/#contact");
   const contact = page.locator("#contact");
   await contact
-    .getByRole("button", { name: "Copy email", exact: true })
+    .getByRole("button", {
+      name: copyLabels["en"]["contact.copy"],
+      exact: true,
+    })
     .click();
 
   await expect(contact.getByRole("status")).toHaveText(
-    "Could not copy the email. Copy the address manually."
+    copyLabels["en"]["contact.copyError"]
   );
   const address = contact.getByRole("textbox", {
-    name: "Email address to copy manually",
+    name: copyLabels["en"]["contact.copyAddress"],
   });
 
-  await expect(address).toHaveValue("contato.ruanvalente@gmail.com");
+  await expect(address).toHaveValue(copyData.contact.email);
   await address.focus();
   expect(
     await address.evaluate(
@@ -80,11 +88,13 @@ test.describe("navigation in a short window", () => {
     page,
   }) => {
     await page.goto("/");
-    const openMenu = page.getByRole("button", { name: "Open menu" });
-    const navigation = page.getByRole("navigation", {
-      name: "Mobile navigation",
+    const openMenu = page.getByRole("button", {
+      name: copyLabels["en"]["nav.menu"],
     });
-    const contact = navigation.getByRole("link", { name: "Contact" });
+    const navigation = page.getByRole("navigation", {
+      name: copyLabels["en"]["nav.mobile"],
+    });
+    const contact = navigation.locator('a[href="#contact"]');
 
     await openMenu.press("Enter");
     await expect(navigation).toBeVisible();
@@ -133,7 +143,11 @@ test("keeps the theme and uses the correct resume after switching languages", as
   await page.goto("/");
   const root = page.locator("html");
   await expect(root).toHaveAttribute("lang", "en");
-  await expectResume(page, "Resume", "ruanvalente-resume-en.pdf");
+  await expectResume(
+    page,
+    copyLabels.en["nav.resume"],
+    "ruanvalente-resume-en.pdf"
+  );
 
   await page.getByRole("button", { name: "Choose theme" }).click();
   await page.getByRole("menuitemradio", { name: "Dark" }).click();
@@ -148,5 +162,9 @@ test("keeps the theme and uses the correct resume after switching languages", as
   await expect(page).toHaveURL("/pt-br");
   await expect(root).toHaveAttribute("lang", "pt-BR");
   await expect(root).toHaveAttribute("data-theme", "dark");
-  await expectResume(page, "Currículo", "ruanvalente-resume.pdf");
+  await expectResume(
+    page,
+    copyLabels["pt-BR"]["nav.resume"],
+    "ruanvalente-resume.pdf"
+  );
 });

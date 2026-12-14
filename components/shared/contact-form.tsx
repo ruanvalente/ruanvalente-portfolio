@@ -6,12 +6,17 @@ import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { SITE_EMAIL } from "@/lib/site";
 
-export function buildMailto(name: string, email: string, message: string) {
+export function buildMailto(
+  name: string,
+  email: string,
+  message: string,
+  recipient = SITE_EMAIL
+) {
   const subject = encodeURIComponent(`Portfolio — ${name}`);
   const body = encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\n\n${message}`
   );
-  return `mailto:${SITE_EMAIL}?subject=${subject}&body=${body}`;
+  return `mailto:${recipient}?subject=${subject}&body=${body}`;
 }
 
 const FIELD_CLASS =
@@ -21,7 +26,10 @@ const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function ContactForm() {
+export function ContactForm({
+  recipient = SITE_EMAIL,
+  preview = false,
+}: { recipient?: string; preview?: boolean } = {}) {
   const ready = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
@@ -36,7 +44,8 @@ export function ContactForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    window.location.assign(buildMailto(name, email, message));
+    if (!preview)
+      window.location.assign(buildMailto(name, email, message, recipient));
   }
 
   return (
@@ -97,6 +106,7 @@ export function ContactForm() {
       <div>
         <button
           type="submit"
+          disabled={preview}
           className={buttonVariants({ variant: "default", size: "lg" })}
         >
           {t("contact.form.openMail")}

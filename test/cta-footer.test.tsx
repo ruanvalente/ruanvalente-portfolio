@@ -1,3 +1,4 @@
+import copyData from "@/content/copy.json";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type React from "react";
@@ -9,6 +10,8 @@ import { SITE_EMAIL } from "@/lib/site";
 import { createTranslator } from "@/lib/i18n";
 import type { Language } from "@/types";
 
+const copyLabels = copyData.strings;
+
 function renderWithLanguage(ui: React.ReactElement, lang: Language = "en") {
   return render(
     <LanguageProvider initialLanguage={lang}>{ui}</LanguageProvider>
@@ -16,37 +19,32 @@ function renderWithLanguage(ui: React.ReactElement, lang: Language = "en") {
 }
 
 describe("CtaSection", () => {
-  it("renders the prototype title in en", () => {
+  it("renders the published title in en", () => {
     renderWithLanguage(<CtaSection t={createTranslator("en")} />);
     expect(
       screen.getByRole("heading", {
-        name: "Have a software project in mind?",
+        name: `${copyLabels.en["cta.titleSans"]} ${copyLabels.en["cta.titleSerif"]}`,
       })
     ).toBeInTheDocument();
   });
 
-  it("renders the prototype title in pt-BR", () => {
+  it("renders the published title in pt-BR", () => {
     renderWithLanguage(<CtaSection t={createTranslator("pt-BR")} />, "pt-BR");
     expect(
       screen.getByRole("heading", {
-        name: "Tem um projeto de software em mente?",
+        name: `${copyLabels["pt-BR"]["cta.titleSans"]} ${copyLabels["pt-BR"]["cta.titleSerif"]}`,
       })
     ).toBeInTheDocument();
   });
 
-  it("renders the prototype subtitle and the three actions in a column", () => {
+  it("renders the published subtitle and the three actions in a column", () => {
     renderWithLanguage(<CtaSection t={createTranslator("en")} />);
+    expect(screen.getByText(copyLabels.en["cta.subtitle"])).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "Based in Belém, Brazil. Open to collaborating on web and mobile applications, cloud solutions, and AI-powered products."
-      )
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "More about me" })).toHaveAttribute(
-      "href",
-      "#about"
-    );
+      screen.getByRole("link", { name: copyLabels["en"]["cta.about"] })
+    ).toHaveAttribute("href", "#about");
     expect(
-      screen.getByRole("button", { name: "Copy my email" })
+      screen.getByRole("button", { name: copyLabels["en"]["cta.copy"] })
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: SITE_EMAIL })).toHaveAttribute(
       "href",
@@ -61,6 +59,12 @@ describe("Footer", () => {
     expect(container.querySelector("footer p")).toHaveTextContent(
       "Ruan Valente"
     );
-    expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        (content, element) =>
+          element?.tagName === "P" &&
+          content.endsWith(copyLabels.en["footer.rights"])
+      )
+    ).toBeInTheDocument();
   });
 });
