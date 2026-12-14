@@ -1,3 +1,4 @@
+import { PortfolioOpening } from "@/components/shared/portfolio-opening/portfolio-opening";
 import { HeroSection } from "@/components/shared/hero-section";
 import { MarqueeSection } from "@/components/shared/marquee-section";
 import { ShowcaseSection } from "@/components/shared/showcase-section";
@@ -20,8 +21,9 @@ export function PortfolioHome({ lang }: { lang: Language }) {
 
   return (
     <main id="main" className="bg-background text-foreground">
-      <div data-home-hero>
+      <div className="relative" data-home-hero>
         <HeroSection t={t} copy={copy} portrait={portrait} />
+        <PortfolioOpening key={lang} lang={lang} />
       </div>
       <SectionReveal>
         <MarqueeSection t={t} lang={lang} />

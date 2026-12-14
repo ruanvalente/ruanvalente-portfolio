@@ -86,7 +86,7 @@ export function HeroSection({
             >
               {t("hero.hello")}
             </p>
-            <h1 className="wrap-anywhere">
+            <h1 tabIndex={-1} className="wrap-anywhere">
               <span className={`block text-foreground ${styles.name}`}>
                 {SITE_AUTHOR}
               </span>
