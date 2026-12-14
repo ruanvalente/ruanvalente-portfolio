@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import next from "next";
 
 export const BUDGET_BYTES = 250_000;
+export const HOME_ROUTES = ["/", "/pt-br"];
 
 const TAGS =
   /<script\b((?:[^>"']|"[^"]*"|'[^']*')*)>[\s\S]*?<\/script\s*>|<link\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
@@ -45,7 +46,8 @@ export function homeScriptUrls(html, home) {
     url.hash = "";
     urls.add(url.href);
   }
-  if (urls.size === 0) throw new Error("No initial scripts found on /");
+  if (urls.size === 0)
+    throw new Error(`No initial scripts found on ${home.pathname}`);
   return [...urls].map((url) => new URL(url));
 }
 
@@ -95,10 +97,61 @@ export async function checkHomeJs(home, maxBytes = BUDGET_BYTES) {
   const bytes = sizes.reduce((sum, size) => sum + size, 0);
   if (bytes > maxBytes) {
     throw new Error(
-      `Initial Home JS: ${bytes} bytes, over the ${maxBytes}-byte budget`
+      `Initial Home JS (${home.pathname}): ${bytes} bytes, over the ${maxBytes}-byte budget`
     );
   }
   return { bytes, scripts: scripts.length };
+}
+
+export async function checkHomeRoutes(origin, maxBytes = BUDGET_BYTES) {
+  return Promise.all(
+    HOME_ROUTES.map(async (route) => ({
+      route,
+      ...(await checkHomeJs(new URL(route, origin), maxBytes)),
+    }))
+  );
+}
+
+export function splitRequests(initialUrls, resources, themeEffectMs) {
+  const initial = new Set(initialUrls);
+  const groups = {
+    initial: [],
+    runtimeBeforeThemeEffect: [],
+    runtimeAfterThemeEffect: [],
+  };
+  for (const request of resources) {
+    const url = new URL(request.url);
+    url.hash = "";
+    const entry = { ...request, url: url.href };
+    if (initial.has(url.href)) {
+      groups.initial.push(entry);
+      continue;
+    }
+    const group =
+      request.startTime < themeEffectMs
+        ? groups.runtimeBeforeThemeEffect
+        : groups.runtimeAfterThemeEffect;
+    group.push(entry);
+  }
+  return groups;
+}
+
+export function layoutShiftScore(entries) {
+  let largest = 0;
+  let total = 0;
+  let start = -Infinity;
+  let previous = -Infinity;
+  for (const { startTime, value, hadRecentInput } of entries) {
+    if (hadRecentInput) continue;
+    if (startTime - previous >= 1000 || startTime - start >= 5000) {
+      start = startTime;
+      total = 0;
+    }
+    total += value;
+    largest = Math.max(largest, total);
+    previous = startTime;
+  }
+  return largest;
 }
 
 async function main() {
@@ -109,11 +162,12 @@ async function main() {
     await app.prepare();
     server.listen(0, hostname);
     await once(server, "listening");
-    const home = new URL(`http://${hostname}:${server.address().port}/`);
-    const result = await checkHomeJs(home);
-    console.log(
-      `Initial Home JS: ${result.bytes} bytes across ${result.scripts} scripts (budget: ${BUDGET_BYTES} bytes)`
-    );
+    const origin = `http://${hostname}:${server.address().port}`;
+    for (const { route, bytes, scripts } of await checkHomeRoutes(origin)) {
+      console.log(
+        `Initial Home JS (${route}): ${bytes} bytes across ${scripts} scripts (budget: ${BUDGET_BYTES} bytes)`
+      );
+    }
   } finally {
     if (server.listening) await new Promise((resolve) => server.close(resolve));
     await app.close();
