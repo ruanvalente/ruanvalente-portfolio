@@ -10,6 +10,7 @@ import {
 import {
   createExperiencePull,
   createProjectPull,
+  createResumePull,
   PublicationConflict,
   reviewedContent,
 } from "./content-pr";
@@ -74,6 +75,7 @@ function fakeGitHub() {
       : null
   );
   const post = vi.fn(async (path: string, data: Record<string, unknown>) => {
+    if (path === "/git/blobs") return { sha: "e".repeat(40) };
     if (path === "/git/trees") return { sha: nextTree };
     if (path === "/git/commits") return { sha: commitSha };
     if (path === "/git/refs") {
@@ -130,6 +132,33 @@ describe("reviewed experience projection", () => {
 });
 
 describe("editorial GitHub writes", () => {
+  it.each([
+    ["pt-BR", "public/ruanvalente-resume.pdf"],
+    ["en", "public/ruanvalente-resume-en.pdf"],
+  ] as const)(
+    "changes exactly the %s PDF using its fixed path",
+    async (locale, path) => {
+      const gh = fakeGitHub();
+      const base64 = Buffer.from("synthetic document").toString("base64");
+      await expect(
+        createResumePull(gh.client, version, { locale, base64 }, vi.fn())
+      ).resolves.toMatchObject({ status: "opened", draft: true });
+      expect(gh.writes("/git/blobs")).toEqual([
+        ["/git/blobs", { content: base64, encoding: "base64" }],
+      ]);
+      expect(gh.writes("/git/trees")).toEqual([
+        [
+          "/git/trees",
+          {
+            base_tree: baseTree,
+            tree: [{ path, mode: "100644", type: "blob", sha: "e".repeat(40) }],
+          },
+        ],
+      ]);
+      expect(gh.state.branch).toMatch(/^editorial\/resumes-[a-f0-9]{64}$/);
+    }
+  );
+
   it("creates one content-only commit and a draft PR from the exact reviewed base", async () => {
     const gh = fakeGitHub();
     expect(

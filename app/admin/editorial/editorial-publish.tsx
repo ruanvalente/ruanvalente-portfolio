@@ -10,7 +10,25 @@ import { TECHNOLOGY_PUBLISH_ENDPOINT } from "@/lib/admin/technologies/contract";
 import { SEO_PUBLISH_ENDPOINT } from "@/lib/admin/seo/contract";
 import { isGitHubNumber } from "@/lib/admin/publish/review-contract";
 
+import {
+  resumePublishEndpoint,
+  type ResumeLocale,
+} from "@/lib/admin/resumes/contract";
+
+function resumeSettings(locale: ResumeLocale) {
+  const label = locale === "en" ? "EN" : "PT-BR";
+  return {
+    endpoint: resumePublishEndpoint(locale),
+    noChanges: "Não há um novo currículo para publicar.",
+    invalid: "Confira o PDF salvo e selecione um arquivo PDF válido.",
+    confirmation: `Conferi o PDF em ${label} e confirmo que ele pode ser publicado no GitHub.`,
+    cannotPublish: "Salve e confira o PDF atualizado antes de criar o PR.",
+  };
+}
+
 const sections = {
+  "resume-en": resumeSettings("en"),
+  "resume-pt-BR": resumeSettings("pt-BR"),
   copy: {
     endpoint: COPY_PUBLISH_ENDPOINT,
     noChanges: "A revisão salva é igual aos textos publicados.",
