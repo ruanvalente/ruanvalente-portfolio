@@ -8,6 +8,11 @@ import { SITE_AUTHOR, SITE_URL } from "@/lib/site";
 import type { Translator } from "@/lib/i18n";
 import type { ProfileCopy } from "@/lib/profile-content";
 
+import styles from "./hero-section.module.css";
+
+const actionClass =
+  "h-auto min-h-12 max-w-full py-2 text-center whitespace-normal wrap-anywhere max-[680px]:flex-1";
+
 const SOCIAL_LINKS: {
   label: string;
   href: string;
@@ -71,89 +76,37 @@ export function HeroSection({
   ];
 
   return (
-    <section
-      id="hero"
-      data-enter="true"
-      className="hero flex min-h-[100svh] flex-col pb-16 pt-32"
-    >
+    <section id="hero" className="pb-12 pt-24 sm:pb-16 sm:pt-32">
       <div className="wrap">
-        <div className="hero-text flex flex-col justify-center gap-space-lg">
-          <div className="grid grid-cols-1 items-start gap-space-md wide:grid-cols-[1.15fr_0.85fr] md:gap-6 max-md:flex max-md:flex-col max-md:gap-0">
-            <div className="max-md:contents">
-              <p className="inline-flex w-fit items-center gap-space-sm rounded-full border border-border/80 px-3 py-1 text-label-sm text-foreground max-md:order-1">
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full bg-clay"
-                />
-                {t("hero.status")}
-              </p>
-              <p className="text-label-md text-muted-foreground max-md:order-2">
-                {t("hero.hello")}
-              </p>
-              <h1 className="mt-space-sm text-display max-md:order-3">
-                <span className="block text-foreground">{SITE_AUTHOR}</span>
-                <span className="block font-serif italic text-primary">
-                  {copy.role}
-                </span>
-              </h1>
-              <p className="mt-space-sm hidden text-label-md text-primary md:block">
-                {copy.subtitle}
-              </p>
-              <p className="mt-space-md max-w-2xl text-body-md text-muted-foreground sm:hidden md:text-body-lg max-md:order-5">
-                {copy.mobileIntroduction}
-              </p>
-              <p className="mt-space-md hidden max-w-2xl text-body-md text-muted-foreground sm:block md:text-body-lg max-md:order-5">
-                {copy.introduction}
-              </p>
-
-              <div
-                data-enter-follow
-                className="mt-space-md flex flex-wrap gap-space-sm max-md:order-6 max-md:w-full"
+        <div className={styles.opening}>
+          <div className={styles.copy}>
+            <p className="mb-3 text-label-md text-muted-foreground">
+              {t("hero.hello")}
+            </p>
+            <h1 className="wrap-anywhere">
+              <span className={`block text-foreground ${styles.name}`}>
+                {SITE_AUTHOR}
+              </span>
+              <span
+                className={`block font-serif italic text-primary ${styles.role}`}
               >
-                <a
-                  href="#projects"
-                  className={buttonVariants({
-                    variant: "default",
-                    size: "lg",
-                    className: "max-[680px]:flex-1",
-                  })}
-                >
-                  {t("hero.cta.projects")}
-                </a>
-                <a
-                  href="#contact"
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                    className: "max-[680px]:flex-1",
-                  })}
-                >
-                  {t("hero.cta.contact")}
-                </a>
-              </div>
+                {copy.role}
+              </span>
+            </h1>
+            <p className="mt-space-sm hidden text-label-md text-primary md:block">
+              {copy.subtitle}
+            </p>
+            <p className="mt-space-md text-body-md text-muted-foreground sm:hidden">
+              {copy.mobileIntroduction}
+            </p>
+            <p className="mt-space-md hidden max-w-prose text-body-lg text-muted-foreground sm:block">
+              {copy.introduction}
+            </p>
+          </div>
 
-              <ul className="mt-space-md hidden flex-wrap items-center gap-x-space-md gap-y-space-sm sm:flex max-md:order-7">
-                {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      aria-label={t(label)}
-                      {...(external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="inline-flex min-h-11 items-center gap-space-sm text-label-md text-muted-foreground transition-colors hover:text-primary"
-                    >
-                      <Icon size={18} aria-hidden={true} />
-                      {t(label)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <figure
-              data-ui="portrait"
-              className="relative mx-auto aspect-[4/4.4] w-full max-w-[300px] overflow-hidden rounded-full border border-border/80 bg-surface-container max-md:order-4 max-md:mt-space-md max-md:max-w-[300px]"
+          <figure data-ui="portrait" className={styles.portrait}>
+            <div
+              className={`${styles.picture} relative aspect-square overflow-hidden rounded-full border border-border/80 bg-surface-container`}
             >
               <Image
                 src={portrait}
@@ -162,24 +115,74 @@ export function HeroSection({
                 className="object-cover object-[center_22%]"
                 priority
                 quality={80}
-                sizes="(max-width: 348px) calc(100vw - 3rem), 300px"
+                sizes="(min-width: 64rem) 320px, (min-width: 48rem) 34vw, (min-width: 23rem) min(38vw, 192px), 160px"
               />
-            </figure>
-          </div>
-
-          <dl className="hidden grid-cols-1 gap-space-md border-t border-border/60 pt-space-md sm:grid sm:grid-cols-3">
-            {metrics.map((metric) => (
-              <div key={metric.label} className="flex flex-col">
-                <dt className="order-2 text-label-sm text-muted-foreground">
-                  {metric.label}
-                </dt>
-                <dd className="order-1 whitespace-pre-line text-body-md font-bold leading-snug text-foreground">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+            </div>
+            <figcaption
+              className={`${styles.badge} flex items-center gap-1.5 rounded-full border border-border/80 bg-surface px-2 py-1 text-center text-label-sm text-foreground wrap-anywhere sm:px-3`}
+            >
+              <span
+                aria-hidden="true"
+                className="size-2 shrink-0 rounded-full bg-clay"
+              />
+              {t("hero.status")}
+            </figcaption>
+          </figure>
         </div>
+
+        <div className="mt-7 flex flex-wrap gap-space-sm">
+          <a
+            href="#projects"
+            className={buttonVariants({
+              variant: "default",
+              size: "lg",
+              className: actionClass,
+            })}
+          >
+            {t("hero.cta.projects")}
+          </a>
+          <a
+            href="#contact"
+            className={buttonVariants({
+              variant: "outline",
+              size: "lg",
+              className: actionClass,
+            })}
+          >
+            {t("hero.cta.contact")}
+          </a>
+        </div>
+
+        <ul className="mt-space-md hidden flex-wrap items-center gap-x-space-md gap-y-space-sm sm:flex">
+          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+            <li key={label}>
+              <a
+                href={href}
+                aria-label={t(label)}
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="inline-flex min-h-11 items-center gap-space-sm text-label-md text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Icon size={18} aria-hidden={true} />
+                {t(label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <dl className="mt-8 hidden grid-cols-3 gap-space-md border-t border-border/60 pt-space-md sm:grid">
+          {metrics.map((metric) => (
+            <div key={metric.label} className="flex flex-col">
+              <dt className="order-2 text-label-sm text-muted-foreground">
+                {metric.label}
+              </dt>
+              <dd className="order-1 whitespace-pre-line text-body-md font-bold leading-snug text-foreground">
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

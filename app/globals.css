@@ -80,10 +80,7 @@
   --m-in: 150ms;
   --m-out: 120ms;
   --m-press: 90ms;
-  --m-enter: 700ms;
-  --m-enter-lead: 520ms;
   --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="system"] {
@@ -212,44 +209,6 @@ html {
   border-radius: 2px;
 }
 
-@keyframes hero-line-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hero-follow-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-[data-enter="true"] .hero-text h1,
-[data-enter="true"] .hero-text > div > div > p:first-child {
-  animation: hero-line-in var(--m-enter) var(--m-ease-enter) both;
-}
-
-[data-enter="true"] .hero-text p:not(:first-child),
-[data-enter="true"] .hero-text [data-enter-follow],
-[data-enter="true"] .hero-text ul,
-[data-enter="true"] .hero-text dl {
-  animation: hero-follow-in var(--m-enter-lead) var(--m-ease-enter) both;
-}
-
-[data-enter="true"] [data-ui="portrait"] {
-  animation: hero-follow-in 900ms var(--m-ease-enter) both;
-}
-
 .tri-pattern {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M8 6 L16 11 L8 16 Z' fill='%23ffffff' fill-opacity='0.55'/%3E%3C/svg%3E");
   background-size: 22px 22px;
@@ -375,11 +334,5 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  [data-enter="true"] *,
-  [data-enter="true"] *::before,
-  [data-enter="true"] *::after {
-    animation: none !important;
   }
 }

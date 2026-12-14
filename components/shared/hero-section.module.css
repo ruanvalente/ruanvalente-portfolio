@@ -1,0 +1,129 @@
+.opening {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+}
+
+.copy {
+  display: flow-root;
+  min-inline-size: 0;
+}
+
+.name {
+  font-size: clamp(1.75rem, 7.25vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.role {
+  margin-block-start: 0.3em;
+  font-size: clamp(1.125rem, 4.6vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.portrait {
+  position: relative;
+  inline-size: min(10rem, 74%);
+  margin-inline: auto;
+}
+
+.badge {
+  position: absolute;
+  inset-block-end: -0.65rem;
+  inset-inline-start: 50%;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 16px hsl(25 25% 8% / 0.14);
+}
+
+@media (width < 23rem) {
+  .portrait {
+    inline-size: min(100%, 14rem);
+  }
+
+  .picture {
+    inline-size: min(10rem, 74%);
+    margin-inline: auto;
+  }
+
+  .badge {
+    position: relative;
+    inset: auto;
+    display: block;
+    inline-size: fit-content;
+    margin: -0.6rem auto 0;
+    transform: none;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+
+  .badge > span {
+    display: none;
+  }
+}
+
+@media (width >= 23rem) and (width < 48rem) {
+  .opening {
+    --portrait-size: min(38vw, 12rem);
+  }
+
+  /* The float reserves the picture and badge; the HTML text stays in reading order. */
+  .copy::before {
+    float: right;
+    inline-size: var(--portrait-size);
+    block-size: calc(var(--portrait-size) + 1.25rem);
+    margin-inline-start: 0.7rem;
+    margin-block-end: 0.75rem;
+    shape-outside: polygon(
+      36% 0,
+      100% 0,
+      100% 100%,
+      2% 100%,
+      2% 78%,
+      6% 68%,
+      0 50%,
+      4% 30%,
+      14% 13%
+    );
+    shape-margin: 0.55rem;
+    content: "";
+  }
+
+  .badge {
+    inset-block-end: -0.8rem;
+    padding-inline: 0.35rem;
+    font-size: 0.71875rem;
+    letter-spacing: normal;
+    line-height: 1.2;
+  }
+
+  .portrait {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: var(--portrait-size);
+  }
+}
+
+@media (width >= 48rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+
+  .name {
+    font-size: clamp(2.75rem, 6.5vw, 6rem);
+  }
+
+  .role {
+    font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+  }
+
+  .portrait {
+    inline-size: min(100%, 20rem);
+    margin-inline-end: 0;
+  }
+}
