@@ -9,7 +9,11 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer id="footer" className="border-t border-border/60 bg-card">
+    <footer
+      id="footer"
+      data-scroll-reveal
+      className="border-t border-border/60 bg-card"
+    >
       <div className="wrap">
         <p className="whitespace-nowrap pt-space-xl text-center text-[clamp(2.7rem,10.6vw,9.2rem)] leading-[0.98] tracking-[-0.03em] text-foreground">
           <span className="font-serif font-medium italic">Ruan</span>{" "}
