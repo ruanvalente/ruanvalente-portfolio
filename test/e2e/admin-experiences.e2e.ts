@@ -48,11 +48,14 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
     .getByLabel("Descrição (PT-BR)", { exact: true })
     .fill("Descrição fictícia para validar a edição bilíngue.");
   const tech = page.getByLabel("Tecnologias", { exact: true });
-  const active = publishedCatalog.items
-    .filter(({ archived }) => !archived)
-    .slice(0, 2);
-  const names = active.map((item) => ("ptBr" in item ? item.ptBr : item.name));
-  for (const item of active) await tech.selectOption(item.id);
+  const activeTechnologies = publishedCatalog.items.filter(
+    ({ archived }) => !archived
+  );
+  const selectedTechnologies = activeTechnologies.slice(0, 2);
+  const names = selectedTechnologies.map((item) =>
+    "ptBr" in item ? item.ptBr : item.name
+  );
+  for (const item of selectedTechnologies) await tech.selectOption(item.id);
   await expect(
     page.getByText("Tradução pendente. Ainda não está pronta para publicar.")
   ).toBeVisible();
@@ -152,19 +155,23 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
   const english = page.getByRole("radio", { name: "EN Completa" });
   await english.focus();
   for (let step = 0; step < 3; step++) await page.keyboard.press("Tab");
-  if (active.length) {
+  if (activeTechnologies.length > selectedTechnologies.length) {
     await expect(tech).toBeFocused();
     await expect(tech).toBeInViewport({ ratio: 1 });
     await page.keyboard.press("Tab");
+  } else {
+    await expect(tech).toBeDisabled();
+  }
+
+  if (selectedTechnologies.length) {
     const firstAction =
-      active.length > 1
+      selectedTechnologies.length > 1
         ? `Descer ${names[0]}`
         : `Remover ${names[0]} desta lista`;
     await expect(
       page.getByRole("button", { name: firstAction, exact: true })
     ).toBeFocused();
   } else {
-    await expect(tech).toBeDisabled();
     await expect(visibilityCheckbox).toBeFocused();
   }
   await save.focus();
