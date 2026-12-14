@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { readTechnologyName } from "@/lib/published-technologies";
 import type { Language } from "@/types";
 import { displayedProjects, type ProjectCatalog } from "@/lib/project-catalog";
@@ -10,10 +12,12 @@ export function ShowcaseSection({
   t,
   lang = "en",
   catalog = readPublishedProjects(),
+  showCopperArtwork = false,
 }: {
   t: Translator;
   lang?: Language;
   catalog?: ProjectCatalog;
+  showCopperArtwork?: boolean;
 }) {
   const { featured } = displayedProjects(catalog);
   return (
@@ -35,6 +39,21 @@ export function ShowcaseSection({
           {featured.map((item) => (
             <ShowcaseCard
               key={item.id}
+              decoration={
+                showCopperArtwork && item.id === "vero-preco" ? (
+                  <div className="flex justify-center border-t border-border/80 p-2">
+                    <Image
+                      src="/showcase-copper.svg"
+                      alt=""
+                      width={180}
+                      height={168}
+                      loading="lazy"
+                      unoptimized
+                      className="h-28 w-auto max-w-full object-contain sm:h-36"
+                    />
+                  </div>
+                ) : null
+              }
               item={{
                 id: item.id,
                 domain: item.domain,

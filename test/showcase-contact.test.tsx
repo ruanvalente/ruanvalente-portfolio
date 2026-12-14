@@ -44,6 +44,34 @@ afterEach(() => {
 const catalog = projectCatalogFixture();
 
 describe("ShowcaseSection", () => {
+  it("does not show the decorative artwork by default in shared previews", () => {
+    const { container } = renderWithLanguage(
+      <ShowcaseSection t={t} catalog={catalog} />
+    );
+
+    expect(
+      container.querySelector('img[src="/showcase-copper.svg"]')
+    ).not.toBeInTheDocument();
+  });
+
+  it("adds only one lazy, decorative artwork to the Ver-o-Preço card", () => {
+    const { container } = renderWithLanguage(
+      <ShowcaseSection t={t} catalog={catalog} showCopperArtwork />
+    );
+
+    const artwork = container.querySelectorAll(
+      'img[src="/showcase-copper.svg"]'
+    );
+    expect(artwork).toHaveLength(1);
+    expect(artwork[0].closest("article")).toHaveAttribute(
+      "id",
+      "showcase-vero-preco"
+    );
+    expect(artwork[0]).toHaveAttribute("alt", "");
+    expect(artwork[0]).toHaveAttribute("loading", "lazy");
+    expect(screen.getByText("Search the marketplace")).toBeInTheDocument();
+  });
+
   it("renders the Ninho card without an external link", () => {
     const { container } = renderWithLanguage(
       <ShowcaseSection t={t} catalog={catalog} />

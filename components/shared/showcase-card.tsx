@@ -1,13 +1,20 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { ShowcaseMock } from "./showcase-mocks";
 import type { ShowcaseModel } from "@/lib/project-catalog";
 import { useLanguage } from "@/context/language-context";
 
-export function ShowcaseCard({ item }: { item: ShowcaseModel }) {
+export function ShowcaseCard({
+  item,
+  decoration,
+}: {
+  item: ShowcaseModel;
+  decoration?: ReactNode;
+}) {
   const { t } = useLanguage();
   return (
     <article
@@ -69,6 +76,7 @@ export function ShowcaseCard({ item }: { item: ShowcaseModel }) {
         >
           <ShowcaseMock mock={item.mock} />
         </div>
+        {decoration}
       </div>
     </article>
   );

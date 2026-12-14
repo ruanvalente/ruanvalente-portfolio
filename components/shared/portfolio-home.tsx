@@ -24,7 +24,7 @@ export function PortfolioHome({ lang }: { lang: Language }) {
         <MarqueeSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
-        <ShowcaseSection t={t} lang={lang} />
+        <ShowcaseSection t={t} lang={lang} showCopperArtwork />
       </SectionReveal>
       <SectionReveal>
         <ProjectsSection t={t} lang={lang} />
