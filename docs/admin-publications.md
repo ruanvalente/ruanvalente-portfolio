@@ -65,3 +65,7 @@ promoção na Vercel.
 Isso não apaga commits, não força `main`, não altera o rascunho privado e não
 usa rollback direto na Vercel. Se houver um rascunho aberto, concilie-o com
 a nova base antes de publicar.
+
+Para a avaliação de publicação em um clique, veja
+[ADR 0008](adr/0008-publicacao-editorial.md). O merge continua manual e a
+publicação em produção não passa a depender da CI pós-merge com esta avaliação.
