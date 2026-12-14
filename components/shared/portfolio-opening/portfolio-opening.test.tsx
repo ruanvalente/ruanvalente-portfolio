@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
@@ -66,8 +67,12 @@ it("shows the dark ribbon only while the first-paint gate is open and removes th
     expect.stringMatching(/^https:/)
   );
 
+  act(() => skip.focus());
   fireEvent.click(skip);
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  await waitFor(() =>
+    expect(screen.getByRole("heading", { name: "Home" })).toHaveFocus()
+  );
   expect(container.querySelector("[data-home-hero]")).toHaveAttribute(
     "data-opening-revealed"
   );
@@ -180,5 +185,42 @@ it("keeps the same source focused through the deadline when the visitor is readi
   expect(screen.getByText("Tim Berners-Lee")).toBeInTheDocument();
   expect(dismiss).not.toHaveBeenCalled();
   fireEvent.keyDown(document, { key: "Escape" });
+  expect(dismiss).toHaveBeenCalledWith(true);
+});
+
+it("releases the opening on scroll without taking focus from the visitor", async () => {
+  renderOpening();
+  await screen.findByRole("button", { name: "Pular abertura" });
+  vi.spyOn(window, "scrollY", "get").mockReturnValue(160);
+  fireEvent.scroll(window);
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(screen.getByRole("heading", { name: "Home" })).not.toHaveFocus();
+});
+
+it("does not mount the opening after the first-paint marker expires during loading", async () => {
+  const { container } = renderOpening();
+  container
+    .querySelector("[data-home-hero]")
+    ?.removeAttribute("data-opening-boot");
+  await act(async () => {
+    await vi.dynamicImportSettled();
+  });
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
+});
+
+it("keeps the opening available when the visitor touches the quote to read it", () => {
+  vi.useFakeTimers();
+  const dismiss = vi.fn();
+  const { container } = render(
+    <ThemeProvider initialTheme="light">
+      <OpeningPanel lang="en" quoteIndex={0} onDismiss={dismiss} />
+    </ThemeProvider>
+  );
+  fireEvent.pointerDown(container.querySelector("blockquote")!);
+  fireEvent.ended(container.querySelector("video")!);
+  act(() => vi.advanceTimersByTime(5000));
+  expect(dismiss).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Skip opening" }));
   expect(dismiss).toHaveBeenCalledWith(true);
 });
