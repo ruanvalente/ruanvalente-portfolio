@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { readPublishedTechnologies } from "@/lib/published-technologies";
+import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 import { TechnologyCatalogError } from "@/lib/technology-catalog";
 import {
   parseTechnologyWrite,
@@ -11,6 +11,11 @@ import {
 } from "./drafts";
 
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/published-technologies", async () => ({
+  readPublishedTechnologies: (
+    await import("@/test/fixtures/technology-catalog")
+  ).technologyCatalogFixture,
+}));
 
 const { get, put, PreconditionError } = vi.hoisted(() => ({
   get: vi.fn(),
@@ -24,7 +29,7 @@ vi.mock("@vercel/blob", () => ({
 }));
 
 const config = { token: "local-fixture", baseSha: "a".repeat(40) };
-const catalog = () => structuredClone(readPublishedTechnologies());
+const catalog = () => technologyCatalogFixture();
 const uuid = "35e5844d-5552-49d5-b8ea-0080e4c5ff9b";
 const input = () => ({
   ...config,

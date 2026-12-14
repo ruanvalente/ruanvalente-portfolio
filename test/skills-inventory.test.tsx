@@ -1,55 +1,59 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { SkillsSection } from "@/components/shared/skills-section";
 import { catalogIndex, technologyName } from "@/lib/technology-catalog";
 import { readPublishedTechnologies } from "@/lib/published-technologies";
 import { createTranslator } from "@/lib/i18n";
-
-const EXPECTED_STACK = [
-  "HTML5",
-  "CSS3",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Vue.js",
-  "Angular",
-  "Node.js",
-];
-
-const catalog = readPublishedTechnologies();
-const index = catalogIndex(catalog.items);
+import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 
 describe("skills inventory", () => {
-  it("uses unique domains and skills", () => {
-    expect(new Set(catalog.categories.map(({ id }) => id)).size).toBe(8);
-    const items = catalog.categories.flatMap((category) => category.items);
-    expect(new Set(items).size).toBe(items.length);
-  });
-
-  it("keeps the 9-item daily stack", () => {
-    expect(catalog.featured.map((id) => index.get(id)?.name)).toEqual(
-      EXPECTED_STACK
-    );
-  });
-
   it.each(["en", "pt-BR"] as const)(
-    "renders every skill item in %s",
+    "follows published categories and their items in %s",
     (lang) => {
-      const t = createTranslator(lang);
-      render(<SkillsSection t={t} lang={lang} />);
-
-      for (const category of catalog.categories) {
-        for (const item of category.items) {
-          expect(
-            screen.getAllByText(technologyName(index.get(item)!, lang)).length
-          ).toBeGreaterThanOrEqual(1);
-        }
-      }
-      for (const name of EXPECTED_STACK) {
-        expect(screen.getAllByText(name).length).toBeGreaterThanOrEqual(1);
+      const catalog = readPublishedTechnologies();
+      const index = catalogIndex(catalog.items);
+      render(<SkillsSection t={createTranslator(lang)} lang={lang} />);
+      const cards = screen.queryAllByRole("article");
+      expect(cards).toHaveLength(catalog.categories.length);
+      for (const [position, category] of catalog.categories.entries()) {
+        const card = within(cards[position]);
+        expect(
+          card.getByRole("heading", { name: category.name[lang] })
+        ).toBeVisible();
+        expect(
+          card.queryAllByRole("listitem").map((item) => item.textContent)
+        ).toEqual(
+          category.items.map((id) => technologyName(index.get(id)!, lang))
+        );
       }
     }
   );
+
+  it("honors a newly created category, localized label, and icon-free features", () => {
+    const catalog = technologyCatalogFixture();
+    catalog.categories.unshift({
+      id: "qa",
+      name: { en: "New group", "pt-BR": "Novo grupo" },
+      description: { en: "Summary", "pt-BR": "Resumo" },
+      items: ["accessibility"],
+    });
+    catalog.featured = ["agile", "react"];
+    const { container } = render(
+      <SkillsSection
+        t={createTranslator("pt-BR")}
+        lang="pt-BR"
+        catalog={catalog}
+      />
+    );
+    expect(
+      within(screen.getAllByRole("article")[0]).getByText("Acessibilidade Web")
+    ).toBeVisible();
+    expect(
+      container.querySelectorAll("[data-ui='skills-matrix'] article").length
+    ).toBe(2);
+    expect(screen.getByRole("heading", { name: "Novo grupo" })).toBeVisible();
+    expect(screen.getAllByText("Desenvolvimento Ágil")).toHaveLength(2);
+    expect(container.querySelectorAll("svg[aria-hidden=true]")).toHaveLength(1);
+  });
 });

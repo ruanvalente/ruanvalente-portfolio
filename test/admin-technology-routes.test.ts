@@ -131,7 +131,7 @@ describe("technology editorial routes", () => {
 
   it("publishes only a changed confirmed snapshot", async () => {
     const changed = draft();
-    changed.catalog.featured.reverse();
+    changed.catalog.items[0].name = "Nome de QA alterado";
     mock.confirm.mockResolvedValue(changed);
     const response = await POST(
       request({ baseSha, revision, confirmed: true }, "POST")

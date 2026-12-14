@@ -2,24 +2,45 @@ import { render, screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import { MarqueeSection } from "@/components/shared/marquee-section";
-import { TECHNOLOGY_ICONS } from "@/lib/technology-catalog";
+import { readPublishedTechnologies } from "@/lib/published-technologies";
+import { catalogIndex, technologyName } from "@/lib/technology-catalog";
 import { createTranslator } from "@/lib/i18n";
+import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 
 it.each([
   ["en", "Technologies I work with"],
   ["pt-BR", "Tecnologias com as quais trabalho"],
-] as const)(
-  "exposes a single complete technology list in %s",
-  (language, label) => {
-    render(<MarqueeSection t={createTranslator(language)} />);
+] as const)("renders the published feature order in %s", (language, label) => {
+  const source = readPublishedTechnologies();
+  const index = catalogIndex(source.items);
+  render(<MarqueeSection t={createTranslator(language)} lang={language} />);
+  const section = screen.getByRole("region", { name: label });
+  const list = within(section).getByRole("list");
+  const names = within(list)
+    .queryAllByRole("listitem")
+    .map((item) => item.textContent);
+  expect(names).toEqual(
+    source.featured.map((id) => technologyName(index.get(id)!, language))
+  );
+});
 
-    const section = screen.getByRole("region", { name: label });
-    const list = within(section).getByRole("list");
-    const items = within(list).getAllByRole("listitem");
-
-    expect(items.map((item) => item.textContent)).toEqual(TECHNOLOGY_ICONS);
-    expect(section.querySelectorAll("li")).toHaveLength(
-      TECHNOLOGY_ICONS.length
-    );
-  }
-);
+it("renders a reordered subset, including a new item with no icon", () => {
+  const catalog = technologyCatalogFixture();
+  catalog.items.push({
+    id: "custom",
+    name: "Ferramenta sintética",
+    icon: null,
+    archived: false,
+  });
+  catalog.featured = ["custom", "typescript"];
+  render(
+    <MarqueeSection
+      t={createTranslator("pt-BR")}
+      lang="pt-BR"
+      catalog={catalog}
+    />
+  );
+  expect(
+    screen.getAllByRole("listitem").map((item) => item.textContent)
+  ).toEqual(["Ferramenta sintética", "TypeScript"]);
+});

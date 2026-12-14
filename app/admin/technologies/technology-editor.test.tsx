@@ -7,14 +7,14 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
-import { readPublishedTechnologies } from "@/lib/published-technologies";
+import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 import { TechnologyEditor } from "./technology-editor";
 
 const baseSha = "a".repeat(40);
 const active = () => ({
   baseSha,
   revision: null,
-  catalog: structuredClone(readPublishedTechnologies()),
+  catalog: technologyCatalogFixture(),
 });
 const input = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label, { exact: true }), {

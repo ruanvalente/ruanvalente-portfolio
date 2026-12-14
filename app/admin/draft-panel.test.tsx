@@ -11,6 +11,13 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { publishedExperienceDraft } from "@/lib/experiences";
 import { DraftPanel } from "./draft-panel";
 
+vi.mock("@/lib/published-technologies", async (original) => ({
+  ...(await original<typeof import("@/lib/published-technologies")>()),
+  readPublishedTechnologies: (
+    await import("@/test/fixtures/technology-catalog")
+  ).technologyCatalogFixture,
+}));
+
 const content = publishedExperienceDraft();
 const saved = {
   revision: "test-revision",

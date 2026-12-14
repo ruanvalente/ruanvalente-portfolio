@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import published from "../../content/technologies.json";
 
 import { adminQaOrigin } from "../fixtures/admin";
 import { signInAdminFixture } from "../fixtures/admin-session";
@@ -50,14 +51,28 @@ test("edits and orders catalog content privately and publishes only the exact re
   await page
     .getByLabel("Descrição da categoria (EN)")
     .fill("Synthetic content to verify the preview.");
-  await page.getByRole("button", { name: "Subir Categoria de QA" }).click();
+  if (published.categories.length)
+    await page.getByRole("button", { name: "Subir Categoria de QA" }).click();
   await page.getByLabel("Adicionar tecnologia").selectOption(id);
   await page.getByRole("button", { name: "Faixa de destaques" }).click();
+  const initialFeatured =
+    published.featured.length === 24
+      ? published.featured.slice(0, -1)
+      : published.featured;
+  if (published.featured.length === 24) {
+    await page
+      .locator("form ol > li")
+      .last()
+      .getByRole("button", { name: /^Remover / })
+      .click();
+  }
   await page.getByLabel("Adicionar tecnologia").selectOption(id);
   const move = page.getByRole("button", { name: `Subir ${technology}` });
-  await move.focus();
-  await page.keyboard.press("Enter");
-  await expect(move).toBeFocused();
+  if (initialFeatured.length) {
+    await move.focus();
+    await page.keyboard.press("Enter");
+    await expect(move).toBeFocused();
+  }
 
   await page.setViewportSize({ width: 320, height: 640 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
@@ -73,8 +88,16 @@ test("edits and orders catalog content privately and publishes only the exact re
   );
   await page.getByRole("button", { name: "Salvar rascunho" }).click();
   const snapshot = await (await save).json();
-  expect(snapshot.catalog.featured.slice(-2)).toEqual([id, "node-js"]);
-  expect(snapshot.catalog.categories.at(-2)?.name.en).toBe("QA Category");
+  expect(snapshot.catalog.featured).toEqual(
+    initialFeatured.length
+      ? [...initialFeatured.slice(0, -1), id, initialFeatured.at(-1)]
+      : [id]
+  );
+  expect(
+    snapshot.catalog.categories.map(
+      (category: { name: { en: string } }) => category.name.en
+    )
+  ).toContain("QA Category");
   await expect(page.getByRole("status")).toContainText(
     "Rascunho privado salvo"
   );
@@ -126,7 +149,9 @@ test("edits and orders catalog content privately and publishes only the exact re
   const region = page.getByRole("region", {
     name: "Tecnologias com as quais trabalho",
   });
-  await expect(region.getByRole("listitem").nth(8)).toHaveText(technology);
+  await expect(
+    region.getByRole("listitem").nth(snapshot.catalog.featured.indexOf(id))
+  ).toHaveText(technology);
   await page.locator("#skills").screenshot({
     path: info.outputPath("catalogo-81-depois-competencias.png"),
   });

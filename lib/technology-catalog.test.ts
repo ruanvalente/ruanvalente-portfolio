@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 import experienceCopy from "@/content/experiences.json";
 import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
 import { readPublishedTechnologies } from "@/lib/published-technologies";
@@ -12,22 +13,22 @@ import {
   TechnologyCatalogError,
 } from "@/lib/technology-catalog";
 
-const sample = () => structuredClone(readPublishedTechnologies());
+const sample = technologyCatalogFixture;
 
 describe("technology catalog", () => {
-  it("resolves all existing tags without changing public technical names", () => {
-    const index = catalogIndex(sample().items);
+  it("retains references used by the published experiences and projects", () => {
+    const index = catalogIndex(readPublishedTechnologies().items);
     const tags = [
       ...experienceCopy.experiences.flatMap(({ technologies }) => technologies),
       ...[...PROJECT_LIST, ...SHOWCASE].flatMap(({ tags }) => tags),
     ];
     for (const tag of tags) {
-      const item = index.get(tag);
-      expect(item?.name).toBe(tag);
-      expect(item && technologyName(item, "pt-BR")).toBe(tag);
+      expect(index.has(tag)).toBe(true);
     }
-    const rest = index.get("skills.item.rest-apis");
-    expect(rest && technologyName(rest, "pt-BR")).toBe("APIs REST");
+    const localized = catalogIndex(sample().items).get("accessibility");
+    expect(localized && technologyName(localized, "pt-BR")).toBe(
+      "Acessibilidade Web"
+    );
   });
 
   it("keeps archived references and excludes them from new selections", () => {

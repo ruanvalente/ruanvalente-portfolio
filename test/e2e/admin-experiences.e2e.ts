@@ -1,3 +1,4 @@
+import publishedCatalog from "../../content/technologies.json";
 import { expect, test } from "@playwright/test";
 
 import { adminQaOrigin } from "../fixtures/admin";
@@ -47,19 +48,24 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
     .getByLabel("Descrição (PT-BR)", { exact: true })
     .fill("Descrição fictícia para validar a edição bilíngue.");
   const tech = page.getByLabel("Tecnologias", { exact: true });
-  await tech.selectOption("react");
-  await tech.selectOption("typescript");
+  const active = publishedCatalog.items
+    .filter(({ archived }) => !archived)
+    .slice(0, 2);
+  const names = active.map((item) => ("ptBr" in item ? item.ptBr : item.name));
+  for (const item of active) await tech.selectOption(item.id);
   await expect(
     page.getByText("Tradução pendente. Ainda não está pronta para publicar.")
   ).toBeVisible();
   await save.click();
   await expect(status).toHaveText("Rascunho salvo");
-  await expect(
-    page.getByRole("button", { name: "Remover React desta lista" })
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Remover TypeScript desta lista" })
-  ).toBeVisible();
+  for (const name of names) {
+    await expect(
+      page.getByRole("button", {
+        name: `Remover ${name} desta lista`,
+        exact: true,
+      })
+    ).toBeVisible();
+  }
   await page.screenshot({
     path: info.outputPath("editor-pt-br-desktop.png"),
     fullPage: true,
@@ -128,12 +134,14 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
   await expect(page.getByLabel("Mês final", { exact: true })).toHaveValue(
     "2026-04"
   );
-  await expect(
-    page.getByRole("button", { name: "Remover React desta lista" })
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Remover TypeScript desta lista" })
-  ).toBeVisible();
+  for (const name of names) {
+    await expect(
+      page.getByRole("button", {
+        name: `Remover ${name} desta lista`,
+        exact: true,
+      })
+    ).toBeVisible();
+  }
   await expect(visibilityCheckbox).toBeChecked();
   await page.getByRole("radio", { name: "EN Completa" }).check();
   await expect(page.getByLabel("Cargo (EN)", { exact: true })).toHaveValue(
@@ -144,17 +152,21 @@ test("creates, edits, reorders, hides and removes draft experiences without chan
   const english = page.getByRole("radio", { name: "EN Completa" });
   await english.focus();
   for (let step = 0; step < 3; step++) await page.keyboard.press("Tab");
-  await expect(tech).toBeFocused();
-  await expect(tech).toBeInViewport({ ratio: 1 });
-  const removeReact = page.getByRole("button", {
-    name: "Remover React desta lista",
-  });
-  await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("button", { name: "Descer React" })
-  ).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(removeReact).toBeFocused();
+  if (active.length) {
+    await expect(tech).toBeFocused();
+    await expect(tech).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Tab");
+    const firstAction =
+      active.length > 1
+        ? `Descer ${names[0]}`
+        : `Remover ${names[0]} desta lista`;
+    await expect(
+      page.getByRole("button", { name: firstAction, exact: true })
+    ).toBeFocused();
+  } else {
+    await expect(tech).toBeDisabled();
+    await expect(visibilityCheckbox).toBeFocused();
+  }
   await save.focus();
   await expect(save).toBeInViewport({ ratio: 1 });
   const fits = await page
