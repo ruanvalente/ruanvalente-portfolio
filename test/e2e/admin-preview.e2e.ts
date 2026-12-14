@@ -115,10 +115,22 @@ test("uses real portfolio cards for both languages, widths and themes without ch
   );
   await expect(frame.getByRole("main")).toHaveAttribute("data-theme", "light");
   await expect(frame.getByRole("main")).toHaveCSS("color-scheme", "light");
-  const editorBounds = await editor.boundingBox();
-  const previewBounds = await preview.boundingBox();
-  expect(previewBounds!.x).toBeGreaterThan(editorBounds!.x);
-  expect(previewBounds!.y).toBeCloseTo(editorBounds!.y, 0);
+  await expect(editor).toBeVisible();
+  await expect(preview).toBeVisible();
+  // Read both boxes together so the iframe's scrolling cannot skew their offsets.
+  const offsets = await preview.evaluate((previewPanel) => {
+    const editorPanel = document.getElementById("experience-editor");
+    if (!editorPanel) throw new Error("Experience editor is not mounted");
+
+    const editorBox = editorPanel.getBoundingClientRect();
+    const previewBox = previewPanel.getBoundingClientRect();
+    return {
+      x: previewBox.left - editorBox.left,
+      y: previewBox.top - editorBox.top,
+    };
+  });
+  expect(offsets.x).toBeGreaterThan(0);
+  expect(offsets.y).toBeCloseTo(0, 0);
   await preview.screenshot({
     path: info.outputPath("previa-desktop-pt-br-claro.png"),
   });
