@@ -38,6 +38,7 @@ export function ProjectFilter({ entries }: { entries: CatalogEntry[] }) {
         {entries.map(({ id, domain, content }) => (
           <li
             key={id}
+            data-scroll-card
             hidden={selected !== "all" && domain !== selected}
             className="border-t border-border/60 py-space-md md:py-space-lg"
           >

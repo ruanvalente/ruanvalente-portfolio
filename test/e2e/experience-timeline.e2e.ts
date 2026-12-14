@@ -1,102 +1,23 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 import copy from "../../content/copy.json";
 import content from "../../content/experiences.json";
 
-async function trackEntrances(page: Page) {
-  await page.addInitScript(() => {
-    document.addEventListener("animationstart", ({ target }) => {
-      if (!(target instanceof HTMLElement)) return;
-      if (!target.parentElement?.hasAttribute("data-experience-entered")) {
-        return;
-      }
-
-      const count = Number(target.dataset.qaEntrances ?? 0);
-      target.dataset.qaEntrances = String(count + 1);
-    });
-  });
-}
-
-for (const { label, route, viewport } of [
-  { label: "desktop", route: "/", viewport: { width: 1440, height: 900 } },
-  { label: "mobile", route: "/pt-br", viewport: { width: 390, height: 844 } },
-]) {
-  test(`plays only once per card on ${label}, without hiding content`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(viewport);
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await trackEntrances(page);
-    await page.goto(route);
-
-    const section = page.locator("#experience");
-    const entries = section.locator("[data-ui=career-path] > li");
-    const firstCard = entries.first().locator(":scope > .card");
-    const lastCard = entries.last().locator(":scope > .card");
-
-    await expect(firstCard).toHaveCSS("opacity", "1");
-    await expect(firstCard).not.toBeInViewport();
-    await expect(section.locator("[data-experience-entered]")).toHaveCount(0);
-
-    await firstCard.scrollIntoViewIfNeeded();
-    await expect(firstCard).toHaveAttribute("data-qa-entrances", "1");
-    await expect(firstCard).toHaveCSS("opacity", "1");
-    await expect(firstCard).toHaveCSS("transform", "none");
-    await expect(lastCard).not.toHaveAttribute("data-qa-entrances");
-
-    await lastCard.scrollIntoViewIfNeeded();
-    await expect(lastCard).toHaveAttribute("data-qa-entrances", "1");
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await expect(firstCard).not.toBeInViewport();
-    await firstCard.scrollIntoViewIfNeeded();
-    await expect(firstCard).toBeInViewport();
-    await expect(firstCard).toHaveCSS("transform", "none");
-    await expect(firstCard).toHaveAttribute("data-qa-entrances", "1");
-  });
-}
-
 test("the anchor opens a static and keyboard-friendly timeline with reduced motion", async ({
   page,
 }) => {
-  await trackEntrances(page);
   await page.goto("/pt-br#experience");
-  const section = page.locator("#experience");
-  const first = section.locator("[data-ui=career-path] > li").first();
+  const first = page.locator("#experience [data-ui=career-path] > li").first();
   const card = first.locator(":scope > .card");
   const summary = first.locator("summary");
+
   await expect(card).toBeInViewport();
-  await expect(card).toHaveCSS("animation-name", "none");
-  await expect(card).toHaveCSS("transform", "none");
-  await expect(card).not.toHaveAttribute("data-qa-entrances");
-  await expect(section.locator("[data-experience-entered]")).toHaveCount(0);
+  await expect(card).toHaveCSS("opacity", "1");
+  await expect(card).toHaveCSS("translate", "none");
   await summary.focus();
   await page.keyboard.press("Enter");
   await expect(summary).toBeFocused();
   await expect(first.locator("details")).toHaveAttribute("open", "");
-});
-
-test("switching to reduced motion stops an active entrance without replaying it", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await trackEntrances(page);
-  await page.goto("/");
-  await page.addStyleTag({
-    content: "[data-experience-entered] > .card { animation-duration: 5s; }",
-  });
-  const entry = page.locator("#experience [data-ui=career-path] > li").first();
-  const card = entry.locator(":scope > .card");
-  await card.scrollIntoViewIfNeeded();
-  await expect(card).toHaveAttribute("data-qa-entrances", "1");
-  await expect(card).not.toHaveCSS("transform", "none");
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(entry).not.toHaveAttribute("data-experience-entered");
-  await expect(card).toHaveCSS("transform", "none");
-
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(card).toHaveCSS("animation-name", "none");
-  await expect(card).toHaveAttribute("data-qa-entrances", "1");
 });
 
 test("alternates desktop cards without changing reading or keyboard order", async ({
@@ -166,7 +87,8 @@ test.describe("the static mobile timeline", () => {
       "true"
     );
     await expect(cards.first()).toHaveCSS("animation-name", "none");
-    await expect(section.locator("[data-experience-entered]")).toHaveCount(0);
+    await expect(cards.first()).toHaveCSS("opacity", "1");
+    await expect(cards.first()).toHaveCSS("translate", "none");
     expect(
       await page
         .locator("html")

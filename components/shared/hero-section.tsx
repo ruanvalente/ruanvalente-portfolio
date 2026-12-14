@@ -80,7 +80,10 @@ export function HeroSection({
       <div className="wrap">
         <div className={styles.opening}>
           <div className={styles.copy}>
-            <p className="mb-3 text-label-md text-muted-foreground">
+            <p
+              data-hero-motion
+              className="mb-3 text-label-md text-muted-foreground"
+            >
               {t("hero.hello")}
             </p>
             <h1 className="wrap-anywhere">
@@ -130,7 +133,7 @@ export function HeroSection({
           </figure>
         </div>
 
-        <div className="mt-7 flex flex-wrap gap-space-sm">
+        <div data-hero-motion className="mt-7 flex flex-wrap gap-space-sm">
           <a
             href="#projects"
             className={buttonVariants({

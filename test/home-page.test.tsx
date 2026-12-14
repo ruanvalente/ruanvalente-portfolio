@@ -31,7 +31,7 @@ it.each(cases)(
     const main = document.querySelector("main#main");
 
     const sections = main?.querySelectorAll(
-      ":scope > section, :scope > [data-scroll-reveal] > section"
+      ":scope > section, :scope > [data-scroll-reveal] > section, :scope > [data-home-hero] > section"
     );
     expect(
       Array.from(sections ?? [], (section) => section.id || section.ariaLabel)

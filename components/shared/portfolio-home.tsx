@@ -8,6 +8,7 @@ import { ProjectsSection } from "@/components/shared/projects-section";
 import { PrinciplesSection } from "@/components/shared/principles-section";
 import { CtaSection } from "@/components/shared/cta-section";
 import { ContactSection } from "@/components/shared/contact-section";
+import { HomeScrollMotion } from "@/components/shared/home-scroll-motion";
 import { SectionReveal } from "@/components/shared/section-reveal";
 import { createTranslator } from "@/lib/i18n";
 import { profileForLanguage } from "@/lib/published-profile";
@@ -19,20 +20,18 @@ export function PortfolioHome({ lang }: { lang: Language }) {
 
   return (
     <main id="main" className="bg-background text-foreground">
-      <HeroSection t={t} copy={copy} portrait={portrait} />
+      <div data-home-hero>
+        <HeroSection t={t} copy={copy} portrait={portrait} />
+      </div>
       <SectionReveal>
         <MarqueeSection t={t} lang={lang} />
       </SectionReveal>
-      <SectionReveal>
-        <ShowcaseSection t={t} lang={lang} />
-      </SectionReveal>
-      <SectionReveal>
-        <ProjectsSection t={t} lang={lang} />
-      </SectionReveal>
+      <ShowcaseSection t={t} lang={lang} />
+      <ProjectsSection t={t} lang={lang} />
       <SectionReveal>
         <AboutSection t={t} copy={copy} />
       </SectionReveal>
-      <ExperiencesSection lang={lang} t={t} revealOnScroll />
+      <ExperiencesSection lang={lang} t={t} />
       <SectionReveal>
         <SkillsSection t={t} lang={lang} />
       </SectionReveal>
@@ -45,6 +44,7 @@ export function PortfolioHome({ lang }: { lang: Language }) {
       <SectionReveal>
         <ContactSection t={t} />
       </SectionReveal>
+      <HomeScrollMotion />
     </main>
   );
 }

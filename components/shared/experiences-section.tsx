@@ -3,9 +3,9 @@ import type { Translator } from "@/lib/i18n";
 import type { Language } from "@/types";
 
 import { ExperienceCard } from "./experience-card";
-import { ExperienceEntrance } from "./experience-entrance";
 import styles from "./experiences-section.module.css";
 import { SectionHeader, SectionTitle } from "./section-header";
+import { SectionReveal } from "./section-reveal";
 
 const timelineId = "experience-timeline";
 
@@ -13,12 +13,10 @@ export function ExperiencesSection({
   lang,
   t,
   items = readExperiences(lang),
-  revealOnScroll = false,
 }: {
   lang: Language;
   t: Translator;
   items?: ReturnType<typeof readExperiences>;
-  revealOnScroll?: boolean;
 }) {
   return (
     <section
@@ -27,16 +25,18 @@ export function ExperiencesSection({
       className="section g2 scroll-mt-16 bg-surface-container py-20 max-[320px]:[--gut:12px] lg:py-24"
     >
       <div className="wrap wrap-anywhere">
-        <SectionHeader
-          align="left"
-          eyebrow={t("experience.eyebrow")}
-          title={
-            <SectionTitle
-              sans={t("experience.titleSans")}
-              serif={t("experience.titleSerif")}
-            />
-          }
-        />
+        <SectionReveal>
+          <SectionHeader
+            align="left"
+            eyebrow={t("experience.eyebrow")}
+            title={
+              <SectionTitle
+                sans={t("experience.titleSans")}
+                serif={t("experience.titleSerif")}
+              />
+            }
+          />
+        </SectionReveal>
         <ol
           id={timelineId}
           role="list"
@@ -47,6 +47,7 @@ export function ExperiencesSection({
             <li
               key={item.id}
               className={styles.entry}
+              data-scroll-card
               data-current={item.isCurrent || undefined}
             >
               <ExperienceCard
@@ -63,7 +64,6 @@ export function ExperiencesSection({
             </li>
           ))}
         </ol>
-        {revealOnScroll && <ExperienceEntrance timelineId={timelineId} />}
       </div>
     </section>
   );

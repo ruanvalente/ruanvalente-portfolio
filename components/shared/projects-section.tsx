@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader, SectionTitle } from "./section-header";
+import { SectionReveal } from "./section-reveal";
 import { displayedProjects, type ProjectCatalog } from "@/lib/project-catalog";
 import { readPublishedProjects } from "@/lib/published-projects";
 import { ProjectFilter } from "./project-filter";
@@ -22,17 +23,19 @@ export function ProjectsSection({
   return (
     <section id="projects" className="section scroll-mt-16 py-20 lg:py-24">
       <div className="wrap">
-        <SectionHeader
-          eyebrow={t("projects.eyebrow")}
-          title={
-            <SectionTitle
-              sans={t("projects.titleSans")}
-              serif={t("projects.titleSerif")}
-            />
-          }
-          align="left"
-          className="mb-space-lg"
-        />
+        <SectionReveal>
+          <SectionHeader
+            eyebrow={t("projects.eyebrow")}
+            title={
+              <SectionTitle
+                sans={t("projects.titleSans")}
+                serif={t("projects.titleSerif")}
+              />
+            }
+            align="left"
+            className="mb-space-lg"
+          />
+        </SectionReveal>
 
         <ProjectFilter
           entries={[
@@ -101,17 +104,19 @@ export function ProjectsSection({
           ]}
         />
 
-        <div className="mt-space-lg border-t border-border/60 pt-space-md lg:mt-space-xl lg:pt-space-lg">
-          <a
-            href="https://github.com/ruanvalente"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-primary transition-colors hover:underline"
-          >
-            {t("projects.viewmore")}
-            <ExternalLink size={16} aria-hidden="true" />
-          </a>
-        </div>
+        <SectionReveal>
+          <div className="mt-space-lg border-t border-border/60 pt-space-md lg:mt-space-xl lg:pt-space-lg">
+            <a
+              href="https://github.com/ruanvalente"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 rounded-sm text-primary transition-colors hover:underline"
+            >
+              {t("projects.viewmore")}
+              <ExternalLink size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </SectionReveal>
       </div>
     </section>
   );
