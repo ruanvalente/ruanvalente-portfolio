@@ -9,7 +9,7 @@ import {
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { ThemeProvider } from "@/context/theme-context";
-import { openingQuoteKey, openingSeenKey } from "@/lib/portfolio-opening";
+import { openingQuoteKey } from "@/lib/portfolio-opening";
 
 import { OpeningPanel } from "./opening-panel";
 import { PortfolioOpening } from "./portfolio-opening";
@@ -19,7 +19,6 @@ const preference = new EventTarget();
 let shouldReduce: boolean;
 
 beforeEach(() => {
-  sessionStorage.clear();
   localStorage.clear();
   history.replaceState(null, "", "/");
   shouldReduce = false;
@@ -31,26 +30,19 @@ beforeEach(() => {
         removeEventListener: preference.removeEventListener.bind(preference),
       }) as unknown as MediaQueryList
   );
-  vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
   vi.spyOn(window, "scrollY", "get").mockReturnValue(0);
-  vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible");
-  vi.stubGlobal("requestIdleCallback", (callback: () => void) =>
-    setTimeout(callback, 0)
-  );
-  vi.stubGlobal("cancelIdleCallback", clearTimeout);
 });
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
-  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-function renderOpening() {
+function renderOpening(pending = true) {
   return render(
     <ThemeProvider initialTheme="dark">
-      <div data-home-hero>
+      <div data-home-hero data-opening-boot={pending ? "" : undefined}>
         <h1 tabIndex={-1}>Home</h1>
         <PortfolioOpening lang="pt-BR" />
         <button type="button">Outro controle</button>
@@ -59,85 +51,77 @@ function renderOpening() {
   );
 }
 
-it("shows the dark ribbon, remembers the visit and closes on Escape", async () => {
+it("shows the dark ribbon only while the first-paint gate is open and removes the gate", async () => {
   const { container } = renderOpening();
   const skip = await screen.findByRole("button", { name: "Pular abertura" });
   expect(skip).not.toHaveFocus();
-  expect(screen.getByRole("link", { name: /Fonte/ })).toHaveAttribute(
-    "href",
-    expect.stringMatching(/^https:/)
+  expect(container.querySelector("[data-home-hero]")).not.toHaveAttribute(
+    "data-opening-boot"
   );
   expect(container.querySelector("video")).toHaveAttribute(
     "src",
     "/opening/copper-dark.mp4"
   );
-  expect(sessionStorage.getItem(openingSeenKey)).toBe("1");
-  expect(localStorage.getItem(openingQuoteKey)).not.toBeNull();
+  expect(screen.getByRole("link", { name: /Fonte/ })).toHaveAttribute(
+    "href",
+    expect.stringMatching(/^https:/)
+  );
 
-  fireEvent.keyDown(document, { key: "Escape" });
-  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
-});
-
-it("replays explicitly, moves focus to Skip and restores focus without repeating the quote", async () => {
-  sessionStorage.setItem(openingSeenKey, "1");
-  localStorage.setItem(openingQuoteKey, "0");
-  const { container } = renderOpening();
-  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
-  const replay = screen.getByRole("button", { name: "Rever abertura" });
-  fireEvent.click(replay);
-
-  const skip = await screen.findByRole("button", { name: "Pular abertura" });
-  expect(skip).toHaveFocus();
-  const first = container.querySelector("blockquote")?.textContent;
-  expect(localStorage.getItem(openingQuoteKey)).not.toBe("0");
+  act(() => skip.focus());
   fireEvent.click(skip);
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
-  await waitFor(() => expect(replay).toHaveFocus());
-
-  fireEvent.click(replay);
-  await screen.findByRole("button", { name: "Pular abertura" });
-  expect(container.querySelector("blockquote")?.textContent).not.toBe(first);
+  await waitFor(() =>
+    expect(screen.getByRole("heading", { name: "Home" })).toHaveFocus()
+  );
+  expect(container.querySelector("[data-home-hero]")).toHaveAttribute(
+    "data-opening-revealed"
+  );
+  expect(screen.queryByRole("button", { name: "Rever abertura" })).toBeNull();
 });
 
-it("skips autoplay on anchor navigation and does not block scroll during replay", async () => {
+it("does not open when the first-paint deadline is already over", () => {
+  renderOpening(false);
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
+});
+
+it("does not open at a deep link even if a marker is present", () => {
   history.replaceState(null, "", "/#experience");
   renderOpening();
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Rever abertura" }));
+});
+
+it("chooses a different quote on the next opening when storage keeps the previous one", async () => {
+  localStorage.setItem(openingQuoteKey, "0");
+  renderOpening();
   await screen.findByRole("button", { name: "Pular abertura" });
-  vi.mocked(
-    Object.getOwnPropertyDescriptor(window, "scrollY")!.get!
-  ).mockReturnValue(300);
-  fireEvent.scroll(window);
-  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(localStorage.getItem(openingQuoteKey)).not.toBe("0");
 });
 
 it("leaves the Home available when focus moves outside or media fails", async () => {
-  const { container } = renderOpening();
+  const view = renderOpening();
   await screen.findByRole("button", { name: "Pular abertura" });
   const other = screen.getByRole("button", { name: "Outro controle" });
   act(() => other.focus());
   expect(other).toHaveFocus();
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  view.unmount();
 
-  fireEvent.click(screen.getByRole("button", { name: "Rever abertura" }));
+  const { container } = renderOpening();
   await screen.findByRole("button", { name: "Pular abertura" });
   fireEvent.error(container.querySelector("video")!);
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
 });
 
-it("does not start with reduced motion and closes if the preference changes", async () => {
+it("does not open with reduced motion, and closes on a mid-opening preference change", async () => {
   shouldReduce = true;
-  renderOpening();
-  const replay = screen.getByRole("button", { name: "Rever abertura" });
-  fireEvent.click(replay);
+  const view = renderOpening();
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
-  expect(sessionStorage.getItem(openingSeenKey)).toBeNull();
+  view.unmount();
 
   shouldReduce = false;
-  fireEvent.click(replay);
+  renderOpening();
   await screen.findByRole("button", { name: "Pular abertura" });
-
   shouldReduce = true;
   act(() =>
     preference.dispatchEvent(
@@ -147,7 +131,7 @@ it("does not start with reduced motion and closes if the preference changes", as
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
 });
 
-it("still allows explicit replay when browser storage is disabled", async () => {
+it("opens when quote history storage is unavailable", async () => {
   vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
     throw new Error("Storage disabled");
   });
@@ -155,62 +139,88 @@ it("still allows explicit replay when browser storage is disabled", async () => 
     throw new Error("Storage disabled");
   });
   renderOpening();
-  fireEvent.click(screen.getByRole("button", { name: "Rever abertura" }));
   await screen.findByRole("button", { name: "Pular abertura" });
 });
 
-it("automatically dismisses after the short playback window", () => {
-  vi.useFakeTimers();
-  const dismiss = vi.fn();
-  const { unmount, container } = render(
-    <ThemeProvider initialTheme="light">
-      <OpeningPanel
-        lang="en"
-        quoteIndex={1}
-        manual={false}
-        onDismiss={dismiss}
-      />
-    </ThemeProvider>
-  );
-  expect(container.querySelector("video")).toHaveAttribute(
-    "src",
-    "/opening/copper-light.mp4"
-  );
-  act(() => vi.advanceTimersByTime(3400));
-  expect(dismiss).toHaveBeenCalledWith(true);
-  unmount();
-});
-
-it("keeps the same quote and its source available while reading or replaying", () => {
+it("waits 250 ms after the ribbon finishes, with a timeout if playback never ends", () => {
   vi.useFakeTimers();
   const dismiss = vi.fn();
   const view = render(
     <ThemeProvider initialTheme="light">
-      <OpeningPanel
-        lang="en"
-        quoteIndex={1}
-        manual={false}
-        onDismiss={dismiss}
-      />
+      <OpeningPanel lang="en" quoteIndex={1} onDismiss={dismiss} />
     </ThemeProvider>
   );
+  const video = view.container.querySelector("video")!;
+  expect(video).toHaveAttribute("src", "/opening/copper-light.mp4");
+  fireEvent.ended(video);
+  act(() => vi.advanceTimersByTime(249));
+  expect(dismiss).not.toHaveBeenCalled();
+  act(() => vi.advanceTimersByTime(1));
+  expect(dismiss).toHaveBeenCalledWith(true);
+  view.unmount();
 
+  dismiss.mockClear();
+  render(
+    <ThemeProvider initialTheme="light">
+      <OpeningPanel lang="en" quoteIndex={1} onDismiss={dismiss} />
+    </ThemeProvider>
+  );
+  act(() => vi.advanceTimersByTime(4200));
+  expect(dismiss).toHaveBeenCalledWith(true);
+});
+
+it("keeps the same source focused through the deadline when the visitor is reading", () => {
+  vi.useFakeTimers();
+  const dismiss = vi.fn();
+  const { container } = render(
+    <ThemeProvider initialTheme="light">
+      <OpeningPanel lang="en" quoteIndex={1} onDismiss={dismiss} />
+    </ThemeProvider>
+  );
   const source = screen.getByRole("link", { name: /Source/ });
   act(() => source.focus());
+  fireEvent.ended(container.querySelector("video")!);
   act(() => vi.advanceTimersByTime(5000));
   expect(source).toHaveFocus();
   expect(screen.getByText("Tim Berners-Lee")).toBeInTheDocument();
   expect(dismiss).not.toHaveBeenCalled();
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(dismiss).toHaveBeenCalledWith(true);
+});
 
-  view.rerender(
+it("releases the opening on scroll without taking focus from the visitor", async () => {
+  renderOpening();
+  await screen.findByRole("button", { name: "Pular abertura" });
+  vi.spyOn(window, "scrollY", "get").mockReturnValue(160);
+  fireEvent.scroll(window);
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(screen.getByRole("heading", { name: "Home" })).not.toHaveFocus();
+});
+
+it("does not mount the opening after the first-paint marker expires during loading", async () => {
+  const { container } = renderOpening();
+  container
+    .querySelector("[data-home-hero]")
+    ?.removeAttribute("data-opening-boot");
+  await act(async () => {
+    await vi.dynamicImportSettled();
+  });
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
+});
+
+it("keeps the opening available when the visitor touches the quote to read it", () => {
+  vi.useFakeTimers();
+  const dismiss = vi.fn();
+  const { container } = render(
     <ThemeProvider initialTheme="light">
-      <OpeningPanel lang="en" quoteIndex={1} manual onDismiss={dismiss} />
+      <OpeningPanel lang="en" quoteIndex={0} onDismiss={dismiss} />
     </ThemeProvider>
   );
-  act(() => vi.advanceTimersByTime(10000));
-  expect(screen.getByRole("button", { name: "Skip opening" })).toHaveFocus();
+  fireEvent.pointerDown(container.querySelector("blockquote")!);
+  fireEvent.ended(container.querySelector("video")!);
+  act(() => vi.advanceTimersByTime(5000));
   expect(dismiss).not.toHaveBeenCalled();
-
-  fireEvent.keyDown(document, { key: "Escape" });
+  fireEvent.click(screen.getByRole("button", { name: "Skip opening" }));
   expect(dismiss).toHaveBeenCalledWith(true);
 });

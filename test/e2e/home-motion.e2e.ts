@@ -79,8 +79,12 @@ test("a focused card stays legible and reduced motion disables the movement imme
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#experience");
-  const first = page.locator("#experience [data-scroll-card]").first();
+  const entries = page.locator("#experience [data-scroll-card]");
+  const first = entries.first();
   const surface = first.locator(":scope > :first-child");
+  await expect(first).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  await expect.poll(() => opacity(entries.last())).toBe(0);
   await alignAnchor(first, 0.85);
   await aPartialCard(first);
 

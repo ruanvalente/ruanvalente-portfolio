@@ -57,16 +57,14 @@ export const openingQuoteCount = quotes.length;
 export function OpeningPanel({
   lang,
   quoteIndex,
-  manual,
   onDismiss,
 }: {
   lang: Language;
   quoteIndex: number;
-  manual: boolean;
   onDismiss: (restore: boolean) => void;
 }) {
   const panel = useRef<HTMLElement>(null);
-  const skip = useRef<HTMLButtonElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
   const { theme } = useTheme();
   const dark =
     theme === "dark" ||
@@ -83,18 +81,29 @@ export function OpeningPanel({
     const element = panel.current;
     if (!element) return;
 
-    if (manual) skip.current?.focus({ preventScroll: true });
-    const timer = manual
-      ? null
-      : window.setTimeout(() => onDismiss(true), 3400);
+    document
+      .querySelector("[data-home-hero]")
+      ?.removeAttribute("data-opening-boot");
+    const video = player.current;
+    const startingScroll = window.scrollY;
+    let held = false;
+    let timer = window.setTimeout(() => onDismiss(true), 4200);
+
+    function onEnded() {
+      if (held) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => onDismiss(true), 250);
+    }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function keepOpen() {
-      if (timer !== null) window.clearTimeout(timer);
+      held = true;
+      window.clearTimeout(timer);
     }
 
     function onScroll() {
-      if (window.scrollY > openingScrollLimit) onDismiss(false);
+      if (Math.abs(window.scrollY - startingScroll) > openingScrollLimit)
+        onDismiss(false);
     }
     function onFocus(event: FocusEvent) {
       if (!(event.target instanceof Node)) return;
@@ -108,7 +117,13 @@ export function OpeningPanel({
       if (event.matches) onDismiss(true);
     }
 
-    element.addEventListener("pointerdown", keepOpen, { passive: true });
+    function onPointer(event: PointerEvent) {
+      if (event.target instanceof Element && event.target.closest("figure"))
+        keepOpen();
+    }
+
+    video?.addEventListener("ended", onEnded);
+    element.addEventListener("pointerdown", onPointer, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("focusin", onFocus);
     document.addEventListener("keydown", onKey);
@@ -116,13 +131,14 @@ export function OpeningPanel({
 
     return () => {
       keepOpen();
-      element.removeEventListener("pointerdown", keepOpen);
+      video?.removeEventListener("ended", onEnded);
+      element.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("focusin", onFocus);
       document.removeEventListener("keydown", onKey);
       motion.removeEventListener("change", onMotion);
     };
-  }, [manual, onDismiss]);
+  }, [onDismiss]);
 
   return (
     <aside
@@ -134,7 +150,6 @@ export function OpeningPanel({
       <div className={`wrap ${styles.layout}`}>
         <div className={styles.toolbar}>
           <button
-            ref={skip}
             type="button"
             className={styles.skip}
             onClick={() => onDismiss(true)}
@@ -161,6 +176,7 @@ export function OpeningPanel({
         </figure>
         {/* The locally hosted clip is purely decorative; the quote remains real text. */}
         <video
+          ref={player}
           src={ribbon}
           width={dark ? 360 : 420}
           height={dark ? 268 : 304}
