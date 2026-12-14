@@ -115,10 +115,16 @@ test("uses real portfolio cards for both languages, widths and themes without ch
   );
   await expect(frame.getByRole("main")).toHaveAttribute("data-theme", "light");
   await expect(frame.getByRole("main")).toHaveCSS("color-scheme", "light");
-  const editorBounds = await editor.boundingBox();
-  const previewBounds = await preview.boundingBox();
-  expect(previewBounds!.x).toBeGreaterThan(editorBounds!.x);
-  expect(previewBounds!.y).toBeCloseTo(editorBounds!.y, 0);
+  const [editorBounds, previewBounds] = await editor
+    .or(preview)
+    .evaluateAll((panels) =>
+      panels.map((panel) => {
+        const { x, y } = panel.getBoundingClientRect();
+        return { x, y };
+      })
+    );
+  expect(previewBounds.x).toBeGreaterThan(editorBounds.x);
+  expect(previewBounds.y).toBeCloseTo(editorBounds.y, 0);
   await preview.screenshot({
     path: info.outputPath("previa-desktop-pt-br-claro.png"),
   });
