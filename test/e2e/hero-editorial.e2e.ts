@@ -62,8 +62,15 @@ test.describe("static hero access", () => {
   test("stays legible at 200% text and keeps working CTAs without JavaScript", async ({
     page,
   }) => {
-    await page.goto("/pt-br");
-    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.route("**/pt-br", async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(
+        "</head>",
+        "<style>html { font-size: 200% !important; }</style></head>"
+      );
+      await route.fulfill({ response, body });
+    });
+    await page.goto("/pt-br", { waitUntil: "domcontentloaded" });
     const hero = page.locator("#hero");
     const heading = hero.getByRole("heading", { level: 1 });
     const photo = hero.getByRole("img", {
@@ -82,9 +89,14 @@ test.describe("static hero access", () => {
     const title = (await heading.boundingBox())!;
     const portrait = (await photo.boundingBox())!;
     expect(portrait.y).toBeGreaterThan(title.y + title.height);
+    const status = (await badge.boundingBox())!;
+    expect(status.y).toBeGreaterThan(portrait.y + portrait.height * 0.8);
+    expect(await hero.evaluate((section) => section.scrollWidth)).toBe(320);
     expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
-    ).toBe(320);
+      await page
+        .locator("html")
+        .evaluate((root) => getComputedStyle(root).fontSize)
+    ).toBe("32px");
 
     await page.keyboard.press("Tab");
     await expect(

@@ -105,7 +105,9 @@ export function HeroSection({
           </div>
 
           <figure data-ui="portrait" className={styles.portrait}>
-            <div className="relative aspect-square overflow-hidden rounded-full border border-border/80 bg-surface-container">
+            <div
+              className={`${styles.picture} relative aspect-square overflow-hidden rounded-full border border-border/80 bg-surface-container`}
+            >
               <Image
                 src={portrait}
                 alt={copy.portraitAlt}

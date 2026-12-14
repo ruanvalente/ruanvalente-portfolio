@@ -1,6 +1,7 @@
 .opening {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 4.5rem);
 }
@@ -37,6 +38,32 @@
   max-inline-size: 100%;
   transform: translateX(-50%);
   box-shadow: 0 4px 16px hsl(25 25% 8% / 0.14);
+}
+
+@media (width < 23rem) {
+  .portrait {
+    inline-size: min(100%, 14rem);
+  }
+
+  .picture {
+    inline-size: min(10rem, 74%);
+    margin-inline: auto;
+  }
+
+  .badge {
+    position: relative;
+    inset: auto;
+    display: block;
+    inline-size: fit-content;
+    margin: -0.6rem auto 0;
+    transform: none;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+
+  .badge > span {
+    display: none;
+  }
 }
 
 @media (width >= 23rem) and (width < 48rem) {
