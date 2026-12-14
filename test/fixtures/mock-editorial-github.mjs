@@ -254,6 +254,15 @@ export function mockEditorialGitHub(agent) {
     const { base_tree, tree } = JSON.parse(body);
     if (base_tree !== baseTree) return [422];
     const [content, photo] = tree;
+    if (
+      tree.length === 1 &&
+      /^public\/ruanvalente-resume(?:-en)?\.pdf$/.test(content?.path) &&
+      media.has(content.sha)
+    ) {
+      const sha = hash(body);
+      trees.set(sha, "");
+      return [201, { sha }];
+    }
     const contentOnly =
       [
         "content/experiences.json",
@@ -307,7 +316,7 @@ export function mockEditorialGitHub(agent) {
   intercept("POST", `${prefix}/git/refs`, ({ body }) => {
     const { ref, sha } = JSON.parse(body);
     if (
-      !/^refs\/heads\/editorial\/(?:copy|experiences|profile|technologies|projects|seo)-[a-f0-9]{64}$/.test(
+      !/^refs\/heads\/editorial\/(?:copy|experiences|profile|technologies|projects|seo|resumes)-[a-f0-9]{64}$/.test(
         ref
       )
     )

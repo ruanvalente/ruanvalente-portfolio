@@ -29,9 +29,18 @@ import {
   type EditorialGitHub,
 } from "./github";
 
+import {
+  resumeFilename,
+  type ResumeLocale,
+} from "@/lib/admin/resumes/contract";
+
 const baseBranch = "main";
 
 const descriptions = {
+  resumes: {
+    title: "content: replace a portfolio resume",
+    body: "Substituição de um único currículo autorizada para publicação. Confira o PDF, o idioma e os checks antes do merge manual.",
+  },
   copy: {
     path: "content/copy.json",
     title: "content: update portfolio copy",
@@ -66,6 +75,7 @@ const descriptions = {
 
 type Section = keyof typeof descriptions;
 type Change =
+  | { section: "resumes"; locale: ResumeLocale; base64: string }
   | { section: "copy"; file: string }
   | { section: "experiences" | "technologies" | "projects"; file: string }
   | { section: "profile"; file: string; portrait: DraftPortrait | null }
@@ -167,6 +177,20 @@ async function currentBase(github: EditorialGitHub, base: string) {
 }
 
 async function editorialFiles(github: EditorialGitHub, change: Change) {
+  if (change.section === "resumes") {
+    const { sha } = await github.post<{ sha: string }>("/git/blobs", {
+      encoding: "base64",
+      content: change.base64,
+    });
+    return [
+      {
+        path: `public/${resumeFilename(change.locale)}`,
+        mode: "100644",
+        type: "blob",
+        sha: readSha(sha),
+      },
+    ];
+  }
   const content = {
     path: descriptions[change.section].path,
     mode: "100644",
@@ -431,6 +455,20 @@ export async function createSeoPull(
     github,
     version,
     { section: "seo", file, images: change.images },
+    confirmSnapshot
+  );
+}
+
+export function createResumePull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  change: { locale: ResumeLocale; base64: string },
+  confirmSnapshot: () => Promise<void>
+) {
+  return createEditorialPull(
+    github,
+    version,
+    { section: "resumes", ...change },
     confirmSnapshot
   );
 }

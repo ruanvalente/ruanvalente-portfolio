@@ -119,6 +119,8 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
     page.getByRole("link", { name: "SEO", exact: true })
   ).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Currículos" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Publicações" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Ajuda" })).toBeFocused();

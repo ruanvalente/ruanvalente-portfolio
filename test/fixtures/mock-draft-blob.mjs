@@ -204,3 +204,6 @@ mockJsonDraft("profile");
 mockJsonDraft("technologies");
 mockJsonDraft("copy");
 mockJsonDraft("projects");
+
+mockJsonDraft("resume-en");
+mockJsonDraft("resume-pt-BR");

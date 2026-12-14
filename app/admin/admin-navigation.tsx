@@ -21,14 +21,13 @@ import {
   ADMIN_PUBLICATIONS_PATH,
   ADMIN_TECHNOLOGIES_PATH,
   ADMIN_SEO_PATH,
+  ADMIN_RESUMES_PATH,
 } from "@/lib/admin/config";
 import { cn } from "@/lib/utils";
 
 const navLink =
   "flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const activeLink = "bg-primary/12 text-primary";
-
-const upcomingContent = [{ label: "Currículos", Icon: Globe }];
 
 const implemented = [
   {
@@ -62,6 +61,12 @@ const implemented = [
     href: ADMIN_PROJECTS_PATH,
   },
   { section: "seo", label: "SEO", Icon: Globe, href: ADMIN_SEO_PATH },
+  {
+    section: "resumes",
+    label: "Currículos",
+    Icon: FileText,
+    href: ADMIN_RESUMES_PATH,
+  },
 ] as const;
 
 const editorialFlow = [
@@ -114,18 +119,6 @@ export function AdminNavigation({
               </li>
             );
           })}
-          {upcomingContent.map(({ label, Icon }) => (
-            <li
-              className="flex min-h-10 items-center gap-2 px-2 py-1 text-sm text-muted-foreground"
-              key={label}
-            >
-              <Icon aria-hidden="true" className="size-[16px] shrink-0" />
-              <span>
-                {label}
-                <span className="sr-only"> (em breve)</span>
-              </span>
-            </li>
-          ))}
         </ul>
       </div>
       <div className="space-y-2">
