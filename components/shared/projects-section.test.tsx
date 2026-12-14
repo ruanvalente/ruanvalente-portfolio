@@ -3,15 +3,23 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { ProjectsSection } from "@/components/shared/projects-section";
-import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
+import { displayedProjects } from "@/lib/project-catalog";
+import { projectCatalogFixture } from "@/test/fixtures/project-catalog";
 import { LanguageProvider } from "@/context/language-context";
 import { createTranslator, hasTranslation } from "@/lib/i18n";
 import type { Language } from "@/types";
 
+const catalog = projectCatalogFixture();
+const { regular } = displayedProjects(catalog);
+
 function renderProjects(lang: Language = "en") {
   render(
     <LanguageProvider initialLanguage={lang}>
-      <ProjectsSection t={createTranslator(lang)} />
+      <ProjectsSection
+        t={createTranslator(lang)}
+        lang={lang}
+        catalog={catalog}
+      />
     </LanguageProvider>
   );
 }
@@ -28,7 +36,7 @@ describe("ProjectsSection", () => {
 
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
       expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(
-        PROJECT_LIST.length
+        regular.length
       );
       expect(
         screen.queryByRole("button", { name: /IA e agentes|AI & Agents/ })
@@ -56,17 +64,17 @@ describe("ProjectsSection", () => {
     (lang) => {
       renderProjects(lang);
       const t = createTranslator(lang);
-      for (const project of PROJECT_LIST) {
+      for (const project of regular) {
         for (const link of project.links) {
           expect(
             screen.getByRole("link", {
-              name: `${project.title} — ${t(`projects.link.${link.kind}`)}`,
+              name: `${project.translations[lang].title} — ${t(`projects.link.${link.kind}`)}`,
             })
           ).toHaveAttribute("href", link.href);
         }
       }
-      for (const project of [...PROJECT_LIST, ...SHOWCASE]) {
-        expect(hasTranslation(lang, project.descriptionKey)).toBe(true);
+      for (const project of catalog.projects) {
+        expect(project.translations[lang].description).toBeTruthy();
         expect(hasTranslation(lang, `projects.filter.${project.domain}`)).toBe(
           true
         );

@@ -14,6 +14,7 @@ import Link from "next/link";
 import {
   ADMIN_EXPERIENCES_PATH,
   ADMIN_PROFILE_PATH,
+  ADMIN_PROJECTS_PATH,
   ADMIN_PUBLICATIONS_PATH,
   ADMIN_TECHNOLOGIES_PATH,
 } from "@/lib/admin/config";
@@ -24,7 +25,6 @@ const navLink =
 const activeLink = "bg-primary/12 text-primary";
 
 const upcomingContent = [
-  { label: "Projetos", Icon: Layers },
   { label: "Textos e contato", Icon: FileText },
   { label: "SEO e currículos", Icon: Globe },
 ];
@@ -47,6 +47,12 @@ const implemented = [
     label: "Tecnologias",
     Icon: CodeXml,
     href: ADMIN_TECHNOLOGIES_PATH,
+  },
+  {
+    section: "projects",
+    label: "Projetos",
+    Icon: Layers,
+    href: ADMIN_PROJECTS_PATH,
   },
 ] as const;
 

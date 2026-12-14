@@ -1,6 +1,7 @@
 export const ADMIN_PATH = "/admin";
 export const ADMIN_EXPERIENCES_PATH = `${ADMIN_PATH}/experiencias`;
 export const ADMIN_PROFILE_PATH = `${ADMIN_PATH}/perfil`;
+export const ADMIN_PROJECTS_PATH = `${ADMIN_PATH}/projetos`;
 export const ADMIN_TECHNOLOGIES_PATH = `${ADMIN_PATH}/tecnologias`;
 export const ADMIN_PUBLICATIONS_PATH = `${ADMIN_PATH}/publicacoes`;
 export const ADMIN_LAYOUT_HEADER = "x-portfolio-admin-layout";

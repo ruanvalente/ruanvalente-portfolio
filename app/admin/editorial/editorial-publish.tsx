@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { PROJECT_PUBLISH_ENDPOINT } from "@/lib/admin/projects/contract";
 import type { ReviewedVersion } from "@/lib/admin/draft/publication";
 import { TECHNOLOGY_PUBLISH_ENDPOINT } from "@/lib/admin/technologies/contract";
 import { isGitHubNumber } from "@/lib/admin/publish/review-contract";
@@ -15,6 +16,16 @@ const sections = {
     confirmation: "Conferi a foto e os dois idiomas desta revisão.",
     cannotPublish:
       "Complete os textos em PT-BR e EN antes de enviar ao GitHub.",
+  },
+  projects: {
+    endpoint: PROJECT_PUBLISH_ENDPOINT,
+    noChanges: "A revisão salva é igual aos projetos publicados.",
+    invalid:
+      "Confira os links, os modelos e os dois idiomas dos projetos visíveis.",
+    confirmation:
+      "Conferi o catálogo, os destaques e os dois idiomas desta revisão.",
+    cannotPublish:
+      "Salve alterações válidas e complete os dois idiomas dos projetos visíveis.",
   },
   technologies: {
     endpoint: TECHNOLOGY_PUBLISH_ENDPOINT,
@@ -149,6 +160,7 @@ export function EditorialPublish({
       </label>
       <Button
         type="button"
+        className="h-auto min-h-11 max-w-full whitespace-normal wrap-anywhere"
         disabled={!confirmed || busy}
         onClick={() => void publish()}
       >

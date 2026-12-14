@@ -1,12 +1,15 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 
+import { projectCatalogFixture } from "@/test/fixtures/project-catalog";
+
 import {
   parseExperienceContent,
   publishedExperienceDraft,
 } from "@/lib/experiences";
 import {
   createExperiencePull,
+  createProjectPull,
   PublicationConflict,
   reviewedContent,
 } from "./content-pr";
@@ -169,6 +172,39 @@ describe("editorial GitHub writes", () => {
           draft: true,
         }),
       ],
+    ]);
+  });
+
+  it("writes only the projects catalog to the exact reviewed draft PR", async () => {
+    const gh = fakeGitHub();
+    const catalog = projectCatalogFixture();
+    const confirmed = vi.fn();
+    await expect(
+      createProjectPull(gh.client, version, catalog, confirmed)
+    ).resolves.toMatchObject({
+      status: "opened",
+      draft: true,
+    });
+    expect(confirmed).toHaveBeenCalled();
+    expect(gh.state.branch).toMatch(/^editorial\/projects-[a-f0-9]{64}$/);
+    expect(gh.writes("/git/trees")).toEqual([
+      [
+        "/git/trees",
+        {
+          base_tree: baseTree,
+          tree: [
+            {
+              path: "content/projects.json",
+              mode: "100644",
+              type: "blob",
+              content: expect.any(String),
+            },
+          ],
+        },
+      ],
+    ]);
+    expect(gh.writes("/pulls")).toEqual([
+      ["/pulls", expect.objectContaining({ base: "main", draft: true })],
     ]);
   });
 

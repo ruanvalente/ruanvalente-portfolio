@@ -11,6 +11,7 @@ import {
   publishedExperienceDraft,
   type ExperienceDraftContent,
 } from "@/lib/experiences";
+import type { ProjectCatalog } from "@/lib/project-catalog";
 import type { TechnologyCatalog } from "@/lib/technology-catalog";
 import type { DraftPortrait } from "@/lib/admin/profile/portrait-contract";
 import { isProfilePortrait, defaultPortrait } from "@/lib/profile-content";
@@ -35,6 +36,11 @@ const descriptions = {
     title: "content: update portfolio technologies",
     body: "Atualização editorial do catálogo de Tecnologias. Confira as referências, PT-BR e EN, e os checks antes do merge manual.",
   },
+  projects: {
+    path: "content/projects.json",
+    title: "content: update portfolio projects",
+    body: "Atualização editorial de Projetos e Destaques em PT-BR e EN. Confira o catálogo, os filtros e os checks antes do merge manual.",
+  },
   profile: {
     path: "content/profile.json",
     title: "content: update portfolio profile",
@@ -44,7 +50,7 @@ const descriptions = {
 
 type Section = keyof typeof descriptions;
 type Change =
-  | { section: "experiences" | "technologies"; file: string }
+  | { section: "experiences" | "technologies" | "projects"; file: string }
   | { section: "profile"; file: string; portrait: DraftPortrait | null };
 type ExpectedCommit = {
   section: Section;
@@ -340,6 +346,21 @@ export async function createTechnologyPull(
     github,
     version,
     { section: "technologies", file },
+    confirmSnapshot
+  );
+}
+
+export async function createProjectPull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  catalog: ProjectCatalog,
+  confirmSnapshot: () => Promise<void>
+) {
+  const file = await formatEditorialJson(catalog);
+  return createEditorialPull(
+    github,
+    version,
+    { section: "projects", file },
     confirmSnapshot
   );
 }
