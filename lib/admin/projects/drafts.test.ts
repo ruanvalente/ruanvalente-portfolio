@@ -1,17 +1,22 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { projectCatalogFixture } from "@/test/fixtures/project-catalog";
+import {
+  projectCatalogFixture,
+  projectExample,
+} from "@/test/fixtures/project-catalog";
 import {
   readProjectDraft,
   saveProjectDraft,
   validateProjectChanges,
 } from "./drafts";
 import { confirmProjectVersion } from "./publication";
+import { PROJECT_DRAFT_MAX_BYTES } from "./contract";
 
-const { get, put, Conflict } = vi.hoisted(() => ({
+const { get, put, readPublished, Conflict } = vi.hoisted(() => ({
   get: vi.fn(),
   put: vi.fn(),
+  readPublished: vi.fn(),
   Conflict: class extends Error {},
 }));
 
@@ -21,12 +26,8 @@ vi.mock("@vercel/blob", () => ({
   put,
   BlobPreconditionFailedError: Conflict,
 }));
-vi.mock("@/lib/published-projects", async () => ({
-  readPublishedProjects() {
-    const published = projectCatalogFixture();
-    published.projects[0].technologies = ["react"];
-    return published;
-  },
+vi.mock("@/lib/published-projects", () => ({
+  readPublishedProjects: readPublished,
 }));
 vi.mock("@/lib/published-technologies", () => ({
   readPublishedTechnologies: () => ({
@@ -46,13 +47,11 @@ const change = () => ({
   rebase: false,
 });
 
-function saved(catalog = projectCatalogFixture()) {
+function saved(catalog = projectCatalogFixture(), baseSha = store.baseSha) {
   get.mockResolvedValueOnce({
     statusCode: 200,
     blob: { etag: '"qa"' },
-    stream: new Response(
-      JSON.stringify({ baseSha: store.baseSha, revision, catalog })
-    ).body,
+    stream: new Response(JSON.stringify({ baseSha, revision, catalog })).body,
   });
 }
 
@@ -60,6 +59,9 @@ describe("project draft", () => {
   beforeEach(() => {
     get.mockReset().mockResolvedValue(null);
     put.mockReset().mockResolvedValue(null);
+    const published = projectCatalogFixture();
+    published.projects[0].technologies = ["react"];
+    readPublished.mockReset().mockReturnValue(published);
   });
 
   it("reads the baseline and creates the first revision in private storage", async () => {
@@ -95,6 +97,139 @@ describe("project draft", () => {
         ifMatch: '"qa"',
       })
     );
+  });
+
+  it("adds newly published projects to a confirmed rebase without replacing existing draft edits", async () => {
+    const before = projectCatalogFixture();
+    const incoming = structuredClone(before);
+    incoming.projects[0].translations["pt-BR"].title =
+      "Alteração ainda privada";
+    incoming.projects.reverse();
+    incoming.featured.reverse();
+
+    const published = readPublished();
+    const newProject = projectExample(
+      "new-published",
+      "Publicado depois do rascunho",
+      {
+        mock: "ninho",
+        technologies: ["react"],
+      }
+    );
+    published.projects.unshift(newProject);
+    published.featured.unshift(newProject.id);
+
+    saved(before, "b".repeat(40));
+    await expect(
+      saveProjectDraft(store, { ...change(), revision, catalog: incoming })
+    ).resolves.toBeNull();
+
+    saved(before, "b".repeat(40));
+    const result = await saveProjectDraft(store, {
+      ...change(),
+      revision,
+      catalog: incoming,
+      rebase: true,
+    });
+    expect(result?.catalog.projects).toEqual([
+      ...incoming.projects,
+      newProject,
+    ]);
+    expect(result?.catalog.featured).toEqual([
+      ...incoming.featured,
+      newProject.id,
+    ]);
+    expect(result?.baseSha).toBe(store.baseSha);
+    expect(result?.revision).not.toBe(revision);
+    expect(put).toHaveBeenCalledWith(
+      expect.any(String),
+      JSON.stringify(result),
+      expect.objectContaining({ ifMatch: '"qa"' })
+    );
+  });
+
+  it("restores newly published IDs from the publisher, not the rebase payload", async () => {
+    const before = projectCatalogFixture();
+    const published = readPublished();
+    const newProject = projectExample("new-published", "Original publicado", {
+      hidden: true,
+    });
+    published.projects.push(newProject);
+    const incoming = structuredClone(before);
+    incoming.projects.push(
+      projectExample(newProject.id, "Sobrescrita pelo cliente", {
+        mock: "ninho",
+      })
+    );
+    incoming.featured.push(newProject.id);
+
+    saved(before, "b".repeat(40));
+    const result = await saveProjectDraft(store, {
+      ...change(),
+      revision,
+      catalog: incoming,
+      rebase: true,
+    });
+    expect(result?.catalog.projects.at(-1)).toEqual(newProject);
+    expect(result?.catalog.featured).toEqual(before.featured);
+  });
+
+  it("does not silently restore an existing published ID an editor tried to remove", async () => {
+    const before = projectCatalogFixture();
+    const published = readPublished();
+    published.projects.push(
+      projectExample("new-published", "Original publicado")
+    );
+    const incoming = structuredClone(before);
+    incoming.projects.shift();
+
+    saved(before, "b".repeat(40));
+    await expect(
+      saveProjectDraft(store, {
+        ...change(),
+        revision,
+        catalog: incoming,
+        rebase: true,
+      })
+    ).rejects.toThrow("identificadores");
+    expect(put).not.toHaveBeenCalled();
+  });
+
+  it("keeps the prior revision if the combined UTF-8 draft exceeds the storage limit", async () => {
+    const translation = {
+      title: "€".repeat(120),
+      description: "€".repeat(600),
+    };
+    const project = (index: number) =>
+      projectExample(`project-${index}`, "", {
+        translations: { en: translation, "pt-BR": translation },
+      });
+    const before = {
+      ...projectCatalogFixture(),
+      projects: Array.from({ length: 30 }, (_, index) => project(index)),
+      featured: [],
+    };
+    const published = {
+      ...before,
+      projects: [
+        ...before.projects,
+        ...Array.from({ length: 20 }, (_, index) => project(index + 30)),
+      ],
+    };
+    expect(Buffer.byteLength(JSON.stringify(before))).toBeLessThan(
+      PROJECT_DRAFT_MAX_BYTES
+    );
+    readPublished.mockReturnValue(published);
+    saved(before, "b".repeat(40));
+    await expect(
+      saveProjectDraft(store, {
+        ...change(),
+        catalog: before,
+        revision,
+        rebase: true,
+      })
+    ).rejects.toThrow("limite de armazenamento");
+    expect(put).not.toHaveBeenCalled();
   });
 
   it("protects stable IDs and permits archived technology only in published uses", () => {

@@ -22,8 +22,10 @@ type Save = ProjectSnapshot & { rebase: boolean };
 const pathname = "portfolio-admin/v1/drafts/projects.json";
 const timeout = () => AbortSignal.timeout(4_000);
 
-export function validateProjectChanges(next: ProjectCatalog) {
-  const published = readPublishedProjects();
+export function validateProjectChanges(
+  next: ProjectCatalog,
+  published = readPublishedProjects()
+) {
   const ids = new Set(next.projects.map((project) => project.id));
   if (published.projects.some(({ id }) => !ids.has(id)))
     throw new ProjectCatalogError(
@@ -88,25 +90,62 @@ export function parseProjectWrite(input: unknown): Save {
   };
 }
 
+function reconcilePublishedAdditions(
+  submitted: ProjectCatalog,
+  before: ProjectCatalog,
+  published: ProjectCatalog
+) {
+  const known = new Set(before.projects.map(({ id }) => id));
+  const additions = published.projects.filter(({ id }) => !known.has(id));
+  if (!additions.length) return submitted;
+
+  const added = new Set(additions.map(({ id }) => id));
+  return parseProjectCatalog(
+    {
+      ...submitted,
+      projects: [
+        ...submitted.projects.filter(({ id }) => !added.has(id)),
+        ...additions,
+      ],
+      featured: [
+        ...submitted.featured.filter((id) => !added.has(id)),
+        ...published.featured.filter((id) => added.has(id)),
+      ],
+    },
+    true
+  );
+}
+
 export async function saveProjectDraft(config: ProjectStore, change: Save) {
   const current = await load(config);
   const before = current?.snapshot ?? fallback(config.baseSha);
+  const stale = before.baseSha !== config.baseSha;
   if (
     change.revision !== before.revision ||
     change.baseSha !== config.baseSha ||
-    (before.baseSha !== config.baseSha && !change.rebase)
+    (stale && !change.rebase)
   )
     return null;
 
-  validateProjectChanges(change.catalog);
+  const published = readPublishedProjects();
+  const catalog = stale
+    ? reconcilePublishedAdditions(change.catalog, before.catalog, published)
+    : change.catalog;
+  validateProjectChanges(catalog, published);
   const snapshot = {
     baseSha: config.baseSha,
     revision: crypto.randomUUID(),
-    catalog: change.catalog,
+    catalog,
   };
 
+  const body = JSON.stringify(snapshot);
+  if (new TextEncoder().encode(body).byteLength > PROJECT_DRAFT_MAX_BYTES)
+    throw new ProjectCatalogError(
+      "O rascunho atualizado excede o limite de armazenamento."
+    );
+
   try {
-    await put(pathname, JSON.stringify(snapshot), {
+    await put(pathname, body, {
       token: config.token,
       access: "private",
       contentType: "application/json",
