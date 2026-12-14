@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { COPY_PUBLISH_ENDPOINT } from "@/lib/admin/copy/contract";
 import { PROJECT_PUBLISH_ENDPOINT } from "@/lib/admin/projects/contract";
 import type { ReviewedVersion } from "@/lib/admin/draft/publication";
 import { TECHNOLOGY_PUBLISH_ENDPOINT } from "@/lib/admin/technologies/contract";
@@ -10,6 +11,13 @@ import { SEO_PUBLISH_ENDPOINT } from "@/lib/admin/seo/contract";
 import { isGitHubNumber } from "@/lib/admin/publish/review-contract";
 
 const sections = {
+  copy: {
+    endpoint: COPY_PUBLISH_ENDPOINT,
+    noChanges: "A revisão salva é igual aos textos publicados.",
+    invalid: "Confira os textos e os destinos de contato.",
+    confirmation: "Conferi os dois idiomas e os links desta revisão.",
+    cannotPublish: "Salve alterações válidas antes de enviar ao GitHub.",
+  },
   seo: {
     endpoint: SEO_PUBLISH_ENDPOINT,
     noChanges: "A revisão salva é igual ao SEO publicado.",

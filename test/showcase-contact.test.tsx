@@ -1,3 +1,4 @@
+import copyData from "@/content/copy.json";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -12,6 +13,8 @@ import { LanguageProvider } from "@/context/language-context";
 import { SITE_EMAIL } from "@/lib/site";
 import { createTranslator } from "@/lib/i18n";
 import type { Language } from "@/types";
+
+const copyLabels = copyData.strings;
 
 const t = createTranslator("en");
 
@@ -128,9 +131,18 @@ describe("ContactForm", () => {
     const user = userEvent.setup();
     const { container } = renderWithLanguage(<ContactForm />);
 
-    await user.type(screen.getByLabelText("Name"), "Test name");
-    await user.type(screen.getByLabelText("Email"), "test@example.test");
-    await user.type(screen.getByLabelText("Message"), "Test message");
+    await user.type(
+      screen.getByLabelText(copyLabels["en"]["contact.form.name"]),
+      "Test name"
+    );
+    await user.type(
+      screen.getByLabelText(copyLabels.en["contact.form.email"]),
+      "test@example.test"
+    );
+    await user.type(
+      screen.getByLabelText(copyLabels["en"]["contact.form.message"]),
+      "Test message"
+    );
 
     const form = container.querySelector("form");
     expect(form).not.toBeNull();
@@ -143,15 +155,30 @@ describe("ContactForm", () => {
     vi.stubGlobal("location", { assign });
     renderWithLanguage(<ContactForm />);
 
-    const submit = screen.getByRole("button", { name: "Open email app" });
+    const submit = screen.getByRole("button", {
+      name: copyLabels["en"]["contact.form.openMail"],
+    });
     await user.click(submit);
-    expect(screen.getByLabelText("Name")).toBeInvalid();
-    await user.type(screen.getByLabelText("Name"), "Test name");
-    await user.type(screen.getByLabelText("Email"), "invalid email");
-    await user.type(screen.getByLabelText("Message"), "Test message");
+    expect(
+      screen.getByLabelText(copyLabels["en"]["contact.form.name"])
+    ).toBeInvalid();
+    await user.type(
+      screen.getByLabelText(copyLabels["en"]["contact.form.name"]),
+      "Test name"
+    );
+    await user.type(
+      screen.getByLabelText(copyLabels.en["contact.form.email"]),
+      "invalid email"
+    );
+    await user.type(
+      screen.getByLabelText(copyLabels["en"]["contact.form.message"]),
+      "Test message"
+    );
     await user.click(submit);
 
-    expect(screen.getByLabelText("Email")).toBeInvalid();
+    expect(
+      screen.getByLabelText(copyLabels.en["contact.form.email"])
+    ).toBeInvalid();
     expect(assign).not.toHaveBeenCalled();
   });
 
@@ -167,10 +194,23 @@ describe("ContactForm", () => {
     vi.stubGlobal("location", { assign });
     renderWithLanguage(<ContactForm />);
 
-    await user.type(screen.getByLabelText("Name"), "Ana");
-    await user.type(screen.getByLabelText("Email"), "ana@example.com");
-    await user.type(screen.getByLabelText("Message"), "Hello!");
-    await user.click(screen.getByRole("button", { name: "Open email app" }));
+    await user.type(
+      screen.getByLabelText(copyLabels["en"]["contact.form.name"]),
+      "Ana"
+    );
+    await user.type(
+      screen.getByLabelText(copyLabels.en["contact.form.email"]),
+      "ana@example.com"
+    );
+    await user.type(
+      screen.getByLabelText(copyLabels["en"]["contact.form.message"]),
+      "Hello!"
+    );
+    await user.click(
+      screen.getByRole("button", {
+        name: copyLabels["en"]["contact.form.openMail"],
+      })
+    );
 
     expect(assign).toHaveBeenCalledWith(
       buildMailto("Ana", "ana@example.com", "Hello!")
@@ -188,10 +228,14 @@ describe("CopyEmailButton", () => {
     });
     renderWithLanguage(<CopyEmailButton />);
 
-    await user.click(screen.getByRole("button", { name: "Copy email" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["contact.copy"] })
+    );
 
     expect(writeText).toHaveBeenCalledWith(SITE_EMAIL);
-    expect(await screen.findByText("Email copied")).toBeInTheDocument();
+    expect(
+      await screen.findByText(copyLabels["en"]["contact.copied"])
+    ).toBeInTheDocument();
   });
 
   it("falls back to execCommand without navigator.clipboard", async () => {
@@ -201,10 +245,14 @@ describe("CopyEmailButton", () => {
     document.execCommand = execCommand as typeof document.execCommand;
     renderWithLanguage(<CopyEmailButton />);
 
-    await user.click(screen.getByRole("button", { name: "Copy email" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["contact.copy"] })
+    );
 
     expect(execCommand).toHaveBeenCalledWith("copy");
-    expect(await screen.findByText("Email copied")).toBeInTheDocument();
+    expect(
+      await screen.findByText(copyLabels["en"]["contact.copied"])
+    ).toBeInTheDocument();
   });
 
   it("shows localized failure and a keyboard-selectable address if neither method works", async () => {
@@ -216,14 +264,18 @@ describe("CopyEmailButton", () => {
     document.execCommand = vi.fn(() => false);
     renderWithLanguage(<CopyEmailButton />, "pt-BR");
 
-    await user.click(screen.getByRole("button", { name: "Copiar e-mail" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["pt-BR"]["contact.copy"] })
+    );
 
-    expect(screen.queryByText("E-mail copiado")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(copyLabels["pt-BR"]["contact.copied"])
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Não foi possível copiar o e-mail. Copie o endereço manualmente."
+      copyLabels["pt-BR"]["contact.copyError"]
     );
     const address = screen.getByRole("textbox", {
-      name: "Endereço de e-mail para copiar manualmente",
+      name: copyLabels["pt-BR"]["contact.copyAddress"],
     }) as HTMLInputElement;
     await user.tab();
     expect(address).toHaveFocus();

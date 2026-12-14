@@ -1,6 +1,9 @@
+import copyData from "../../content/copy.json";
 import { expect, test } from "@playwright/test";
 import { adminQaOrigin } from "../fixtures/admin";
 import { signInAdminFixture as signIn } from "../fixtures/admin-session";
+
+const copyLabels = copyData.strings;
 
 test.use({ baseURL: adminQaOrigin });
 
@@ -35,7 +38,10 @@ test("protects the editorial shell and links only implemented sections", async (
     "/admin/tecnologias"
   );
   await expect(
-    nav.getByRole("link", { name: "Projetos", exact: true })
+    nav.getByRole("link", {
+      name: copyLabels["pt-BR"]["nav.projects"],
+      exact: true,
+    })
   ).toHaveAttribute("href", "/admin/projetos");
   await expect(nav.getByRole("link", { name: "Publicações" })).toHaveAttribute(
     "href",
@@ -55,7 +61,7 @@ test("protects the editorial shell and links only implemented sections", async (
 
   await page.getByRole("link", { name: "Ver site" }).click();
   await expect(
-    page.getByRole("navigation", { name: "Navegação principal" })
+    page.getByRole("navigation", { name: copyLabels["pt-BR"]["nav.primary"] })
   ).toBeVisible();
   await expect(
     page.getByRole("navigation", { name: "Navegação do painel" })
@@ -99,7 +105,14 @@ test("supports keyboard disclosure and preserves the unsaved draft on mobile", a
   await expect(page.getByRole("link", { name: "Tecnologias" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("link", { name: "Projetos", exact: true })
+    page.getByRole("link", { name: "Textos e contato" })
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", {
+      name: copyLabels["pt-BR"]["nav.projects"],
+      exact: true,
+    })
   ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(

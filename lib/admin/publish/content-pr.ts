@@ -11,6 +11,7 @@ import {
   publishedExperienceDraft,
   type ExperienceDraftContent,
 } from "@/lib/experiences";
+import type { PortfolioCopy } from "@/lib/copy-content";
 import {
   isSeoImagePath,
   type SeoContent,
@@ -31,6 +32,11 @@ import {
 const baseBranch = "main";
 
 const descriptions = {
+  copy: {
+    path: "content/copy.json",
+    title: "content: update portfolio copy",
+    body: "Atualização de Textos e contato em PT-BR e EN. Confira os destinos e os checks antes do merge manual.",
+  },
   experiences: {
     path: "content/experiences.json",
     title: "content: update portfolio experiences",
@@ -60,6 +66,7 @@ const descriptions = {
 
 type Section = keyof typeof descriptions;
 type Change =
+  | { section: "copy"; file: string }
   | { section: "experiences" | "technologies" | "projects"; file: string }
   | { section: "profile"; file: string; portrait: DraftPortrait | null }
   | { section: "seo"; file: string; images: SeoImage[] };
@@ -394,6 +401,21 @@ export async function createProjectPull(
     github,
     version,
     { section: "projects", file },
+    confirmSnapshot
+  );
+}
+
+export async function createCopyPull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  copy: PortfolioCopy,
+  confirmSnapshot: () => Promise<void>
+) {
+  const file = await formatEditorialJson(copy);
+  return createEditorialPull(
+    github,
+    version,
+    { section: "copy", file },
     confirmSnapshot
   );
 }

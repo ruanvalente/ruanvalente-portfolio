@@ -1,19 +1,19 @@
 import { SectionHeader, SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
 
-const FOCUS_ITEMS = [
-  "about.focus.item1",
-  "about.focus.item2",
-  "about.focus.item3",
-  "about.focus.item4",
-  "about.focus.item5",
-  "about.focus.item6",
-] as const;
+import { principleKey, type PortfolioCopy } from "@/lib/copy-content";
+import publishedCopy from "@/content/copy.json";
 
-export function PrinciplesSection({ t }: { t: Translator }) {
+export function PrinciplesSection({
+  t,
+  order = publishedCopy.principles as PortfolioCopy["principles"],
+}: {
+  t: Translator;
+  order?: PortfolioCopy["principles"];
+}) {
   return (
     <section id="principles" className="section scroll-mt-16 py-20 lg:py-24">
-      <div className="wrap">
+      <div className="wrap wrap-anywhere">
         <SectionHeader
           title={
             <SectionTitle
@@ -26,16 +26,16 @@ export function PrinciplesSection({ t }: { t: Translator }) {
         />
 
         <ol className="grid gap-space-md md:grid-cols-2">
-          {FOCUS_ITEMS.map((key, index) => (
+          {order.map((id, index) => (
             <li
-              key={key}
+              key={id}
               className="flex items-start gap-space-md border-t border-border/60 pt-space-md"
             >
               <span className="font-mono text-label-sm text-primary">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="text-body-md text-muted-foreground">
-                {t(key)}
+                {t(principleKey(id))}
               </span>
             </li>
           ))}
