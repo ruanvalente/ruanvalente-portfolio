@@ -79,7 +79,7 @@ export function HeroSection({
     <section id="hero" className="pb-12 pt-24 sm:pb-16 sm:pt-32">
       <div className="wrap">
         <div className={styles.opening}>
-          <div className={styles.copy}>
+          <div data-opening-copy className={styles.copy}>
             <p
               data-hero-motion
               className="mb-3 text-label-md text-muted-foreground"
@@ -107,7 +107,11 @@ export function HeroSection({
             </p>
           </div>
 
-          <figure data-ui="portrait" className={styles.portrait}>
+          <figure
+            data-opening-portrait
+            data-ui="portrait"
+            className={styles.portrait}
+          >
             <div
               className={`${styles.picture} relative aspect-square overflow-hidden rounded-full border border-border/80 bg-surface-container`}
             >
