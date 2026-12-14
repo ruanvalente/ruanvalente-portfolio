@@ -126,7 +126,7 @@ function InteractiveCopper() {
   return (
     <>
       <CopperStage surface={surface} state={state} />
-      <div className="px-3 pb-2">
+      <div className="px-3 pt-2 pb-2">
         <div className="grid grid-cols-2 items-center gap-2">
           <button
             type="button"
@@ -176,7 +176,7 @@ export function ShowcaseStudy() {
       ) : (
         <>
           <CopperStage />
-          <div className="px-3 pb-2">
+          <div className="px-3 pt-2 pb-2">
             <div className="min-h-11" />
             <p className={statusText}>{t("showcase.study.static")}</p>
           </div>
