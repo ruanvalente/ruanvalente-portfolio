@@ -10,10 +10,12 @@ export function ShowcaseSection({
   t,
   lang = "en",
   catalog = readPublishedProjects(),
+  enableCopperStudy = false,
 }: {
   t: Translator;
   lang?: Language;
   catalog?: ProjectCatalog;
+  enableCopperStudy?: boolean;
 }) {
   const { featured } = displayedProjects(catalog);
   return (
@@ -35,6 +37,7 @@ export function ShowcaseSection({
           {featured.map((item) => (
             <ShowcaseCard
               key={item.id}
+              showCopperStudy={item.id === "vero-preco" && enableCopperStudy}
               item={{
                 id: item.id,
                 domain: item.domain,

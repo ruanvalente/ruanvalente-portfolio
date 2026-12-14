@@ -16,6 +16,9 @@ import type { Language } from "@/types";
 export function PortfolioHome({ lang }: { lang: Language }) {
   const t = createTranslator(lang);
   const { copy, portrait } = profileForLanguage(lang);
+  const enableCopperStudy =
+    process.env.VERCEL_ENV === "preview" ||
+    (!process.env.VERCEL_ENV && process.env.SHOWCASE_3D_SPIKE === "1");
 
   return (
     <main id="main" className="bg-background text-foreground">
@@ -24,7 +27,11 @@ export function PortfolioHome({ lang }: { lang: Language }) {
         <MarqueeSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
-        <ShowcaseSection t={t} lang={lang} />
+        <ShowcaseSection
+          t={t}
+          lang={lang}
+          enableCopperStudy={enableCopperStudy}
+        />
       </SectionReveal>
       <SectionReveal>
         <ProjectsSection t={t} lang={lang} />

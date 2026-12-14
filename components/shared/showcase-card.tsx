@@ -3,11 +3,18 @@
 import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { ShowcaseStudy } from "./showcase-study";
 import { ShowcaseMock } from "./showcase-mocks";
 import type { ShowcaseModel } from "@/lib/project-catalog";
 import { useLanguage } from "@/context/language-context";
 
-export function ShowcaseCard({ item }: { item: ShowcaseModel }) {
+export function ShowcaseCard({
+  item,
+  showCopperStudy = false,
+}: {
+  item: ShowcaseModel;
+  showCopperStudy?: boolean;
+}) {
   const { t } = useLanguage();
   return (
     <article
@@ -69,6 +76,7 @@ export function ShowcaseCard({ item }: { item: ShowcaseModel }) {
         >
           <ShowcaseMock mock={item.mock} />
         </div>
+        {showCopperStudy && <ShowcaseStudy />}
       </div>
     </article>
   );

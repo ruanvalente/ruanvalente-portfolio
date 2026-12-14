@@ -34,7 +34,7 @@ export default defineConfig({
       url: baseURL,
       timeout: 45_000,
       reuseExistingServer: false,
-      env: { ADMIN_AUTH_ENABLED: "false" },
+      env: { ADMIN_AUTH_ENABLED: "false", SHOWCASE_3D_SPIKE: "1" },
     },
     {
       command: "bun run start --hostname 127.0.0.1 --port 4183",
