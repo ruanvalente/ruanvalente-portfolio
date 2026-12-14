@@ -138,6 +138,10 @@ test("returns to the illustration after WebGL context loss", async ({
   await figure.getByRole("button", { name: "Explore in 3D" }).click();
   const canvas = figure.locator("canvas");
   await expect(canvas).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(
+    figure.getByRole("button", { name: "Rotate piece" })
+  ).toBeFocused();
   await canvas.evaluate((element: HTMLCanvasElement) => {
     const extension = element
       .getContext("webgl2")

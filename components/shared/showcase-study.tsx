@@ -65,6 +65,8 @@ type StudyState = "static" | "loading" | "ready" | "unavailable";
 function InteractiveCopper() {
   const { t } = useLanguage();
   const surface = useRef<HTMLDivElement>(null);
+  const toggleButton = useRef<HTMLButtonElement>(null);
+  const rotateButton = useRef<HTMLButtonElement>(null);
   const request = useRef<AbortController | null>(null);
   const scene = useRef<SceneHandle | null>(null);
   const [state, setState] = useState<StudyState>("static");
@@ -72,6 +74,9 @@ function InteractiveCopper() {
   useEffect(() => () => request.current?.abort(), []);
 
   function showStatic(next: "static" | "unavailable") {
+    if (document.activeElement === rotateButton.current) {
+      toggleButton.current?.focus({ preventScroll: true });
+    }
     request.current?.abort();
     request.current = null;
     scene.current = null;
@@ -131,6 +136,7 @@ function InteractiveCopper() {
           <button
             type="button"
             aria-disabled={loading}
+            ref={toggleButton}
             onClick={() => {
               if (showing3D) showStatic("static");
               else void explore();
@@ -142,6 +148,7 @@ function InteractiveCopper() {
           {showing3D && (
             <button
               type="button"
+              ref={rotateButton}
               onClick={() => scene.current?.rotate()}
               className={`${toolButton} justify-self-end`}
             >

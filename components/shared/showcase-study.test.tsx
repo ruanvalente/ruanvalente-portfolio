@@ -79,12 +79,28 @@ describe("the Showcase opt-in", () => {
   it("disposes on context loss and allows a new attempt", async () => {
     renderStudy();
     await openScene();
+    screen.getByRole("button", { name: "Girar peça" }).focus();
     const onContextLost = vi.mocked(mountCopperStudy).mock.calls[0][3];
     act(onContextLost);
     expect(await screen.findByText(/3D indisponível/)).toBeVisible();
+    expect(explore()).toHaveFocus();
     expect(dispose).toHaveBeenCalledOnce();
     await openScene();
     expect(mountCopperStudy).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not move focus back into the study if the visitor left it", async () => {
+    renderStudy();
+    await openScene();
+    const outside = document.createElement("button");
+    document.body.append(outside);
+    try {
+      outside.focus();
+      act(vi.mocked(mountCopperStudy).mock.calls[0][3]);
+      expect(outside).toHaveFocus();
+    } finally {
+      outside.remove();
+    }
   });
 
   it("returns to a static illustration and disposes when motion preference changes", async () => {
