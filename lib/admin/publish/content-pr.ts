@@ -11,6 +11,11 @@ import {
   publishedExperienceDraft,
   type ExperienceDraftContent,
 } from "@/lib/experiences";
+import {
+  isSeoImagePath,
+  type SeoContent,
+  type SeoImage,
+} from "@/lib/seo-content";
 import type { ProjectCatalog } from "@/lib/project-catalog";
 import type { TechnologyCatalog } from "@/lib/technology-catalog";
 import type { DraftPortrait } from "@/lib/admin/profile/portrait-contract";
@@ -41,6 +46,11 @@ const descriptions = {
     title: "content: update portfolio projects",
     body: "Atualização editorial de Projetos e Destaques em PT-BR e EN. Confira o catálogo, os filtros e os checks antes do merge manual.",
   },
+  seo: {
+    path: "content/seo.json",
+    title: "content: update portfolio SEO",
+    body: "Atualização editorial de SEO em PT-BR e EN. Confira títulos, descrições, imagens e os checks antes do merge manual.",
+  },
   profile: {
     path: "content/profile.json",
     title: "content: update portfolio profile",
@@ -51,7 +61,8 @@ const descriptions = {
 type Section = keyof typeof descriptions;
 type Change =
   | { section: "experiences" | "technologies" | "projects"; file: string }
-  | { section: "profile"; file: string; portrait: DraftPortrait | null };
+  | { section: "profile"; file: string; portrait: DraftPortrait | null }
+  | { section: "seo"; file: string; images: SeoImage[] };
 type ExpectedCommit = {
   section: Section;
   branch: string;
@@ -155,6 +166,28 @@ async function editorialFiles(github: EditorialGitHub, change: Change) {
     type: "blob",
     content: change.file,
   };
+  if (change.section === "seo") {
+    const images = [
+      ...new Map(change.images.map((image) => [image.path, image])).values(),
+    ];
+    if (images.length > 2 || images.some(({ path }) => !isSeoImagePath(path)))
+      throw new Error("Invalid SEO assets");
+    const files = await Promise.all(
+      images.map(async ({ path, base64 }) => {
+        const { sha } = await github.post<{ sha: string }>("/git/blobs", {
+          encoding: "base64",
+          content: base64,
+        });
+        return {
+          path: `public${path}`,
+          mode: "100644",
+          type: "blob",
+          sha: readSha(sha),
+        };
+      })
+    );
+    return [content, ...files];
+  }
   if (change.section !== "profile" || !change.portrait) return [content];
 
   const { path, base64 } = change.portrait;
@@ -361,6 +394,21 @@ export async function createProjectPull(
     github,
     version,
     { section: "projects", file },
+    confirmSnapshot
+  );
+}
+
+export async function createSeoPull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  change: { content: SeoContent; images: SeoImage[] },
+  confirmSnapshot: () => Promise<void>
+) {
+  const file = await formatEditorialJson(change.content);
+  return createEditorialPull(
+    github,
+    version,
+    { section: "seo", file, images: change.images },
     confirmSnapshot
   );
 }

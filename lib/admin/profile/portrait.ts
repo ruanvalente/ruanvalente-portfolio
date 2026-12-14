@@ -49,59 +49,76 @@ function validateHeader(bytes: Buffer, mime: string) {
   return format;
 }
 
-function withinDimensions(width: number, height: number) {
+type ImageSpec = {
+  width: number;
+  height: number;
+  budget: number;
+  prefix: string;
+};
+
+const profileSpec = {
+  width: PROFILE_PORTRAIT_SIZE,
+  height: PROFILE_PORTRAIT_SIZE,
+  budget: PROFILE_PORTRAIT_MAX_BYTES,
+  prefix: "profile",
+};
+
+function withinDimensions(width: number, height: number, spec: ImageSpec) {
   return (
-    Math.min(width, height) >= PROFILE_PORTRAIT_SIZE &&
+    width >= spec.width &&
+    height >= spec.height &&
     Math.max(width, height) <= maxEdge
   );
 }
 
-async function compressProfileImage(input: Sharp) {
+async function compressImage(input: Sharp, spec: ImageSpec) {
   const cropped = input
     .autoOrient()
-    .resize(PROFILE_PORTRAIT_SIZE, PROFILE_PORTRAIT_SIZE, { fit: "cover" });
+    .resize(spec.width, spec.height, { fit: "cover" });
   const preferred = await cropped.clone().webp({ quality: 80 }).toBuffer();
-  if (preferred.length <= PROFILE_PORTRAIT_MAX_BYTES) return preferred;
+  if (preferred.length <= spec.budget) return preferred;
 
   const compact = await cropped.webp({ quality: 62 }).toBuffer();
-  if (compact.length > PROFILE_PORTRAIT_MAX_BYTES) {
+  if (compact.length > spec.budget) {
     throw new ProfilePortraitError("image-budget");
   }
   return compact;
 }
 
-function publishedPortraitPath(bytes: Buffer) {
+function publishedPath(bytes: Buffer, spec: ImageSpec) {
   const id = createHash("sha256").update(bytes).digest("hex").slice(0, 32);
-  return `/portfolio-profile-${id}.webp`;
+  return `/portfolio-${spec.prefix}-${id}.webp`;
 }
 
-export function checkedDraftPortrait(
+export function checkedDraftImage(
   value: unknown,
-  path: string
+  path: string,
+  spec: ImageSpec
 ): DraftPortrait {
   const item = value as Partial<DraftPortrait> | null;
   if (
     item?.path !== path ||
     typeof item.base64 !== "string" ||
-    item.base64.length > Math.ceil(PROFILE_PORTRAIT_MAX_BYTES / 3) * 4
+    item.base64.length > Math.ceil(spec.budget / 3) * 4
   ) {
     throw new Error("Invalid stored profile portrait");
   }
   const bytes = Buffer.from(item.base64, "base64");
   if (
-    bytes.length > PROFILE_PORTRAIT_MAX_BYTES ||
+    bytes.length > spec.budget ||
     realFormat(bytes) !== "webp" ||
     bytes.toString("base64") !== item.base64 ||
-    publishedPortraitPath(bytes) !== path
+    publishedPath(bytes, spec) !== path
   ) {
     throw new Error("Invalid stored profile portrait");
   }
   return { path, base64: item.base64 };
 }
 
-export async function normalizeProfilePortrait(
+export async function normalizeEditorialImage(
   bytes: Buffer,
-  mime: string
+  mime: string,
+  spec: ImageSpec
 ): Promise<DraftPortrait> {
   const format = validateHeader(bytes, mime);
   try {
@@ -113,17 +130,25 @@ export async function normalizeProfilePortrait(
     if (metadata.format !== format || (metadata.pages ?? 1) !== 1) {
       throw new ProfilePortraitError("type");
     }
-    if (!withinDimensions(metadata.width, metadata.height)) {
+    if (!withinDimensions(metadata.width, metadata.height, spec)) {
       throw new ProfilePortraitError("dimensions");
     }
 
-    const optimized = await compressProfileImage(image);
+    const optimized = await compressImage(image, spec);
     return {
-      path: publishedPortraitPath(optimized),
+      path: publishedPath(optimized, spec),
       base64: optimized.toString("base64"),
     };
   } catch (error) {
     if (error instanceof ProfilePortraitError) throw error;
     throw new ProfilePortraitError("type");
   }
+}
+
+export function checkedDraftPortrait(value: unknown, path: string) {
+  return checkedDraftImage(value, path, profileSpec);
+}
+
+export function normalizeProfilePortrait(bytes: Buffer, mime: string) {
+  return normalizeEditorialImage(bytes, mime, profileSpec);
 }

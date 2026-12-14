@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
+import published from "@/content/seo.json";
 import RootLayout, { generateMetadata, generateViewport } from "@/app/layout";
 import { ADMIN_LAYOUT_HEADER } from "@/lib/admin/config";
 import { SITE_AUTHOR, SITE_URL } from "@/lib/site";
@@ -39,13 +40,14 @@ it.each([
   ["unsupported", "en_US", "Software Engineer", "/", "/opengraph-image"],
 ])(
   "generates consistent search and social metadata for %s",
-  async (value, locale, role, path, imagePath) => {
+  async (value, locale, _role, path, imagePath) => {
     requestHeaders.set("x-portfolio-language", value);
     cookieStore.set("language", { value: locale === "pt_BR" ? "en" : "pt-BR" });
     const metadata = await generateMetadata();
 
+    const copy = path === "/pt-br" ? published["pt-BR"] : published.en;
     expect(metadata).toMatchObject({
-      title: expect.stringContaining(role),
+      title: copy.title,
       alternates: {
         canonical: path,
         languages: { en: "/", "pt-BR": "/pt-br", "x-default": "/" },
@@ -59,7 +61,12 @@ it.each([
       twitter: {
         title: metadata.title,
         description: metadata.description,
-        images: [{ url: imagePath, alt: metadata.title }],
+        images: [
+          {
+            url: copy.image ?? imagePath,
+            alt: copy.image ? copy.alt : metadata.title,
+          },
+        ],
       },
       robots: { index: true, follow: true },
     });

@@ -19,6 +19,7 @@ import {
   ADMIN_PROJECTS_PATH,
   ADMIN_PUBLICATIONS_PATH,
   ADMIN_TECHNOLOGIES_PATH,
+  ADMIN_SEO_PATH,
 } from "@/lib/admin/config";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,7 @@ const activeLink = "bg-primary/12 text-primary";
 
 const upcomingContent = [
   { label: "Textos e contato", Icon: FileText },
-  { label: "SEO e currículos", Icon: Globe },
+  { label: "Currículos", Icon: Globe },
 ];
 
 const implemented = [
@@ -56,6 +57,7 @@ const implemented = [
     Icon: Layers,
     href: ADMIN_PROJECTS_PATH,
   },
+  { section: "seo", label: "SEO", Icon: Globe, href: ADMIN_SEO_PATH },
 ] as const;
 
 const editorialFlow = [

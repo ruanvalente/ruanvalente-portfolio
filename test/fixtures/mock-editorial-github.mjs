@@ -262,6 +262,26 @@ export function mockEditorialGitHub(agent) {
       ].includes(content?.path) && tree.length === 1;
     const noOtherProfileFiles =
       content?.path === "content/profile.json" && tree.length <= 2;
+    if (content?.path === "content/seo.json") {
+      const value = JSON.parse(content.content);
+      const images = [value.en.image, value["pt-BR"].image].map(
+        (path) => `public${path}`
+      );
+      const assets = tree.slice(1);
+      if (
+        assets.length > 2 ||
+        assets.some(
+          ({ path, sha }) =>
+            !/^public\/portfolio-og-[a-f0-9]{32}\.webp$/.test(path) ||
+            !media.has(sha) ||
+            !images.includes(path)
+        )
+      )
+        return [422];
+      const sha = hash(body);
+      trees.set(sha, content.content);
+      return [201, { sha }];
+    }
     if (!contentOnly && !noOtherProfileFiles) return [422];
     if (
       photo &&
@@ -286,7 +306,7 @@ export function mockEditorialGitHub(agent) {
   intercept("POST", `${prefix}/git/refs`, ({ body }) => {
     const { ref, sha } = JSON.parse(body);
     if (
-      !/^refs\/heads\/editorial\/(?:experiences|profile|technologies|projects)-[a-f0-9]{64}$/.test(
+      !/^refs\/heads\/editorial\/(?:experiences|profile|technologies|projects|seo)-[a-f0-9]{64}$/.test(
         ref
       )
     )

@@ -38,7 +38,7 @@ async function boundedBody(stream: ReadableStream<Uint8Array> | null) {
   return bytes;
 }
 
-export async function readProfileForm(request: Request) {
+export async function readBoundedEditorialForm(request: Request) {
   const contentType = request.headers.get("content-type");
   if (!contentType?.startsWith("multipart/form-data;"))
     throw new Error("Invalid profile form type");
@@ -46,9 +46,13 @@ export async function readProfileForm(request: Request) {
     throw new ProfilePortraitError("size");
 
   const body = await boundedBody(request.body);
-  const form = await new Response(body.buffer, {
+  return new Response(body.buffer, {
     headers: { "Content-Type": contentType },
   }).formData();
+}
+
+export async function readProfileForm(request: Request) {
+  const form = await readBoundedEditorialForm(request);
   const version = parseProfileDraftVersion(
     form.get("baseSha"),
     form.get("revision")

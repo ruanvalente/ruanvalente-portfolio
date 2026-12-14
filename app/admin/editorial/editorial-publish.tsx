@@ -6,9 +6,18 @@ import { Button } from "@/components/ui/button";
 import { PROJECT_PUBLISH_ENDPOINT } from "@/lib/admin/projects/contract";
 import type { ReviewedVersion } from "@/lib/admin/draft/publication";
 import { TECHNOLOGY_PUBLISH_ENDPOINT } from "@/lib/admin/technologies/contract";
+import { SEO_PUBLISH_ENDPOINT } from "@/lib/admin/seo/contract";
 import { isGitHubNumber } from "@/lib/admin/publish/review-contract";
 
 const sections = {
+  seo: {
+    endpoint: SEO_PUBLISH_ENDPOINT,
+    noChanges: "A revisão salva é igual ao SEO publicado.",
+    invalid: "Confira os campos e a imagem de cada idioma.",
+    confirmation: "Conferi a prévia de SEO em PT-BR e EN.",
+    cannotPublish:
+      "Complete os campos obrigatórios nos dois idiomas e salve uma revisão atual.",
+  },
   profile: {
     endpoint: "/api/admin/publish/profile",
     noChanges: "A revisão salva é igual ao perfil que já está no ar.",
