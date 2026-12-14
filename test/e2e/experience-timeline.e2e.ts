@@ -1,0 +1,92 @@
+import { expect, test } from "@playwright/test";
+
+import copy from "../../content/copy.json";
+import content from "../../content/experiences.json";
+
+test("alternates desktop cards without changing reading or keyboard order", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const navigation = page
+    .getByRole("navigation", { name: copy.strings.en["nav.primary"] })
+    .getByRole("link", {
+      name: copy.strings.en["nav.experience"],
+      exact: true,
+    });
+  await navigation.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#experience$/);
+
+  const section = page.locator("#experience");
+  const timeline = section.locator("[data-ui=career-path]");
+  const cards = timeline.locator(":scope > li > .card");
+  const headings = timeline.getByRole("heading", { level: 3 });
+  await expect(headings).toHaveText(
+    content.experiences.map(({ translations }) => translations.en.title)
+  );
+  const rail = (await timeline.boundingBox())!;
+  const [left, right, third] = await Promise.all(
+    [0, 1, 2].map((index) => cards.nth(index).boundingBox())
+  );
+  const center = rail.x + rail.width / 2;
+  expect(left!.x + left!.width).toBeLessThan(center);
+  expect(right!.x).toBeGreaterThan(center);
+  expect(third!.x).toBeCloseTo(left!.x, 0);
+  expect(right!.y).toBeGreaterThan(left!.y);
+
+  const summaries = timeline.locator("summary");
+  await summaries.first().focus();
+  await page.keyboard.press("Enter");
+  await expect(cards.first().locator("details")).toHaveAttribute("open", "");
+  await page.keyboard.press("Tab");
+  await expect(summaries.nth(1)).toBeFocused();
+});
+
+test.describe("the static mobile timeline", () => {
+  test.use({ viewport: { width: 320, height: 640 }, javaScriptEnabled: false });
+
+  test("fits the section at 200% text and keeps native disclosure available", async ({
+    page,
+  }) => {
+    await page.route("**/pt-br", async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(
+        "</head>",
+        "<style>html { font-size: 200% !important; }</style></head>"
+      );
+      await route.fulfill({ response, body });
+    });
+    await page.goto("/pt-br#experience", { waitUntil: "domcontentloaded" });
+    const section = page.locator("#experience");
+    const timeline = section.locator("[data-ui=career-path]");
+    const cards = timeline.locator(":scope > li > .card");
+    const headings = timeline.getByRole("heading", { level: 3 });
+    await expect(headings).toHaveText(
+      content.experiences.map(({ translations }) => translations["pt-BR"].title)
+    );
+    await expect(timeline.locator(":scope > li").first()).toHaveAttribute(
+      "data-current",
+      "true"
+    );
+    expect(
+      await page
+        .locator("html")
+        .evaluate((root) => getComputedStyle(root).fontSize)
+    ).toBe("32px");
+
+    const [first, second] = await Promise.all(
+      [0, 1].map((index) => cards.nth(index).boundingBox())
+    );
+    expect(second!.x).toBeCloseTo(first!.x, 0);
+    expect(second!.y).toBeGreaterThan(first!.y);
+
+    await timeline.locator("summary").first().focus();
+    await page.keyboard.press("Space");
+    await expect(cards.first().locator("details")).toHaveAttribute("open", "");
+    await expect(
+      cards.first().getByText("HTML5", { exact: true })
+    ).toBeVisible();
+    expect(await section.evaluate((element) => element.scrollWidth)).toBe(320);
+  });
+});

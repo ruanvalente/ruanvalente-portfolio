@@ -1,6 +1,7 @@
 import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { readExperiences } from "@/lib/experiences";
 import { createTranslator } from "@/lib/i18n";
 import { ExperiencesSection } from "@/components/shared/experiences-section";
 
@@ -43,6 +44,13 @@ describe("ExperiencesSection", () => {
           .getAllByRole("heading", { level: 3 })
           .map((el) => el.textContent)
       ).toEqual(roles);
+      const timeline = container.querySelector("ol[data-ui=career-path]");
+      expect(timeline).toHaveAttribute("role", "list");
+      expect(timeline?.children).toHaveLength(4);
+      expect(timeline?.firstElementChild).toHaveAttribute(
+        "data-current",
+        "true"
+      );
       expect(section.getByText("Compass UOL")).toBeInTheDocument();
       expect(
         section.getByText(lang === "en" ? "Current" : "Atual")
@@ -50,4 +58,21 @@ describe("ExperiencesSection", () => {
       expect(section.getByText("Jul 2021 - Mar 2022")).toBeInTheDocument();
     }
   );
+
+  it("keeps the order of the items supplied by the editorial preview", () => {
+    const lang = "pt-BR";
+    const items = readExperiences(lang).slice(0, 2).reverse();
+    const { getAllByRole } = render(
+      <ExperiencesSection
+        lang={lang}
+        t={createTranslator(lang)}
+        items={items}
+      />
+    );
+    expect(
+      getAllByRole("heading", { level: 3 }).map(
+        (heading) => heading.textContent
+      )
+    ).toEqual(items.map(({ title }) => title));
+  });
 });

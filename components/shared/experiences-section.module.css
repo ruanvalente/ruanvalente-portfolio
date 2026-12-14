@@ -1,0 +1,69 @@
+.timeline {
+  --rail-position: 0.5rem;
+  --marker-size: 0.875rem;
+  --marker-offset: 2rem;
+  --entry-gap: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  gap: var(--entry-gap);
+}
+
+.entry {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.entry::before,
+.entry:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: var(--marker-offset);
+  inset-inline-start: var(--rail-position);
+  content: "";
+  pointer-events: none;
+}
+
+.entry::before {
+  z-index: 1;
+  inline-size: var(--marker-size);
+  block-size: var(--marker-size);
+  transform: translate(-50%, -50%);
+  border: 2px solid hsl(var(--primary));
+  border-radius: 50%;
+  background: hsl(var(--surface-container));
+}
+
+.entry[data-current]::before {
+  background: hsl(var(--primary));
+  box-shadow: inset 0 0 0 2px hsl(var(--surface-container));
+}
+
+.entry:not(:last-child)::after {
+  inline-size: 1px;
+  block-size: calc(100% + var(--entry-gap));
+  transform: translateX(-50%);
+  background: hsl(var(--border));
+}
+
+@media (width >= 64rem) {
+  .timeline {
+    --rail-position: 50%;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(2.5rem, 6vw, 5rem) minmax(
+        0,
+        1fr
+      );
+    padding-inline-start: 0;
+  }
+
+  .entry > :first-child {
+    grid-column: 1;
+  }
+
+  .entry:nth-child(even) > :first-child {
+    grid-column: 3;
+  }
+}

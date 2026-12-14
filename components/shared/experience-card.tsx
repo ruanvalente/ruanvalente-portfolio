@@ -63,7 +63,7 @@ export function ExperienceCard({
   const shownTechnologies = technologies.slice(0, 8);
 
   return (
-    <Card className="@container min-w-0 border border-border/80 bg-card shadow-xs">
+    <Card className="@container min-w-0 rounded-xl border border-border/80 bg-card shadow-none">
       <CardHeader className="@max-[12rem]:px-[12px]">
         <div className="flex items-start justify-between gap-space-md @max-[12rem]:flex-wrap @max-[12rem]:gap-2">
           <div className="min-w-0 wrap-anywhere">
@@ -78,7 +78,9 @@ export function ExperienceCard({
             </span>
           )}
         </div>
-        <p className="text-label-sm text-muted-foreground">{period}</p>
+        <p className="text-label-sm text-muted-foreground tabular-nums">
+          {period}
+        </p>
         {previousRole && (
           <dl className="border-t border-border/60 pt-space-sm">
             <dt className="text-label-md font-medium text-foreground">
@@ -125,10 +127,10 @@ export function ExperienceCard({
               {shownTechnologies.length > 0 && (
                 <ul className="mt-space-lg flex flex-wrap gap-space-xs">
                   {shownTechnologies.map((technologie) => (
-                    <li key={technologie}>
+                    <li key={technologie} className="min-w-0 max-w-full">
                       <Badge
                         variant="outline"
-                        className="rounded-full border-border/80 text-on-surface-variant"
+                        className="max-w-full rounded-full border-border/80 text-on-surface-variant wrap-anywhere"
                       >
                         {technologie}
                       </Badge>
