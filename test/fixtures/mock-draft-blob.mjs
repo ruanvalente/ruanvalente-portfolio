@@ -199,6 +199,7 @@ function mockJsonDraft(section) {
     })
     .persist();
 }
+mockJsonDraft("seo");
 mockJsonDraft("profile");
 mockJsonDraft("technologies");
 mockJsonDraft("copy");

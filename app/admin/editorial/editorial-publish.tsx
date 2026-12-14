@@ -7,6 +7,7 @@ import { COPY_PUBLISH_ENDPOINT } from "@/lib/admin/copy/contract";
 import { PROJECT_PUBLISH_ENDPOINT } from "@/lib/admin/projects/contract";
 import type { ReviewedVersion } from "@/lib/admin/draft/publication";
 import { TECHNOLOGY_PUBLISH_ENDPOINT } from "@/lib/admin/technologies/contract";
+import { SEO_PUBLISH_ENDPOINT } from "@/lib/admin/seo/contract";
 import { isGitHubNumber } from "@/lib/admin/publish/review-contract";
 
 const sections = {
@@ -16,6 +17,14 @@ const sections = {
     invalid: "Confira os textos e os destinos de contato.",
     confirmation: "Conferi os dois idiomas e os links desta revisão.",
     cannotPublish: "Salve alterações válidas antes de enviar ao GitHub.",
+  },
+  seo: {
+    endpoint: SEO_PUBLISH_ENDPOINT,
+    noChanges: "A revisão salva é igual ao SEO publicado.",
+    invalid: "Confira os campos e a imagem de cada idioma.",
+    confirmation: "Conferi a prévia de SEO em PT-BR e EN.",
+    cannotPublish:
+      "Complete os campos obrigatórios nos dois idiomas e salve uma revisão atual.",
   },
   profile: {
     endpoint: "/api/admin/publish/profile",

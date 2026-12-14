@@ -19,6 +19,11 @@ import {
 import { ADMIN_LAYOUT_HEADER } from "@/lib/admin/config";
 import { ThemeProvider } from "@/context/theme-context";
 import { getTheme, getThemeColorMetas, THEME_COOKIE } from "@/lib/theme";
+import {
+  getPublishedOpenGraph,
+  getPublishedSeoImages,
+  readPublishedSeo,
+} from "@/lib/published-seo";
 import { INSTAGRAM_URL, SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const fontSans = Archivo({
@@ -72,9 +77,6 @@ const COPY = {
       "Accessibility",
       "Web Performance",
     ],
-    title: "Ruan Valente | Software Engineer",
-    description:
-      "Software Engineer with 5+ years of experience, specializing in Frontend Engineering and software architecture. Explore web, mobile, cloud, and AI projects.",
   },
   "pt-BR": {
     role: "Engenheiro de Software",
@@ -84,9 +86,6 @@ const COPY = {
       "Acessibilidade",
       "Performance Web",
     ],
-    title: "Ruan Valente | Engenheiro de Software",
-    description:
-      "Engenheiro de Software com 5+ anos de experiência, com foco em Frontend e arquitetura. Conheça projetos web, mobile, cloud e IA.",
   },
 } as const;
 
@@ -97,7 +96,8 @@ async function getRequestLanguage() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getRequestLanguage();
-  const copy = COPY[lang];
+  const copy = readPublishedSeo()[lang];
+  const customImage = getPublishedSeoImages(lang);
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -105,7 +105,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: copy.description,
     applicationName: SITE_NAME,
     keywords: [
-      ...copy.keywords,
+      ...COPY[lang].keywords,
       "React",
       "Next.js",
       "TypeScript",
@@ -127,17 +127,12 @@ export async function generateMetadata(): Promise<Metadata> {
       "site-kind": "other",
       kind: "service",
     },
-    openGraph: {
-      type: "website",
-      locale: lang === "pt-BR" ? "pt_BR" : "en_US",
-      url: LANGUAGE_PATHS[lang],
-      title: copy.title,
-      description: copy.description,
-      siteName: SITE_NAME,
-    },
+    openGraph: getPublishedOpenGraph(lang),
     twitter: {
       card: "summary_large_image",
-      images: [{ url: getSocialImagePath(lang), alt: copy.title }],
+      images: customImage ?? [
+        { url: getSocialImagePath(lang), alt: copy.title },
+      ],
       title: copy.title,
       description: copy.description,
       creator: "@ruantux",
