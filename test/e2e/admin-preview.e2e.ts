@@ -98,13 +98,13 @@ test("uses real portfolio cards for both languages, widths and themes without ch
 
   const frame = previewFrame(page);
   const section = frame.locator("#experience");
-  const row = frame.locator("[data-ui=career-path]").first();
+  const firstEntry = section.locator("[data-ui=career-path] > li").first();
   await expect(section.getByRole("heading", { name: ptTitle })).toBeVisible();
   await expect(frame.getByText(hiddenCompany)).toHaveCount(0);
   await expect(frame.getByText("Textos pendentes neste idioma")).toHaveCount(0);
-  await expect(row).toHaveCSS(
+  await expect(firstEntry).toHaveCSS(
     "grid-template-columns",
-    /^\d[\d.]*px \d[\d.]*px$/
+    /^\d[\d.]*px \d[\d.]*px \d[\d.]*px$/
   );
   await expect(frame.getByRole("main")).toHaveAttribute("data-theme", "light");
   await expect(frame.getByRole("main")).toHaveCSS("color-scheme", "light");
@@ -137,12 +137,12 @@ test("uses real portfolio cards for both languages, widths and themes without ch
   });
 
   await preview.getByRole("button", { name: "Mobile" }).click();
-  await expect(row).toHaveCSS("grid-template-columns", /^\d[\d.]*px$/);
+  await expect(firstEntry).toHaveCSS("display", "block");
   await expect(section.getByRole("heading", { name: enTitle })).toBeVisible();
   await preview.getByRole("button", { name: "Desktop" }).click();
-  await expect(row).toHaveCSS(
+  await expect(firstEntry).toHaveCSS(
     "grid-template-columns",
-    /^\d[\d.]*px \d[\d.]*px$/
+    /^\d[\d.]*px \d[\d.]*px \d[\d.]*px$/
   );
 
   const anonymous = await browser.newPage({ baseURL: adminQaOrigin });
