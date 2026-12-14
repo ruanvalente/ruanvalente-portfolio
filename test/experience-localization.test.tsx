@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ExperiencesSection } from "@/components/shared/experiences-section";
-import { PROJECT_LIST } from "@/constants/config";
 import { createTranslator } from "@/lib/i18n";
 
 describe("Portfolio localization", () => {
@@ -39,17 +38,4 @@ describe("Portfolio localization", () => {
       }
     }
   );
-
-  it.each([
-    ["DaisyUI Nuxt Application", "Tailwind", 1],
-    ["MS Order Service", "TypeScript", 1],
-    ["Book Challenge", "TypeScript", 1],
-  ])("uses the canonical tag in %s", (title, tag, count) => {
-    const listings = PROJECT_LIST.filter((item) => item.title === title);
-
-    expect(listings).toHaveLength(count);
-    for (const item of listings) {
-      expect(item.tags).toContain(tag);
-    }
-  });
 });

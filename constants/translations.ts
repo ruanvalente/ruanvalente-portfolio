@@ -129,8 +129,6 @@ export const TRANSLATIONS = {
     "showcase.eyebrow": "Selected work",
     "showcase.titleSans": "Featured",
     "showcase.titleSerif": "builds",
-    "showcase.ninho.description":
-      "Flutter app that helps families organize routines and follow their child's progress, with a calm, low-stimulation interface — including the 'Encontre os Pares' matching game.",
     "showcase.noLink": "Repository link unavailable",
     "showcase.mock.search": "Search the marketplace",
     "showcase.mock.today": "Today",
@@ -154,32 +152,8 @@ export const TRANSLATIONS = {
     "projects.viewmore": "View more on GitHub",
 
     // Project Descriptions
-    "projects.descriptions.yube":
-      "Frontend challenge focused on building a modern web interface with React and TypeScript.",
     "projects.descriptions.link":
       "Frontend implementation for a company challenge, showcasing responsive design and modern JavaScript.",
-    "projects.descriptions.portfolio":
-      "My personal portfolio website built with Next.js and Tailwind CSS.",
-    "projects.descriptions.ecommerce":
-      "A dashboard built with Nuxt, TypeScript, DaisyUI, and reusable components, supported by Vitest and Biome.",
-    "projects.descriptions.order-service":
-      "Study project of a microservice responsible for managing customers, orders and order items.",
-    "projects.descriptions.ledger":
-      "Ledger CLI is a simple command line (CLI) financial management application using Ruby and SQLite. The project is part of a challenge provided by the DevsNorte community.",
-    "projects.descriptions.book_challenge":
-      "A NestJS and MySQL REST API for books, authors, and orders, with inventory checks and automated test tooling.",
-    "projects.descriptions.vero_preco":
-      "Regional marketplace connecting local buyers and sellers in Pará. Discover used items by category and location, manage listings and favorites, with Supabase auth and server-side authorization.",
-    "projects.descriptions.diabem_pwa":
-      "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience.",
-    "projects.descriptions.diabem_app":
-      "iOS/iPadOS app for tracking daily diabetes care. DiaBemApp brings glucose readings, meals, medications and notes together in a single timeline, offers progress charts, and supports local data export and import without relying on servers.",
-    "projects.descriptions.image_compressor":
-      "Next.js web app that compresses images while preserving quality. Drag-and-drop upload, adjustable quality, JPEG/PNG/WebP/AVIF output, PDF merging, live statistics and an accessible interface.",
-    "projects.descriptions.contaai_rails":
-      "Full-stack Rails platform for writing, publishing and reading books. Rich-text editor with autosave, drag-and-drop chapters, reader ratings and favorites, powered by Hotwire and PostgreSQL.",
-    "projects.descriptions.bunstack":
-      "Full-stack Bun playground with a clean-architecture Elysia API and a React 19 web app. Task management, authentication, dashboard, SQLite/Supabase and typed validation end to end.",
 
     // Challenges
     // Challenges Descriptions
@@ -350,8 +324,6 @@ export const TRANSLATIONS = {
     "showcase.eyebrow": "Trabalhos selecionados",
     "showcase.titleSans": "Projetos em",
     "showcase.titleSerif": "destaque",
-    "showcase.ninho.description":
-      "Aplicativo Flutter que ajuda famílias a organizar rotinas e acompanhar o progresso da criança, com uma interface calma e de baixo estímulo — incluindo o jogo de memória 'Encontre os Pares'.",
     "showcase.noLink": "Link do repositório indisponível",
     "showcase.mock.search": "Buscar no marketplace",
     "showcase.mock.today": "Hoje",
@@ -375,32 +347,8 @@ export const TRANSLATIONS = {
     "projects.viewmore": "Ver mais no GitHub",
 
     // Project Descriptions
-    "projects.descriptions.yube":
-      "Desafio de frontend focado na construção de uma interface web moderna com React e TypeScript.",
     "projects.descriptions.link":
       "Implementação de frontend para um desafio corporativo, com foco em design responsivo e JavaScript moderno.",
-    "projects.descriptions.portfolio":
-      "Meu site de portfólio pessoal desenvolvido com Next.js e Tailwind CSS.",
-    "projects.descriptions.ecommerce":
-      "Dashboard com Nuxt, TypeScript, DaisyUI e componentes reutilizáveis, com Vitest e Biome.",
-    "projects.descriptions.order-service":
-      "Projeto de estudo de um microsserviço responsável pela gestão de clientes, pedidos e itens de pedidos.",
-    "projects.descriptions.ledger":
-      "Ledger CLI é uma aplicação simples de gestão financeira via linha de comando (CLI) utilizando Ruby e SQLite. O projeto faz parte de um desafio fornecido pela comunidade DevsNorte",
-    "projects.descriptions.book_challenge":
-      "API REST com NestJS e MySQL para livros, autores e pedidos, com controle de estoque e ferramentas de testes automatizados.",
-    "projects.descriptions.vero_preco":
-      "Marketplace regional que conecta compradores e vendedores locais no Pará. Descubra itens usados por categoria e localização, gerencie anúncios e favoritos, com autenticação Supabase e autorização aplicada no servidor.",
-    "projects.descriptions.diabem_pwa":
-      "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular.",
-    "projects.descriptions.diabem_app":
-      "Aplicativo iOS/iPadOS para acompanhar a rotina de cuidados com diabetes. O DiaBemApp reúne glicemia, refeições, medicamentos e anotações em uma linha do tempo única, oferece gráficos de acompanhamento e permite exportar e importar os dados localmente, sem depender de servidores.",
-    "projects.descriptions.image_compressor":
-      "Aplicação Next.js que comprime imagens preservando a qualidade. Upload por arrastar e soltar, qualidade ajustável, saída em JPEG/PNG/WebP/AVIF, união em PDF, estatísticas em tempo real e interface acessível.",
-    "projects.descriptions.contaai_rails":
-      "Plataforma Rails fullstack para escrever, publicar e ler livros. Editor rich-text com salvamento automático, capítulos reordenáveis por arrastar, avaliações e favoritos dos leitores, com Hotwire e PostgreSQL.",
-    "projects.descriptions.bunstack":
-      "Playground fullstack com Bun, API Elysia em clean architecture e aplicação React 19. Gerenciamento de tarefas, autenticação, dashboard, SQLite/Supabase e validação tipada de ponta a ponta.",
 
     // Challenges
 

@@ -2,24 +2,15 @@
 
 import { useState, type ReactNode } from "react";
 
-import type { ProjectDomain } from "@/constants/config";
+import { projectDomains, type ProjectDomain } from "@/lib/project-catalog";
 import { useLanguage } from "@/context/language-context";
-
-const DOMAINS = [
-  "frontend",
-  "fullstack",
-  "backend",
-  "mobile",
-  "ai",
-  "tools",
-] as const satisfies readonly ProjectDomain[];
 
 type CatalogEntry = { id: string; domain: ProjectDomain; content: ReactNode };
 
 export function ProjectFilter({ entries }: { entries: CatalogEntry[] }) {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<ProjectDomain | "all">("all");
-  const domains = DOMAINS.filter((domain) =>
+  const domains = projectDomains.filter((domain) =>
     entries.some((entry) => entry.domain === domain)
   );
   const options = ["all", ...domains] as const;
@@ -37,7 +28,7 @@ export function ProjectFilter({ entries }: { entries: CatalogEntry[] }) {
             type="button"
             aria-pressed={selected === option}
             onClick={() => setSelected(option)}
-            className="min-h-11 rounded-full border border-border/80 px-4 text-label-md text-foreground focus-visible:outline-2 focus-visible:outline-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            className="min-h-11 max-w-full rounded-full py-1 wrap-anywhere border border-border/80 px-4 text-label-md text-foreground focus-visible:outline-2 focus-visible:outline-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
           >
             {t(`projects.filter.${option}`)}
           </button>

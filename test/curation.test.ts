@@ -1,65 +1,85 @@
 import { describe, expect, it } from "vitest";
 
-import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
-
-const VERIFIED_DEMOS = new Set([
-  "https://ruanvalente-portfolio.vercel.app",
-  "https://ver-o-preco-marketplace.vercel.app/",
-  "https://diabem.vercel.app/",
-  "https://image-compressor-web.netlify.app/",
-  "https://yube-challenge-frontend-ruanopensuselinux.vercel.app/",
-]);
+import {
+  displayedProjects,
+  isProjectLink,
+  parseProjectCatalog,
+  ProjectCatalogError,
+  publishableProjects,
+} from "@/lib/project-catalog";
+import { readPublishedProjects } from "@/lib/published-projects";
+import { projectCatalogFixture } from "@/test/fixtures/project-catalog";
 
 describe("project curation", () => {
-  it("lists every project exactly once across showcase and list", () => {
-    const titles = [
-      ...SHOWCASE.map((item) => item.title),
-      ...PROJECT_LIST.map((project) => project.title),
-    ];
-    expect(new Set(titles).size).toBe(titles.length);
-    const ids = [...SHOWCASE, ...PROJECT_LIST].map(({ id }) => id);
+  it("renders every visible project once, and only publishes published-safe content", () => {
+    const catalog = readPublishedProjects();
+    expect(parseProjectCatalog(catalog)).toEqual(catalog);
+    const { regular, featured } = displayedProjects(catalog);
+    const ids = [...regular, ...featured].map(({ id }) => id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(titles).toContain("DiaBemApp");
-  });
-
-  it("lists DiaBem and DiaBemApp separately and omits the private repository link", () => {
-    const diabem = SHOWCASE.find((item) => item.id === "diabem");
-    const diabemApp = SHOWCASE.find((item) => item.id === "diabem-app");
-
-    expect(diabem?.title).toBe("DiaBem");
-    expect(
-      diabem?.links
-        ?.filter(({ kind }) => kind === "repository")
-        .map((link) => link.href)
-    ).toEqual(["https://github.com/ruanvalente/diabem"]);
-    expect(diabem?.descriptionKey).toBe("projects.descriptions.diabem_pwa");
-
-    expect(diabemApp?.title).toBe("DiaBemApp");
-    expect(diabemApp?.links).toBeNull();
-    expect(diabemApp?.descriptionKey).toBe("projects.descriptions.diabem_app");
-  });
-
-  it("keeps the showcase ids in their curated order", () => {
-    expect(SHOWCASE.map((item) => item.id)).toEqual([
-      "vero-preco",
-      "ninho",
-      "diabem",
-      "diabem-app",
-      "image-compressor",
-    ]);
-  });
-
-  it("uses no invented links", () => {
-    const links = [...SHOWCASE, ...PROJECT_LIST].flatMap(
-      (item) => item.links ?? []
+    expect(ids.sort()).toEqual(
+      catalog.projects
+        .filter((row) => !row.hidden)
+        .map(({ id }) => id)
+        .sort()
     );
-    expect(links.length).toBeGreaterThan(0);
-    for (const { href, kind } of links) {
-      if (kind === "repository") {
-        expect(href).toMatch(/^https:\/\/github\.com\/ruanvalente\//);
-      } else {
-        expect(VERIFIED_DEMOS.has(href)).toBe(true);
-      }
-    }
+  });
+
+  it("hides a project everywhere and keeps the chosen showcase order", () => {
+    const catalog = projectCatalogFixture();
+    catalog.projects.find(({ id }) => id === "ninho")!.hidden = true;
+    catalog.featured.reverse();
+    const { featured, regular } = displayedProjects(catalog);
+    expect([...featured, ...regular].map(({ id }) => id)).not.toContain(
+      "ninho"
+    );
+    expect(featured.map(({ id }) => id)).toEqual(
+      catalog.featured.filter((id) => id !== "ninho")
+    );
+  });
+
+  it("rejects unknown models, dangling highlights and duplicate stable IDs", () => {
+    const unknown = projectCatalogFixture();
+    expect(() =>
+      parseProjectCatalog({
+        ...unknown,
+        projects: [{ ...unknown.projects[0], mock: "unknown" }],
+      })
+    ).toThrow(ProjectCatalogError);
+    expect(() =>
+      parseProjectCatalog({ ...unknown, featured: ["not-found"] })
+    ).toThrow(ProjectCatalogError);
+    expect(() =>
+      parseProjectCatalog({ ...unknown, featured: ["book-challenge"] })
+    ).toThrow(ProjectCatalogError);
+    expect(() =>
+      parseProjectCatalog({
+        ...unknown,
+        projects: [...unknown.projects, unknown.projects[0]],
+      })
+    ).toThrow(ProjectCatalogError);
+  });
+
+  it("retains incomplete translations as drafts without allowing publication", () => {
+    const catalog = projectCatalogFixture();
+    catalog.projects[0].translations.en.description = "";
+    expect(publishableProjects(parseProjectCatalog(catalog, true))).toBe(false);
+    expect(() => parseProjectCatalog(catalog)).toThrow(
+      "Complete os dois idiomas"
+    );
+  });
+
+  it.each([
+    ["javascript:example", "demo"],
+    ["http://example.com/demo", "demo"],
+    ["https://localhost/demo", "demo"],
+    ["https://name:pw@example.com/demo", "demo"],
+    ["https://github.com.example.com/owner/repo", "repository"],
+    ["https://github.com/owner/repo/issues", "repository"],
+  ] as const)("rejects an invalid %s link", (url, kind) => {
+    expect(isProjectLink(url, kind)).toBe(false);
+    const c = projectCatalogFixture();
+    c.projects[0].links = [{ href: url, kind }];
+    expect(() => parseProjectCatalog(c, true)).toThrow(ProjectCatalogError);
   });
 });

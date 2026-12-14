@@ -1,6 +1,7 @@
 import { readTechnologyName } from "@/lib/published-technologies";
 import type { Language } from "@/types";
-import { SHOWCASE } from "@/constants/config";
+import { displayedProjects, type ProjectCatalog } from "@/lib/project-catalog";
+import { readPublishedProjects } from "@/lib/published-projects";
 import { ShowcaseCard } from "./showcase-card";
 import { SectionHeader, SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
@@ -8,10 +9,13 @@ import type { Translator } from "@/lib/i18n";
 export function ShowcaseSection({
   t,
   lang = "en",
+  catalog = readPublishedProjects(),
 }: {
   t: Translator;
   lang?: Language;
+  catalog?: ProjectCatalog;
 }) {
+  const { featured } = displayedProjects(catalog);
   return (
     <section id="showcase" className="section scroll-mt-16 py-20 lg:py-24">
       <div className="wrap">
@@ -28,12 +32,18 @@ export function ShowcaseSection({
         />
 
         <div className="grid gap-space-md">
-          {SHOWCASE.map((item) => (
+          {featured.map((item) => (
             <ShowcaseCard
               key={item.id}
               item={{
-                ...item,
-                tags: item.tags.map((tag) => readTechnologyName(tag, lang)),
+                id: item.id,
+                domain: item.domain,
+                mock: item.mock,
+                links: item.links,
+                ...item.translations[lang],
+                tags: item.technologies.map((tag) =>
+                  readTechnologyName(tag, lang)
+                ),
               }}
             />
           ))}

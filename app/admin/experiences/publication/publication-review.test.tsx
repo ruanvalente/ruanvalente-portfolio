@@ -197,7 +197,7 @@ describe("publication confirmation", () => {
     fireEvent.click(cta());
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("A versão publicada mudou.");
-    expect(alert).toHaveFocus();
+    await waitFor(() => expect(alert).toHaveFocus());
     expect(publish).not.toHaveBeenCalled();
     expect(screen.getByText("Draft English title")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: /^Voltar à edição$/ }));
@@ -231,7 +231,7 @@ describe("publication confirmation", () => {
     );
     fireEvent.click(cta());
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveFocus();
+    await waitFor(() => expect(alert).toHaveFocus());
     expect(alert).toHaveTextContent(
       "Você pode tentar novamente com a mesma revisão."
     );

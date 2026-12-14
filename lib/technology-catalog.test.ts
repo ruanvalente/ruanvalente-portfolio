@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { technologyCatalogFixture } from "@/test/fixtures/technology-catalog";
 import experienceCopy from "@/content/experiences.json";
-import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
+import { readPublishedProjects } from "@/lib/published-projects";
 import { readPublishedTechnologies } from "@/lib/published-technologies";
 import {
   availableTechnologies,
@@ -20,7 +20,9 @@ describe("technology catalog", () => {
     const index = catalogIndex(readPublishedTechnologies().items);
     const tags = [
       ...experienceCopy.experiences.flatMap(({ technologies }) => technologies),
-      ...[...PROJECT_LIST, ...SHOWCASE].flatMap(({ tags }) => tags),
+      ...readPublishedProjects().projects.flatMap(
+        ({ technologies }) => technologies
+      ),
     ];
     for (const tag of tags) {
       expect(index.has(tag)).toBe(true);

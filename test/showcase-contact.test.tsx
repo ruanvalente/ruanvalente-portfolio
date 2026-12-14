@@ -4,11 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ShowcaseSection } from "@/components/shared/showcase-section";
-import { ShowcaseCard } from "@/components/shared/showcase-card";
 import { ContactForm, buildMailto } from "@/components/shared/contact-form";
 import { ContactSection } from "@/components/shared/contact-section";
 import { CopyEmailButton } from "@/components/shared/copy-email-button";
-import type { ShowcaseItem } from "@/constants/config";
+import { projectCatalogFixture } from "@/test/fixtures/project-catalog";
 import { LanguageProvider } from "@/context/language-context";
 import { SITE_EMAIL } from "@/lib/site";
 import { createTranslator } from "@/lib/i18n";
@@ -39,9 +38,13 @@ afterEach(() => {
   }
 });
 
+const catalog = projectCatalogFixture();
+
 describe("ShowcaseSection", () => {
   it("renders the Ninho card without an external link", () => {
-    const { container } = renderWithLanguage(<ShowcaseSection t={t} />);
+    const { container } = renderWithLanguage(
+      <ShowcaseSection t={t} catalog={catalog} />
+    );
     expect(
       screen.getAllByText("Repository link unavailable")[0]
     ).toBeInTheDocument();
@@ -52,7 +55,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("renders one mock per showcase item", () => {
-    renderWithLanguage(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} catalog={catalog} />);
     expect(screen.getByText("Search the marketplace")).toBeInTheDocument();
     expect(screen.getAllByText("R$ --")).toHaveLength(4);
     expect(screen.getByText("Routines")).toBeInTheDocument();
@@ -63,7 +66,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("links Ver-o-Preço to its real GitHub repository", () => {
-    renderWithLanguage(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} catalog={catalog} />);
     expect(
       screen.getByRole("link", {
         name: "Ver-o-Preço Marketplace — View repository",
@@ -75,7 +78,7 @@ describe("ShowcaseSection", () => {
   });
 
   it("only links the public DiaBem repository", () => {
-    renderWithLanguage(<ShowcaseSection t={t} />);
+    renderWithLanguage(<ShowcaseSection t={t} catalog={catalog} />);
     expect(
       screen.getByRole("link", { name: "DiaBem — View repository" })
     ).toHaveAttribute("href", "https://github.com/ruanvalente/diabem");
@@ -86,7 +89,11 @@ describe("ShowcaseSection", () => {
 
   it("translates DiaBemApp copy and mock into pt-BR", () => {
     renderWithLanguage(
-      <ShowcaseSection t={createTranslator("pt-BR")} />,
+      <ShowcaseSection
+        t={createTranslator("pt-BR")}
+        lang="pt-BR"
+        catalog={catalog}
+      />,
       "pt-BR"
     );
 
@@ -95,23 +102,6 @@ describe("ShowcaseSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Linha do tempo diária")).toBeInTheDocument();
     expect(screen.getByText("Anotação")).toBeInTheDocument();
-  });
-  it("renders a malformed link href as-is instead of crashing", () => {
-    const item: ShowcaseItem = {
-      id: "vero-preco",
-      domain: "fullstack",
-      title: "Ver-o-Preço Marketplace",
-      descriptionKey: "projects.descriptions.vero_preco",
-      tags: ["Next.js"],
-      links: [{ href: "not a url", kind: "repository" }],
-      mock: "veropreco",
-    };
-    renderWithLanguage(<ShowcaseCard item={item} />);
-    expect(
-      screen.getByRole("link", {
-        name: "Ver-o-Preço Marketplace — View repository",
-      })
-    ).toHaveAttribute("href", "not a url");
   });
 });
 

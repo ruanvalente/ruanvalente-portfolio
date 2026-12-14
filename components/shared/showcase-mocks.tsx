@@ -1,7 +1,7 @@
 import type React from "react";
 import { Check, Circle, Search, Star, Upload } from "lucide-react";
 
-import type { ShowcaseItem } from "@/constants/config";
+import type { ShowcaseTemplate } from "@/lib/project-catalog";
 import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
 
@@ -253,7 +253,7 @@ function CompressorMock() {
   );
 }
 
-export function ShowcaseMock({ mock }: { mock: ShowcaseItem["mock"] }) {
+export function ShowcaseMock({ mock }: { mock: ShowcaseTemplate }) {
   if (mock === "veropreco") return <VeroprecoMock />;
   if (mock === "ninho") return <NinhoMock />;
   if (mock === "diabem") return <DiabemMock />;

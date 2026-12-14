@@ -4,17 +4,21 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { SectionHeader, SectionTitle } from "./section-header";
-import { PROJECT_LIST, SHOWCASE } from "@/constants/config";
+import { displayedProjects, type ProjectCatalog } from "@/lib/project-catalog";
+import { readPublishedProjects } from "@/lib/published-projects";
 import { ProjectFilter } from "./project-filter";
 import type { Translator } from "@/lib/i18n";
 
 export function ProjectsSection({
   t,
   lang = "en",
+  catalog = readPublishedProjects(),
 }: {
   t: Translator;
   lang?: Language;
+  catalog?: ProjectCatalog;
 }) {
+  const { regular, featured } = displayedProjects(catalog);
   return (
     <section id="projects" className="section scroll-mt-16 py-20 lg:py-24">
       <div className="wrap">
@@ -32,23 +36,23 @@ export function ProjectsSection({
 
         <ProjectFilter
           entries={[
-            ...PROJECT_LIST.map((project) => ({
+            ...regular.map((project) => ({
               id: project.id,
               domain: project.domain,
               content: (
                 <div className="flex flex-col gap-space-sm md:flex-row md:items-baseline md:gap-space-md">
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-headline-sm font-semibold text-foreground">
-                      {project.title}
+                    <h3 className="text-headline-sm font-semibold text-foreground wrap-anywhere">
+                      {project.translations[lang].title}
                     </h3>
                     <p className="text-label-sm text-primary">
                       {t(`projects.filter.${project.domain}`)}
                     </p>
-                    <p className="mt-space-xs text-body-sm text-muted-foreground">
-                      {t(project.descriptionKey)}
+                    <p className="mt-space-xs text-body-sm text-muted-foreground wrap-anywhere">
+                      {project.translations[lang].description}
                     </p>
                     <ul className="mt-space-sm flex flex-wrap gap-space-xs">
-                      {project.tags.map((tag) => (
+                      {project.technologies.map((tag) => (
                         <li key={tag}>
                           <Badge
                             variant="outline"
@@ -67,7 +71,7 @@ export function ProjectsSection({
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${project.title} — ${t(`projects.link.${link.kind}`)}`}
+                          aria-label={`${project.translations[lang].title} — ${t(`projects.link.${link.kind}`)}`}
                           className="inline-flex min-h-11 items-center gap-1 rounded-sm font-medium text-primary transition-colors hover:underline"
                         >
                           {t(`projects.link.${link.kind}`)}
@@ -79,15 +83,15 @@ export function ProjectsSection({
                 </div>
               ),
             })),
-            ...SHOWCASE.map((project) => ({
+            ...featured.map((project) => ({
               id: project.id,
               domain: project.domain,
               content: (
                 <a
                   href={`#showcase-${project.id}`}
-                  className="inline-flex min-h-11 items-center gap-space-sm rounded-sm font-medium text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center gap-space-sm rounded-sm font-medium text-primary wrap-anywhere hover:underline"
                 >
-                  {project.title}{" "}
+                  {project.translations[lang].title}{" "}
                   <span className="text-label-sm text-muted-foreground">
                     {t(`projects.filter.${project.domain}`)}
                   </span>

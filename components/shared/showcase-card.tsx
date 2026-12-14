@@ -4,10 +4,10 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { ShowcaseMock } from "./showcase-mocks";
-import type { ShowcaseItem } from "@/constants/config";
+import type { ShowcaseModel } from "@/lib/project-catalog";
 import { useLanguage } from "@/context/language-context";
 
-export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
+export function ShowcaseCard({ item }: { item: ShowcaseModel }) {
   const { t } = useLanguage();
   return (
     <article
@@ -15,14 +15,14 @@ export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
       className="scroll-mt-20 grid gap-space-md overflow-hidden rounded-card border border-border/80 bg-card p-space-md shadow-xs lg:grid-cols-[minmax(280px,340px)_1fr] lg:p-space-lg"
     >
       <div className="order-2 flex flex-col lg:order-1">
-        <h3 className="text-headline-sm font-semibold text-primary">
+        <h3 className="text-headline-sm font-semibold text-primary wrap-anywhere">
           {item.title}
         </h3>
         <p className="text-label-sm text-primary">
           {t(`projects.filter.${item.domain}`)}
         </p>
-        <p className="mt-space-sm text-body-sm text-muted-foreground">
-          {t(item.descriptionKey)}
+        <p className="mt-space-sm text-body-sm text-muted-foreground wrap-anywhere">
+          {item.description}
         </p>
         <ul className="mt-space-md flex flex-wrap gap-space-xs">
           {item.tags.map((tag) => (
@@ -37,7 +37,7 @@ export function ShowcaseCard({ item }: { item: ShowcaseItem }) {
           ))}
         </ul>
         <div className="mt-auto pt-space-md">
-          {item.links ? (
+          {item.links.length ? (
             <ul className="flex flex-wrap gap-space-md">
               {item.links.map((link) => (
                 <li key={link.href}>

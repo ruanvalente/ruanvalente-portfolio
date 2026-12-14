@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "portfolio",
+      "domain": "frontend",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Personal Portfolio",
+          "description": "My personal portfolio website built with Next.js and Tailwind CSS."
+        },
+        "pt-BR": {
+          "title": "Personal Portfolio",
+          "description": "Meu site de portfólio pessoal desenvolvido com Next.js e Tailwind CSS."
+        }
+      },
+      "technologies": ["next-js", "tailwind", "react"],
+      "links": [
+        {
+          "kind": "demo",
+          "href": "https://ruanvalente-portfolio.vercel.app"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "daisy-ui-nuxt",
+      "domain": "frontend",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "DaisyUI Nuxt Application",
+          "description": "A dashboard built with Nuxt, TypeScript, DaisyUI, and reusable components, supported by Vitest and Biome."
+        },
+        "pt-BR": {
+          "title": "DaisyUI Nuxt Application",
+          "description": "Dashboard com Nuxt, TypeScript, DaisyUI e componentes reutilizáveis, com Vitest e Biome."
+        }
+      },
+      "technologies": [
+        "vue-js",
+        "nuxt",
+        "typescript",
+        "css",
+        "daisyui",
+        "tailwind"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/daisy-ui-nuxt"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "ms-order-service",
+      "domain": "backend",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "MS Order Service",
+          "description": "Study project of a microservice responsible for managing customers, orders and order items."
+        },
+        "pt-BR": {
+          "title": "MS Order Service",
+          "description": "Projeto de estudo de um microsserviço responsável pela gestão de clientes, pedidos e itens de pedidos."
+        }
+      },
+      "technologies": [
+        "nestjs",
+        "typescript",
+        "postgresql",
+        "rabbitmq",
+        "docker"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/ms-customer-order-service"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "book-challenge",
+      "domain": "backend",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Book Challenge",
+          "description": "A NestJS and MySQL REST API for books, authors, and orders, with inventory checks and automated test tooling."
+        },
+        "pt-BR": {
+          "title": "Book Challenge",
+          "description": "API REST com NestJS e MySQL para livros, autores e pedidos, com controle de estoque e ferramentas de testes automatizados."
+        }
+      },
+      "technologies": ["nestjs", "typescript", "mysql", "docker"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/book-challenge-nest"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "contaai-rails",
+      "domain": "fullstack",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "ContaAI Rails",
+          "description": "Full-stack Rails platform for writing, publishing and reading books. Rich-text editor with autosave, drag-and-drop chapters, reader ratings and favorites, powered by Hotwire and PostgreSQL."
+        },
+        "pt-BR": {
+          "title": "ContaAI Rails",
+          "description": "Plataforma Rails fullstack para escrever, publicar e ler livros. Editor rich-text com salvamento automático, capítulos reordenáveis por arrastar, avaliações e favoritos dos leitores, com Hotwire e PostgreSQL."
+        }
+      },
+      "technologies": ["ruby", "rails", "postgresql", "hotwire"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/contaai-rails"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "bunstack-playground",
+      "domain": "fullstack",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "BunStack Playground",
+          "description": "Full-stack Bun playground with a clean-architecture Elysia API and a React 19 web app. Task management, authentication, dashboard, SQLite/Supabase and typed validation end to end."
+        },
+        "pt-BR": {
+          "title": "BunStack Playground",
+          "description": "Playground fullstack com Bun, API Elysia em clean architecture e aplicação React 19. Gerenciamento de tarefas, autenticação, dashboard, SQLite/Supabase e validação tipada de ponta a ponta."
+        }
+      },
+      "technologies": ["bun", "elysia", "react", "typescript"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/bunstack-playground"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "yube-challenge",
+      "domain": "frontend",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Yube Challenge",
+          "description": "Frontend challenge focused on building a modern web interface with React and TypeScript."
+        },
+        "pt-BR": {
+          "title": "Yube Challenge",
+          "description": "Desafio de frontend focado na construção de uma interface web moderna com React e TypeScript."
+        }
+      },
+      "technologies": ["react", "typescript", "css"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/yube-challenge-frontend"
+        },
+        {
+          "kind": "demo",
+          "href": "https://yube-challenge-frontend-ruanopensuselinux.vercel.app/"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "ledger-cli",
+      "domain": "tools",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Ledger CLI",
+          "description": "Ledger CLI is a simple command line (CLI) financial management application using Ruby and SQLite. The project is part of a challenge provided by the DevsNorte community."
+        },
+        "pt-BR": {
+          "title": "Ledger CLI",
+          "description": "Ledger CLI é uma aplicação simples de gestão financeira via linha de comando (CLI) utilizando Ruby e SQLite. O projeto faz parte de um desafio fornecido pela comunidade DevsNorte"
+        }
+      },
+      "technologies": ["ruby", "sqlite", "docker"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/ledger_api_cli"
+        }
+      ],
+      "mock": null
+    },
+    {
+      "id": "vero-preco",
+      "domain": "fullstack",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Ver-o-Preço Marketplace",
+          "description": "Regional marketplace connecting local buyers and sellers in Pará. Discover used items by category and location, manage listings and favorites, with Supabase auth and server-side authorization."
+        },
+        "pt-BR": {
+          "title": "Ver-o-Preço Marketplace",
+          "description": "Marketplace regional que conecta compradores e vendedores locais no Pará. Descubra itens usados por categoria e localização, gerencie anúncios e favoritos, com autenticação Supabase e autorização aplicada no servidor."
+        }
+      },
+      "technologies": ["next-js", "typescript", "tailwind", "supabase"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/ver-o-preco-marketplace"
+        },
+        {
+          "kind": "demo",
+          "href": "https://ver-o-preco-marketplace.vercel.app/"
+        }
+      ],
+      "mock": "veropreco"
+    },
+    {
+      "id": "ninho",
+      "domain": "mobile",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Ninho",
+          "description": "Flutter app that helps families organize routines and follow their child's progress, with a calm, low-stimulation interface — including the 'Encontre os Pares' matching game."
+        },
+        "pt-BR": {
+          "title": "Ninho",
+          "description": "Aplicativo Flutter que ajuda famílias a organizar rotinas e acompanhar o progresso da criança, com uma interface calma e de baixo estímulo — incluindo o jogo de memória 'Encontre os Pares'."
+        }
+      },
+      "technologies": ["flutter", "dart", "firebase"],
+      "links": [],
+      "mock": "ninho"
+    },
+    {
+      "id": "diabem",
+      "domain": "frontend",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "DiaBem",
+          "description": "Offline-first PWA for personal diabetes tracking. Log glucose, meals, activity and medication in encrypted local storage, with statistics, insights, PDF reports and an installable mobile experience."
+        },
+        "pt-BR": {
+          "title": "DiaBem",
+          "description": "PWA offline-first para acompanhamento pessoal de diabetes. Registre glicemia, refeições, atividades e medicamentos em armazenamento local criptografado, com estatísticas, insights, relatórios em PDF e instalação no celular."
+        }
+      },
+      "technologies": ["next-js", "typescript", "tailwind", "pwa"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/diabem"
+        },
+        {
+          "kind": "demo",
+          "href": "https://diabem.vercel.app/"
+        }
+      ],
+      "mock": "diabem"
+    },
+    {
+      "id": "diabem-app",
+      "domain": "mobile",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "DiaBemApp",
+          "description": "iOS/iPadOS app for tracking daily diabetes care. DiaBemApp brings glucose readings, meals, medications and notes together in a single timeline, offers progress charts, and supports local data export and import without relying on servers."
+        },
+        "pt-BR": {
+          "title": "DiaBemApp",
+          "description": "Aplicativo iOS/iPadOS para acompanhar a rotina de cuidados com diabetes. O DiaBemApp reúne glicemia, refeições, medicamentos e anotações em uma linha do tempo única, oferece gráficos de acompanhamento e permite exportar e importar os dados localmente, sem depender de servidores."
+        }
+      },
+      "technologies": ["swiftui", "swiftdata", "ios", "ipados"],
+      "links": [],
+      "mock": "diabem-app"
+    },
+    {
+      "id": "image-compressor",
+      "domain": "tools",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Image Compressor",
+          "description": "Next.js web app that compresses images while preserving quality. Drag-and-drop upload, adjustable quality, JPEG/PNG/WebP/AVIF output, PDF merging, live statistics and an accessible interface."
+        },
+        "pt-BR": {
+          "title": "Image Compressor",
+          "description": "Aplicação Next.js que comprime imagens preservando a qualidade. Upload por arrastar e soltar, qualidade ajustável, saída em JPEG/PNG/WebP/AVIF, união em PDF, estatísticas em tempo real e interface acessível."
+        }
+      },
+      "technologies": ["next-js", "typescript", "tailwind", "sharp"],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/image-compressor"
+        },
+        {
+          "kind": "demo",
+          "href": "https://image-compressor-web.netlify.app/"
+        }
+      ],
+      "mock": "image-compressor"
+    }
+  ],
+  "featured": [
+    "vero-preco",
+    "ninho",
+    "diabem",
+    "diabem-app",
+    "image-compressor"
+  ]
+}
