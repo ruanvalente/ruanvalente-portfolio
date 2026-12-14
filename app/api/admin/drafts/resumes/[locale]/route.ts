@@ -14,7 +14,7 @@ import {
   writeResumeDraft,
 } from "@/lib/admin/resumes/store";
 
-type Context = RouteContext<"/api/admin/drafts/resumes/[locale]">;
+type Context = { params: Promise<{ locale: string }> };
 
 async function access(request: Request, context: Context) {
   const { locale } = await context.params;

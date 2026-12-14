@@ -35,7 +35,7 @@ async function confirmedVersion(request: Request) {
 
 export async function POST(
   request: Request,
-  context: RouteContext<"/api/admin/publish/resumes/[locale]">
+  context: { params: Promise<{ locale: string }> }
 ) {
   try {
     const denied = await authorizeEditorialJsonWrite(request);
