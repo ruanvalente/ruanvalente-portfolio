@@ -1,3 +1,4 @@
+import { TechnologyCatalogError } from "@/lib/technology-catalog";
 import { adminAuthForHost, hasAdminSession } from "@/lib/admin/auth";
 import { adminHeaders } from "@/lib/admin/config";
 import { DRAFT_BASE_HEADER } from "@/lib/admin/draft/contract";
@@ -60,7 +61,9 @@ export async function PUT(request: Request) {
     return saved
       ? Response.json(saved, { headers: adminHeaders() })
       : errorResponse("conflict", 409);
-  } catch {
+  } catch (error) {
+    if (error instanceof TechnologyCatalogError)
+      return errorResponse("invalid_draft", 400);
     return errorResponse("unavailable", 503);
   }
 }

@@ -1,12 +1,14 @@
 import { useState, type FocusEvent, type MouseEventHandler } from "react";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { readPublishedTechnologies } from "@/lib/published-technologies";
 import type { Language } from "@/types";
 
 import { EditorialActions } from "../editorial/editorial-actions";
 import { EditorialField } from "../editorial/editorial-field";
 import { EditorialLanguage } from "../editorial/editorial-language";
 import { EditorialStatusBadge } from "../editorial/editorial-status-badge";
+import { TechnologyList } from "../technologies/technology-list";
 import { ConfirmDraftAction } from "./confirm-draft-action";
 import {
   type ExperienceEntry,
@@ -179,24 +181,12 @@ export function ExperienceForm({
               />
             )}
           </EditorialField>
-          <EditorialField
+          <TechnologyList
+            items={readPublishedTechnologies().items}
+            selected={entry.technologies}
             label="Tecnologias"
-            hint="Digite uma tecnologia por linha."
-          >
-            {(control) => (
-              <textarea
-                {...control}
-                rows={3}
-                value={entry.technologies.join("\n")}
-                onChange={(event) =>
-                  onChange({
-                    ...entry,
-                    technologies: event.target.value.split("\n"),
-                  })
-                }
-              />
-            )}
-          </EditorialField>
+            onChange={(technologies) => onChange({ ...entry, technologies })}
+          />
           <label className="flex min-h-11 items-center gap-2 text-sm">
             <input
               type="checkbox"

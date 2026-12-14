@@ -1,10 +1,26 @@
-import { SKILL_CATEGORIES, TECH_BADGE } from "@/constants/config";
+import { readPublishedTechnologies } from "@/lib/published-technologies";
+import {
+  catalogIndex,
+  technologyName,
+  type TechnologyCatalog,
+} from "@/lib/technology-catalog";
+import type { Language } from "@/types";
 import { TechBadge } from "./techbadge";
 import { SkillCard } from "./skill-card";
 import { SectionHeader, SectionTitle } from "./section-header";
 import type { Translator } from "@/lib/i18n";
 
-export function SkillsSection({ t }: { t: Translator }) {
+export function SkillsSection({
+  t,
+  lang = "en",
+  catalog = readPublishedTechnologies(),
+}: {
+  t: Translator;
+  lang?: Language;
+  catalog?: TechnologyCatalog;
+}) {
+  const index = catalogIndex(catalog.items);
+  const featured = catalog.featured.flatMap((id) => index.get(id) ?? []);
   return (
     <section
       id="skills"
@@ -32,14 +48,15 @@ export function SkillsSection({ t }: { t: Translator }) {
             data-ui="skills-matrix"
             className="grid grid-cols-1 gap-space-md sm:grid-cols-2"
           >
-            {SKILL_CATEGORIES.map(({ key, items }) => (
+            {catalog.categories.map(({ id, name, description, items }) => (
               <SkillCard
-                key={key}
-                title={t(key)}
-                description={t(
-                  `skills.description.${key.replace("skills.", "")}`
-                )}
-                skills={items.map(t)}
+                key={id}
+                title={name[lang]}
+                description={description[lang]}
+                skills={items.flatMap((id) => {
+                  const technology = index.get(id);
+                  return technology ? [technologyName(technology, lang)] : [];
+                })}
               />
             ))}
           </div>
@@ -49,8 +66,12 @@ export function SkillsSection({ t }: { t: Translator }) {
               {t("skills.stack")}
             </h3>
             <div className="flex flex-wrap gap-space-sm md:gap-space-md">
-              {TECH_BADGE.map((badge) => (
-                <TechBadge key={badge.name} name={badge.name} />
+              {featured.map((item) => (
+                <TechBadge
+                  key={item.id}
+                  name={technologyName(item, lang)}
+                  icon={item.icon}
+                />
               ))}
             </div>
           </div>

@@ -21,13 +21,13 @@ export function PortfolioHome({ lang }: { lang: Language }) {
     <main id="main" className="bg-background text-foreground">
       <HeroSection t={t} copy={copy} portrait={portrait} />
       <SectionReveal>
-        <MarqueeSection t={t} />
+        <MarqueeSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
-        <ShowcaseSection t={t} />
+        <ShowcaseSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
-        <ProjectsSection t={t} />
+        <ProjectsSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
         <AboutSection t={t} copy={copy} />
@@ -36,7 +36,7 @@ export function PortfolioHome({ lang }: { lang: Language }) {
         <ExperiencesSection lang={lang} t={t} />
       </SectionReveal>
       <SectionReveal>
-        <SkillsSection t={t} />
+        <SkillsSection t={t} lang={lang} />
       </SectionReveal>
       <SectionReveal>
         <PrinciplesSection t={t} />

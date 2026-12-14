@@ -26,7 +26,7 @@ describe("skills section", () => {
     "identifies the AI skills as study in %s",
     (lang, description) => {
       const { container } = render(
-        <SkillsSection t={createTranslator(lang)} />
+        <SkillsSection t={createTranslator(lang)} lang={lang} />
       );
       expect(screen.getByText(description)).toBeInTheDocument();
       expect(container.querySelectorAll("article")).toHaveLength(8);

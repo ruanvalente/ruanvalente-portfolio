@@ -11,6 +11,7 @@ import {
   publishedExperienceDraft,
   type ExperienceDraftContent,
 } from "@/lib/experiences";
+import type { TechnologyCatalog } from "@/lib/technology-catalog";
 import type { DraftPortrait } from "@/lib/admin/profile/portrait-contract";
 import { isProfilePortrait, defaultPortrait } from "@/lib/profile-content";
 import { type ReviewedVersion } from "@/lib/admin/draft/publication";
@@ -29,6 +30,11 @@ const descriptions = {
     title: "content: update portfolio experiences",
     body: "Atualização editorial de Experiências em PT-BR e EN. Confira o diff e os checks antes do merge manual.",
   },
+  technologies: {
+    path: "content/technologies.json",
+    title: "content: update portfolio technologies",
+    body: "Atualização editorial do catálogo de Tecnologias. Confira as referências, PT-BR e EN, e os checks antes do merge manual.",
+  },
   profile: {
     path: "content/profile.json",
     title: "content: update portfolio profile",
@@ -38,7 +44,7 @@ const descriptions = {
 
 type Section = keyof typeof descriptions;
 type Change =
-  | { section: "experiences"; file: string }
+  | { section: "experiences" | "technologies"; file: string }
   | { section: "profile"; file: string; portrait: DraftPortrait | null };
 type ExpectedCommit = {
   section: Section;
@@ -84,16 +90,20 @@ export async function reviewedContent(content: ExperienceDraftContent) {
   ) {
     return { status: "no-changes" } as const;
   }
-  const file = await format(
-    JSON.stringify({ schemaVersion: 1, experiences: visible }, null, 2),
-    {
-      ...prettierConfig,
-      trailingComma: "es5",
-      parser: "json",
-      plugins: [babel, estree],
-    }
-  );
+  const file = await formatEditorialJson({
+    schemaVersion: 1,
+    experiences: visible,
+  });
   return { status: "ready", file } as const;
+}
+
+function formatEditorialJson(value: object) {
+  return format(JSON.stringify(value, null, 2), {
+    ...prettierConfig,
+    trailingComma: "es5",
+    parser: "json",
+    plugins: [babel, estree],
+  });
 }
 
 function editorialBranch(
@@ -315,6 +325,21 @@ export function createProfilePull(
     github,
     version,
     { section: "profile", ...change },
+    confirmSnapshot
+  );
+}
+
+export async function createTechnologyPull(
+  github: EditorialGitHub,
+  version: ReviewedVersion,
+  catalog: TechnologyCatalog,
+  confirmSnapshot: () => Promise<void>
+) {
+  const file = await formatEditorialJson(catalog);
+  return createEditorialPull(
+    github,
+    version,
+    { section: "technologies", file },
     confirmSnapshot
   );
 }

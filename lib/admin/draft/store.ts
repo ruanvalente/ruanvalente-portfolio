@@ -2,6 +2,13 @@ import "server-only";
 
 import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 
+import { readPublishedTechnologies } from "@/lib/published-technologies";
+import {
+  catalogAllowsNewReferences,
+  catalogIndex,
+  TechnologyCatalogError,
+} from "@/lib/technology-catalog";
+
 import {
   parseExperienceDraft,
   publishedExperienceDraft,
@@ -151,6 +158,28 @@ export async function readDraft(config: StoreConfig) {
   return snapshot(current?.record ?? null, config.baseSha);
 }
 
+function validateExperienceTechnologies(
+  next: ExperienceDraftContent,
+  previous: ExperienceDraftContent
+) {
+  const index = catalogIndex(readPublishedTechnologies().items);
+  const prior = new Map(
+    previous.experiences.map((entry) => [entry.id, entry.technologies])
+  );
+  for (const entry of next.experiences) {
+    if (
+      !catalogAllowsNewReferences(
+        entry.technologies,
+        prior.get(entry.id) ?? [],
+        index
+      )
+    )
+      throw new TechnologyCatalogError(
+        "Selecione apenas tecnologias ativas para novos usos."
+      );
+  }
+}
+
 export async function writeDraft(
   config: StoreConfig,
   change: DraftWrite
@@ -164,6 +193,9 @@ export async function writeDraft(
     return null;
   }
   if (change.operation === "discard" && !existing.persisted) return existing;
+
+  if (change.operation === "save")
+    validateExperienceTechnologies(change.content, existing.content);
 
   const record: DraftRecord = {
     version: 1,

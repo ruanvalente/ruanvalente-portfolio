@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import { MarqueeSection } from "@/components/shared/marquee-section";
-import { TECH_BADGE } from "@/constants/config";
+import { TECHNOLOGY_ICONS } from "@/lib/technology-catalog";
 import { createTranslator } from "@/lib/i18n";
 
 it.each([
@@ -17,9 +17,9 @@ it.each([
     const list = within(section).getByRole("list");
     const items = within(list).getAllByRole("listitem");
 
-    expect(items.map((item) => item.textContent)).toEqual(
-      TECH_BADGE.map(({ name }) => name)
+    expect(items.map((item) => item.textContent)).toEqual(TECHNOLOGY_ICONS);
+    expect(section.querySelectorAll("li")).toHaveLength(
+      TECHNOLOGY_ICONS.length
     );
-    expect(section.querySelectorAll("li")).toHaveLength(TECH_BADGE.length);
   }
 );

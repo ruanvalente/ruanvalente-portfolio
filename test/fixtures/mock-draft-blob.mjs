@@ -145,55 +145,59 @@ blobApi
   )
   .persist();
 
-const profilePath = "/portfolio-admin/v1/drafts/profile.json";
-const profileUrl = `${new URL(blobUrl).origin}${profilePath}`;
-let profile = null;
+function mockJsonDraft(section) {
+  const profilePath = `/portfolio-admin/v1/drafts/${section}.json`;
+  const profileUrl = `${new URL(blobUrl).origin}${profilePath}`;
+  let profile = null;
 
-agent
-  .get(new URL(profileUrl).origin)
-  .intercept({
-    path: `${profilePath}?cache=0`,
-    method: "GET",
-    headers: authHeaders,
-  })
-  .reply(() =>
-    profile
-      ? reply(200, profile.content, {
-          etag: profile.etag,
-          "Content-Type": "application/json",
-        })
-      : reply(404)
-  )
-  .persist();
+  agent
+    .get(new URL(profileUrl).origin)
+    .intercept({
+      path: `${profilePath}?cache=0`,
+      method: "GET",
+      headers: authHeaders,
+    })
+    .reply(() =>
+      profile
+        ? reply(200, profile.content, {
+            etag: profile.etag,
+            "Content-Type": "application/json",
+          })
+        : reply(404)
+    )
+    .persist();
 
-agent
-  .get("http://127.0.0.1:4183")
-  .intercept({
-    path: /^\/fake-blob\/\?pathname=portfolio-admin%2Fv1%2Fdrafts%2Fprofile\.json$/,
-    method: "PUT",
-    headers: {
-      ...authHeaders,
-      "x-vercel-blob-access": "private",
-      "x-add-random-suffix": "0",
-    },
-  })
-  .reply(({ body, headers }) => {
-    const input = typeof body === "string" ? body : body.toString();
-    const draft = JSON.parse(input);
-    const request = new Headers(headers);
-    const precondition = profile
-      ? request.get("x-if-match") === profile.etag
-      : request.get("x-allow-overwrite") === "0";
-    if (!precondition)
-      return reply(412, { error: { code: "precondition_failed" } });
-    const etag = `"${draft.revision}"`;
-    profile = { content: input, etag };
-    return reply(200, {
-      url: profileUrl,
-      downloadUrl: `${profileUrl}?download=1`,
-      pathname: profilePath.slice(1),
-      etag,
-      contentType: "application/json",
-    });
-  })
-  .persist();
+  agent
+    .get("http://127.0.0.1:4183")
+    .intercept({
+      path: `/fake-blob/?pathname=${encodeURIComponent(profilePath.slice(1))}`,
+      method: "PUT",
+      headers: {
+        ...authHeaders,
+        "x-vercel-blob-access": "private",
+        "x-add-random-suffix": "0",
+      },
+    })
+    .reply(({ body, headers }) => {
+      const input = typeof body === "string" ? body : body.toString();
+      const draft = JSON.parse(input);
+      const request = new Headers(headers);
+      const precondition = profile
+        ? request.get("x-if-match") === profile.etag
+        : request.get("x-allow-overwrite") === "0";
+      if (!precondition)
+        return reply(412, { error: { code: "precondition_failed" } });
+      const etag = `"${draft.revision}"`;
+      profile = { content: input, etag };
+      return reply(200, {
+        url: profileUrl,
+        downloadUrl: `${profileUrl}?download=1`,
+        pathname: profilePath.slice(1),
+        etag,
+        contentType: "application/json",
+      });
+    })
+    .persist();
+}
+mockJsonDraft("profile");
+mockJsonDraft("technologies");
