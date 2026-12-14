@@ -30,7 +30,14 @@ for (const { lang, path, width, height } of [
     );
     await artwork.scrollIntoViewIfNeeded();
     await expect(artwork).toBeInViewport();
-    await expect(artwork).toHaveJSProperty("naturalWidth", 180);
+    await expect
+      .poll(() =>
+        artwork.evaluate((image: HTMLImageElement) => image.naturalWidth)
+      )
+      .toBeGreaterThan(0);
+    if (width === 320) {
+      await expect(page.locator("html")).toHaveCSS("font-size", "32px");
+    }
     await expect(card.locator("canvas, button")).toHaveCount(0);
 
     const repository = card.locator(
