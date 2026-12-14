@@ -9,6 +9,9 @@ import { describe, expect, it } from "vitest";
 import {
   BUDGET_BYTES,
   checkHomeJs,
+  checkHomeRoutes,
+  splitRequests,
+  layoutShiftScore,
   homeScriptUrls,
 } from "../scripts/check-home-js-budget.mjs";
 
@@ -124,4 +127,57 @@ describe("initial Home JS budget", () => {
       expect(checkHomeJs(url)).rejects.toThrow("Empty script")
     );
   });
+});
+
+it("fails on PT-BR at 250001 bytes even if EN passes", async () => {
+  await withServer(
+    (request, response) => {
+      if (request.url === "/" || request.url === "/pt-br") {
+        response.writeHead(200, { "Content-Type": "text/html" });
+        const script = request.url === "/" ? "en" : "pt";
+        response.end(`<script src="/${script}.js"></script>`);
+        return;
+      }
+      response.writeHead(200, { "Content-Type": "application/javascript" });
+      response.end(
+        Buffer.alloc(request.url === "/en.js" ? 10 : BUDGET_BYTES + 1)
+      );
+    },
+    async (origin) => {
+      await expect(checkHomeRoutes(origin, BUDGET_BYTES + 1)).resolves.toEqual([
+        { route: "/", bytes: 10, scripts: 1 },
+        { route: "/pt-br", bytes: BUDGET_BYTES + 1, scripts: 1 },
+      ]);
+      await expect(checkHomeRoutes(origin)).rejects.toThrow(
+        "Initial Home JS (/pt-br): 250001 bytes"
+      );
+    }
+  );
+});
+
+it("still treats a declared script requested late as initial", () => {
+  const initial = "http://127.0.0.1/initial.js?v=1";
+  const extra = "http://127.0.0.1/extra.js";
+  const resources = [
+    { url: initial + "#src", startTime: 50, bytes: 10 },
+    { url: extra, startTime: 20, bytes: 3 },
+    { url: extra + "?later=1", startTime: 30, bytes: 7 },
+  ];
+  expect(splitRequests([initial], resources, 30)).toEqual({
+    initial: [{ ...resources[0], url: initial }],
+    runtimeBeforeThemeEffect: [resources[1]],
+    runtimeAfterThemeEffect: [resources[2]],
+  });
+});
+
+it("reports the largest shift session without counting recent input", () => {
+  expect(
+    layoutShiftScore([
+      { startTime: 0, value: 0.25, hadRecentInput: false },
+      { startTime: 950, value: 0.125, hadRecentInput: false },
+      { startTime: 1950, value: 0.125, hadRecentInput: false },
+      { startTime: 2000, value: 0.75, hadRecentInput: true },
+    ])
+  ).toBe(0.375);
+  expect(layoutShiftScore([])).toBe(0);
 });
