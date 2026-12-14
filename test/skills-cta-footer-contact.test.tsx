@@ -1,3 +1,4 @@
+import copyData from "@/content/copy.json";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -12,6 +13,8 @@ import { LanguageProvider } from "@/context/language-context";
 import { SITE_EMAIL } from "@/lib/site";
 import { createTranslator } from "@/lib/i18n";
 import type { Language } from "@/types";
+
+const copyLabels = copyData.strings;
 
 function renderWithLanguage(ui: React.ReactElement, lang: Language = "en") {
   return render(
@@ -91,13 +94,19 @@ describe("footer", () => {
     renderWithLanguage(<Footer />);
     expect(screen.queryByRole("navigation", { name: "Footer" })).toBeNull();
     expect(
-      screen.getByRole("link", { name: /Back to top/ })
+      screen.getByRole("link", { name: copyLabels.en["footer.backToTop"] })
     ).toBeInTheDocument();
   });
 
   it("renders copyright without footer social links", () => {
     renderWithLanguage(<Footer />);
-    expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        (content, element) =>
+          element?.tagName === "P" &&
+          content.endsWith(copyLabels.en["footer.rights"])
+      )
+    ).toBeInTheDocument();
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });
@@ -122,12 +131,13 @@ describe("CTA copy button", () => {
     });
     renderWithLanguage(<CtaSection t={createTranslator("en")} />);
 
-    await user.click(screen.getByRole("button", { name: "Copy my email" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["cta.copy"] })
+    );
 
     expect(writeText).toHaveBeenCalledWith(SITE_EMAIL);
-    expect(writeText).not.toHaveBeenCalledWith("ruanvalente.dev@gmail.com");
     const status = screen.getByRole("status");
-    expect(status).toHaveTextContent("Email copied");
+    expect(status).toHaveTextContent(copyLabels["en"]["contact.copied"]);
   });
 
   it("keeps the CTA outline buttons opaque (bg-card, no bg-transparent)", () => {
@@ -135,7 +145,9 @@ describe("CTA copy button", () => {
       <CtaSection t={createTranslator("en")} />
     );
 
-    const copyButton = screen.getByRole("button", { name: "Copy my email" });
+    const copyButton = screen.getByRole("button", {
+      name: copyLabels["en"]["cta.copy"],
+    });
     const emailPill = container.querySelector(`a[href="mailto:${SITE_EMAIL}"]`);
     expect(emailPill).not.toBeNull();
     for (const el of [copyButton, emailPill as Element]) {
@@ -151,10 +163,14 @@ describe("CTA copy button", () => {
     document.execCommand = execCommand as typeof document.execCommand;
     renderWithLanguage(<CtaSection t={createTranslator("en")} />);
 
-    await user.click(screen.getByRole("button", { name: "Copy my email" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["cta.copy"] })
+    );
 
     expect(execCommand).toHaveBeenCalledWith("copy");
-    expect(screen.getByRole("status")).toHaveTextContent("Email copied");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      copyLabels["en"]["contact.copied"]
+    );
   });
 });
 
@@ -198,7 +214,9 @@ describe("CTA triangle pattern", () => {
     expect(cta?.children[0]).toHaveClass("tri-pattern");
     expect(cta?.children[1]).toHaveClass("wrap");
     expect(
-      screen.getByRole("heading", { name: /Have a software/ })
+      screen.getByRole("heading", {
+        name: `${copyLabels.en["cta.titleSans"]} ${copyLabels.en["cta.titleSerif"]}`,
+      })
     ).toBeInTheDocument();
   });
 });
@@ -207,15 +225,18 @@ describe("Instagram in contact", () => {
   it("renders Instagram as the third channel with its aria-label", () => {
     renderWithLanguage(<ContactSection t={createTranslator("en")} />);
     const link = screen.getByRole("link", {
-      name: "Instagram — ruanvalente96",
+      name: `${copyLabels.en["contact.instagram"]} — ${copyData.contact.instagram.replace(/\/$/, "").split("/").at(-1)}`,
     });
-    expect(link).toHaveAttribute(
-      "href",
-      "https://www.instagram.com/ruanvalente96"
-    );
+    expect(link).toHaveAttribute("href", copyData.contact.instagram);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.getByText("instagram.com/ruanvalente96")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        copyData.contact.instagram
+          .replace(/^https:\/\/(?:www\.)?/i, "")
+          .replace(/\/$/, "")
+      )
+    ).toBeInTheDocument();
   });
 
   it("renders the Instagram label in pt-BR too", () => {
@@ -224,7 +245,9 @@ describe("Instagram in contact", () => {
       "pt-BR"
     );
     expect(
-      screen.getByRole("link", { name: "Instagram — ruanvalente96" })
+      screen.getByRole("link", {
+        name: `${copyLabels["pt-BR"]["contact.instagram"]} — ${copyData.contact.instagram.replace(/\/$/, "").split("/").at(-1)}`,
+      })
     ).toBeInTheDocument();
   });
 });

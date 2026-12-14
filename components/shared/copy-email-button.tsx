@@ -14,19 +14,23 @@ type CopyEmailButtonProps = {
   size?: VariantProps<typeof buttonVariants>["size"];
   labelKey?: string;
   className?: string;
+  email?: string;
+  disabled?: boolean;
 };
 
 export function CopyEmailButton({
   size = "default",
   labelKey = "contact.copy",
   className,
+  email = SITE_EMAIL,
+  disabled = false,
 }: CopyEmailButtonProps) {
   const { t } = useLanguage();
   const [result, setResult] = useState<boolean | null>(null);
   const feedbackKey = result ? "contact.copied" : "contact.copyError";
 
   async function handleCopy() {
-    setResult(await copyText(SITE_EMAIL));
+    setResult(await copyText(email));
   }
 
   return (
@@ -34,6 +38,7 @@ export function CopyEmailButton({
       <button
         type="button"
         onClick={handleCopy}
+        disabled={disabled}
         className={cn(buttonVariants({ variant: "outline", size, className }))}
       >
         {result ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
@@ -45,7 +50,7 @@ export function CopyEmailButton({
       {result === false && (
         <input
           aria-label={t("contact.copyAddress")}
-          value={SITE_EMAIL}
+          value={email}
           readOnly
           onFocus={(event) => event.currentTarget.select()}
           className="mt-2 block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"

@@ -201,4 +201,5 @@ function mockJsonDraft(section) {
 }
 mockJsonDraft("profile");
 mockJsonDraft("technologies");
+mockJsonDraft("copy");
 mockJsonDraft("projects");

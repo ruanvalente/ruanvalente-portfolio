@@ -1,9 +1,12 @@
+import copyData from "../../content/copy.json";
 import { expect, test } from "@playwright/test";
 import { encode } from "next-auth/jwt";
 
 import { ADMIN_GITHUB_ID, ADMIN_SESSION_SECONDS } from "../../lib/admin/config";
 
 import { adminQaEnv, adminQaOrigin as origin } from "../fixtures/admin";
+const copyLabels = copyData.strings;
+
 const cookie = "portfolio-admin.session";
 
 test("previews without OAuth secrets expose neither admin nor callback", async ({
@@ -133,7 +136,7 @@ test.describe("admin with isolated OAuth fixture", () => {
     await page.getByRole("link", { name: "Voltar ao portfólio" }).click();
     await expect(page).toHaveURL(`${origin}/pt-br`);
     await expect(
-      page.getByRole("navigation", { name: "Navegação principal" })
+      page.getByRole("navigation", { name: copyLabels["pt-BR"]["nav.primary"] })
     ).toBeVisible();
     await expect(page.getByRole("contentinfo")).toBeVisible();
     await expect(

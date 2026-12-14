@@ -1,3 +1,4 @@
+import copyData from "@/content/copy.json";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -5,6 +6,8 @@ import { describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/shared/header";
 import { LanguageProvider } from "@/context/language-context";
 import { ThemeProvider } from "@/context/theme-context";
+
+const copyLabels = copyData.strings;
 
 describe("Header language toggle", () => {
   function renderHeader() {
@@ -21,7 +24,9 @@ describe("Header language toggle", () => {
     const user = userEvent.setup();
     renderHeader();
 
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["nav.menu"] })
+    );
     const mobileMenu = within(document.getElementById("mobile-menu")!);
     expect(
       mobileMenu.getByRole("link", { name: "Change language: Portuguese" })
@@ -32,7 +37,9 @@ describe("Header language toggle", () => {
     const user = userEvent.setup();
     renderHeader();
 
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["nav.menu"] })
+    );
     const mobileMenu = within(document.getElementById("mobile-menu")!);
     await user.click(mobileMenu.getByRole("button", { name: "Choose theme" }));
     await user.click(
@@ -55,10 +62,12 @@ describe("Header language toggle", () => {
     document.body.append(target);
 
     renderHeader();
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    await user.click(
+      screen.getByRole("button", { name: copyLabels["en"]["nav.menu"] })
+    );
     await user.click(
       within(document.getElementById("mobile-menu")!).getByRole("link", {
-        name: "Contact",
+        name: copyLabels["en"]["nav.contact"],
       })
     );
 

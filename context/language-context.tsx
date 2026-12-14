@@ -17,15 +17,20 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 export function LanguageProvider({
   children,
   initialLanguage,
+  previewStrings,
 }: {
   children: ReactNode;
   initialLanguage: Language;
+  previewStrings?: Readonly<Record<string, string>>;
 }) {
+  const translate = createTranslator(initialLanguage);
   return (
     <LanguageContext.Provider
       value={{
         language: initialLanguage,
-        t: createTranslator(initialLanguage),
+        t: previewStrings
+          ? (key) => previewStrings[key] ?? translate(key)
+          : translate,
       }}
     >
       {children}

@@ -1,18 +1,9 @@
+import publishedCopy from "@/content/copy.json";
+
 export const TRANSLATIONS = {
   en: {
+    ...publishedCopy.strings["en"],
     // Navigation
-    "nav.about": "About",
-    "nav.skills": "Skills",
-    "nav.experience": "Experience",
-    "nav.projects": "Projects",
-    "nav.showcase": "Showcase",
-    "nav.contact": "Contact",
-    "nav.resume": "Resume",
-    "nav.skip": "Skip to content",
-    "nav.primary": "Primary navigation",
-    "nav.mobile": "Mobile navigation",
-    "nav.menu": "Open menu",
-    "nav.close": "Close menu",
     "toggle.language": "Change language",
     "language.english": "English",
     "language.portuguese": "Portuguese",
@@ -33,8 +24,6 @@ export const TRANSLATIONS = {
     "projects.filter.tools": "Tools & Automation",
     "projects.link.repository": "View repository",
     "projects.link.demo": "View demo",
-    "footer.signature":
-      "Software Engineering · Architecture · Cloud · AI & Agentic Engineering",
     "skills.architecture": "Software Engineering & Architecture",
     "skills.description.architecture":
       "Component architecture, integrations and technical decisions from professional work.",
@@ -66,8 +55,6 @@ export const TRANSLATIONS = {
     "skills.item.agile-development": "Agile Development",
     // Hero
     "hero.hello": "Hello, I'm",
-    "hero.cta.contact": "Get in touch",
-    "hero.cta.projects": "View Projects",
     "hero.status": "Available for new opportunities",
     "hero.social": "Connect with me",
     "hero.badge.role": "Software Engineer",
@@ -82,14 +69,6 @@ export const TRANSLATIONS = {
 
     // About
     "about.eyebrow": "About",
-    "about.focus.titleSans": "My Focus &",
-    "about.focus.titleSerif": "Principles",
-    "about.focus.item1": "Architecture guided by product needs",
-    "about.focus.item2": "Performance and maintainability from the start",
-    "about.focus.item3": "Reusable, accessible design systems",
-    "about.focus.item4": "Tests and code review for confident changes",
-    "about.focus.item5": "Cross-functional collaboration",
-    "about.focus.item6": "Experimentation with human oversight",
 
     // Skills
     "skills.titleSans": "Skills for product",
@@ -158,54 +137,15 @@ export const TRANSLATIONS = {
     // Challenges
     // Challenges Descriptions
     // Contact
-    "contact.titleSans": "Let’s build meaningful",
-    "contact.titleSerif": "software together",
-    "contact.eyebrow": "Contact",
-    "contact.subtitle":
-      "Interested in collaborating on software engineering, web or mobile applications, cloud solutions, or AI-powered products? Get in touch.",
     "contact.subtitle2": "Feel free to reach out.",
-    "contact.email": "Email",
-    "contact.linkedin": "LinkedIn",
-    "contact.github": "GitHub",
-    "contact.instagram": "Instagram",
-    "contact.form.name": "Name",
-    "contact.form.email": "Email",
-    "contact.form.message": "Message",
-    "contact.form.openMail": "Open email app",
-    "contact.form.namePlaceholder": "Your name",
-    "contact.form.emailPlaceholder": "you@example.com",
-    "contact.form.messagePlaceholder": "Tell me about your project...",
-    "contact.copy": "Copy email",
-    "contact.copied": "Email copied",
-    "contact.copyError": "Could not copy the email. Copy the address manually.",
-    "contact.copyAddress": "Email address to copy manually",
 
     // CTA
-    "cta.titleSans": "Have a software",
-    "cta.titleSerif": "project in mind?",
-    "cta.subtitle":
-      "Based in Belém, Brazil. Open to collaborating on web and mobile applications, cloud solutions, and AI-powered products.",
-    "cta.about": "More about me",
-    "cta.copy": "Copy my email",
 
     // Footer
-    "footer.rights": "All rights reserved.",
-    "footer.backToTop": "Back to top",
   },
   "pt-BR": {
+    ...publishedCopy.strings["pt-BR"],
     // Navigation
-    "nav.about": "Sobre",
-    "nav.skills": "Habilidades",
-    "nav.experience": "Experiência",
-    "nav.projects": "Projetos",
-    "nav.showcase": "Destaques",
-    "nav.contact": "Contato",
-    "nav.resume": "Currículo",
-    "nav.skip": "Ir para o conteúdo",
-    "nav.primary": "Navegação principal",
-    "nav.mobile": "Navegação mobile",
-    "nav.menu": "Abrir menu",
-    "nav.close": "Fechar menu",
     "toggle.language": "Alterar idioma",
     "language.english": "Inglês",
     "language.portuguese": "Português",
@@ -226,8 +166,6 @@ export const TRANSLATIONS = {
     "projects.filter.tools": "Ferramentas e automação",
     "projects.link.repository": "Ver repositório",
     "projects.link.demo": "Ver demonstração",
-    "footer.signature":
-      "Engenharia de Software · Arquitetura · Cloud · IA e Agentic Engineering",
     "skills.architecture": "Engenharia de Software e Arquitetura",
     "skills.description.architecture":
       "Arquitetura de componentes, integrações e decisões técnicas da atuação profissional.",
@@ -259,8 +197,6 @@ export const TRANSLATIONS = {
     "skills.item.agile-development": "Desenvolvimento Ágil",
     // Hero
     "hero.hello": "Olá, eu sou",
-    "hero.cta.contact": "Entre em contato",
-    "hero.cta.projects": "Ver Projetos",
     "hero.status": "Disponível para novas oportunidades",
     "hero.social": "Conecte-se comigo",
     "hero.badge.role": "Engenheiro de Software",
@@ -275,14 +211,6 @@ export const TRANSLATIONS = {
 
     // About
     "about.eyebrow": "Sobre",
-    "about.focus.titleSans": "Meu Foco &",
-    "about.focus.titleSerif": "Princípios",
-    "about.focus.item1": "Decisões de arquitetura orientadas a produto",
-    "about.focus.item2": "Performance e manutenção desde o início",
-    "about.focus.item3": "Design systems reutilizáveis e acessíveis",
-    "about.focus.item4": "Testes e revisão para evoluir com confiança",
-    "about.focus.item5": "Colaboração entre disciplinas",
-    "about.focus.item6": "Experimentação com supervisão humana",
 
     // Skills
     "skills.titleSans": "Habilidades para times de",
@@ -353,39 +281,10 @@ export const TRANSLATIONS = {
     // Challenges
 
     // Contact
-    "contact.titleSans": "Vamos construir soluções",
-    "contact.titleSerif": "de software juntos",
-    "contact.eyebrow": "Contato",
-    "contact.subtitle":
-      "Tem interesse em colaborar em projetos de engenharia de software, aplicações web e mobile, soluções em cloud ou produtos com IA? Entre em contato.",
     "contact.subtitle2": "Sinta-se à vontade para entrar em contato.",
-    "contact.email": "Email",
-    "contact.linkedin": "LinkedIn",
-    "contact.github": "GitHub",
-    "contact.instagram": "Instagram",
-    "contact.form.name": "Nome",
-    "contact.form.email": "Email",
-    "contact.form.message": "Mensagem",
-    "contact.form.openMail": "Abrir app de e-mail",
-    "contact.form.namePlaceholder": "Seu nome",
-    "contact.form.emailPlaceholder": "voce@exemplo.com",
-    "contact.form.messagePlaceholder": "Conte-me sobre o seu projeto...",
-    "contact.copy": "Copiar e-mail",
-    "contact.copied": "E-mail copiado",
-    "contact.copyError":
-      "Não foi possível copiar o e-mail. Copie o endereço manualmente.",
-    "contact.copyAddress": "Endereço de e-mail para copiar manualmente",
 
     // CTA
-    "cta.titleSans": "Tem um projeto",
-    "cta.titleSerif": "de software em mente?",
-    "cta.subtitle":
-      "Em Belém, Brasil. Disponível para colaborar em aplicações web e mobile, soluções em cloud e produtos com IA.",
-    "cta.about": "Mais sobre mim",
-    "cta.copy": "Copiar meu e-mail",
 
     // Footer
-    "footer.rights": "Todos os direitos reservados.",
-    "footer.backToTop": "Voltar ao topo",
   },
 };

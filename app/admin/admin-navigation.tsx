@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 
 import {
+  ADMIN_COPY_PATH,
   ADMIN_EXPERIENCES_PATH,
   ADMIN_HELP_PATH,
   ADMIN_PROFILE_PATH,
@@ -26,10 +27,7 @@ const navLink =
   "flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const activeLink = "bg-primary/12 text-primary";
 
-const upcomingContent = [
-  { label: "Textos e contato", Icon: FileText },
-  { label: "SEO e currículos", Icon: Globe },
-];
+const upcomingContent = [{ label: "SEO e currículos", Icon: Globe }];
 
 const implemented = [
   {
@@ -49,6 +47,12 @@ const implemented = [
     label: "Tecnologias",
     Icon: CodeXml,
     href: ADMIN_TECHNOLOGIES_PATH,
+  },
+  {
+    section: "copy",
+    label: "Textos e contato",
+    Icon: FileText,
+    href: ADMIN_COPY_PATH,
   },
   {
     section: "projects",
