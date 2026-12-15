@@ -235,7 +235,6 @@ describe("Instagram in contact", () => {
         .replace(/\/$/, "");
       const link = screen.getByRole("link", {
         name: `${copyLabels[language]["contact.instagram"]} ${visibleAddress}`,
-        exact: true,
       });
       expect(link).toHaveAttribute("href", href);
       expect(link).toHaveAttribute("target", "_blank");
