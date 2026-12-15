@@ -1,0 +1,30 @@
+.mobilePanel {
+  display: none;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  translate: 0 -4px;
+  transition:
+    display 180ms allow-discrete,
+    grid-template-rows 180ms ease-out,
+    opacity 180ms ease-out,
+    translate 180ms ease-out;
+}
+
+.mobilePanel[data-open="true"] {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobilePanel {
+    transition: none;
+  }
+}

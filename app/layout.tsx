@@ -6,7 +6,6 @@ import { Archivo, Playfair_Display } from "next/font/google";
 
 import { Header } from "@/components/shared/header";
 import { Footer } from "@/components/shared/footer";
-import { MotionProvider } from "@/components/shared/motion-provider";
 
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
@@ -195,10 +194,8 @@ export default async function RootLayout({
         )}
         <ThemeProvider initialTheme={theme}>
           <LanguageProvider initialLanguage={lang}>
-            <MotionProvider>
-              {!isAdmin && <Header />}
-              {children}
-            </MotionProvider>
+            {!isAdmin && <Header />}
+            {children}
             {!isAdmin && <Footer />}
           </LanguageProvider>
         </ThemeProvider>

@@ -1,0 +1,1362 @@
+[
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "pair": 1,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 2419.692
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 2237.716
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1530.212
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 262.232
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 254.716
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 143.584
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 673,
+        "startTime": 3571.541
+      },
+      {
+        "url": "/",
+        "duration": 632.0,
+        "startTime": 2264.541
+      },
+      {
+        "url": "/",
+        "duration": 562,
+        "startTime": 3009.541
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "pair": 1,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 2179.4
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1694.708
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1205.988
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 280.844
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 154.216
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 142.824
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 572,
+        "startTime": 3465.79
+      },
+      {
+        "url": "/",
+        "duration": 464,
+        "startTime": 1330.93
+      },
+      {
+        "url": "/",
+        "duration": 306.0,
+        "startTime": 2341.93
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "pair": 2,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1052.608
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 667.524
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 552.092
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 137.408
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 98.648
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 62.8
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 58.36
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 297.0,
+        "startTime": 1578.981
+      },
+      {
+        "url": "/",
+        "duration": 169.0,
+        "startTime": 1409.981
+      },
+      {
+        "url": "/",
+        "duration": 155,
+        "startTime": 1207.981
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "pair": 2,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1978.752
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1610.656
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 650.284
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 239.62
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 125.596
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 104.828
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 78.612
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "Unattributable",
+        "duration": 570.0,
+        "startTime": 1247.756
+      },
+      {
+        "url": "/",
+        "duration": 301.0,
+        "startTime": 2111.756
+      },
+      {
+        "url": "/",
+        "duration": 218,
+        "startTime": 2629.756
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "pair": 3,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1417.672
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1323.784
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 687.164
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 130.612
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 119.636
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 96.408
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 85.592
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 257,
+        "startTime": 1566.21
+      },
+      {
+        "url": "/",
+        "duration": 242,
+        "startTime": 1273.21
+      },
+      {
+        "url": "Unattributable",
+        "duration": 224,
+        "startTime": 1048.21
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "pair": 3,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 2517.264
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 971.168
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 876.98
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 112.184
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 90.272
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 56.824
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 1529,
+        "startTime": 4388.324
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 305,
+        "startTime": 3315.324
+      },
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 285,
+        "startTime": 3872.324
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "pt",
+    "pair": 1,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1788.852
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1733.592
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1510.544
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 636.676
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 137.796
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 122.512
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 86.068
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "Unattributable",
+        "duration": 637,
+        "startTime": 2458.102
+      },
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 531,
+        "startTime": 4110.306
+      },
+      {
+        "url": "/pt-br",
+        "duration": 354.0,
+        "startTime": 1377.102
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "pt",
+    "pair": 1,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1550.44
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1005.284
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 839.224
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 278.952
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 179.564
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 95.424
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/pt-br",
+        "duration": 494,
+        "startTime": 1669.593
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 215,
+        "startTime": 2247.593
+      },
+      {
+        "url": "/pt-br",
+        "duration": 175,
+        "startTime": 1158.593
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "pt",
+    "pair": 2,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 5427.24
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 3482.176
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1339.62
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 218.42
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 197.976
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 104.168
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "Unattributable",
+        "duration": 3390.0,
+        "startTime": 1254.979
+      },
+      {
+        "url": "/pt-br",
+        "duration": 1051.0,
+        "startTime": 5811.98
+      },
+      {
+        "url": "Unattributable",
+        "duration": 636.0,
+        "startTime": 4690.979
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "pt",
+    "pair": 2,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1606.516
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1243.564
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1192.248
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 203.804
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 127.444
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 112.576
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 77.248
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/pt-br",
+        "duration": 385,
+        "startTime": 1793.734
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 320,
+        "startTime": 3536.202
+      },
+      {
+        "url": "/pt-br",
+        "duration": 278,
+        "startTime": 1425.734
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "pt",
+    "pair": 3,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1660.132
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1351.02
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 750.124
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 118.032
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 96.004
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 72.116
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 48.12
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/pt-br",
+        "duration": 392,
+        "startTime": 1849.924
+      },
+      {
+        "url": "/pt-br",
+        "duration": 191,
+        "startTime": 2460.924
+      },
+      {
+        "url": "Unattributable",
+        "duration": 164,
+        "startTime": 1014.924
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "locale": "pt",
+    "pair": 3,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 2393.396
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 1563.068
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1250.74
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 175.584
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 156.152
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 68.828
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 638,
+        "startTime": 3688.397
+      },
+      {
+        "url": "Unattributable",
+        "duration": 525,
+        "startTime": 3070.397
+      },
+      {
+        "url": "Unattributable",
+        "duration": 350,
+        "startTime": 1291.397
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "en",
+    "pair": 1,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 651.205
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 484.381
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 465.493
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 99.43
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 56.982
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 14.423
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 246,
+        "startTime": 1221.446
+      },
+      {
+        "url": "/",
+        "duration": 160.0,
+        "startTime": 437.446
+      },
+      {
+        "url": "/",
+        "duration": 123,
+        "startTime": 597.446
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "en",
+    "pair": 1,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 653.218
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 294.54
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 250.97
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 30.493
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 25.074
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 12.38
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 183.0,
+        "startTime": 462.512
+      },
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 100,
+        "startTime": 1243.05
+      },
+      {
+        "url": "/",
+        "duration": 80.0,
+        "startTime": 704.512
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "en",
+    "pair": 2,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 707.34
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 505.692
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 259.15
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 39.237
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 34.818
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 34.763
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 262,
+        "startTime": 648.071
+      },
+      {
+        "url": "Unattributable",
+        "duration": 130,
+        "startTime": 300.071
+      },
+      {
+        "url": "/",
+        "duration": 93,
+        "startTime": 1004.071
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "en",
+    "pair": 2,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1074.536
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 264.011
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 201.192
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 63.395
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 46.84
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 33.116
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 390.0,
+        "startTime": 390.171
+      },
+      {
+        "url": "/",
+        "duration": 93,
+        "startTime": 915.171
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "en",
+    "pair": 3,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 687.65
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 551.693
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 450.982
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 54.203
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 31.845
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 28.202
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "Unattributable",
+        "duration": 139.0,
+        "startTime": 480.016
+      },
+      {
+        "url": "/",
+        "duration": 103,
+        "startTime": 661.016
+      },
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 101,
+        "startTime": 1097.016
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "en",
+    "pair": 3,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 510.121
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 434.681
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 217.405
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 51.221
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 48.504
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 42.178
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/",
+        "duration": 162.0,
+        "startTime": 954.351
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 88,
+        "startTime": 808.351
+      },
+      {
+        "url": "Unattributable",
+        "duration": 80,
+        "startTime": 290.351
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "pt",
+    "pair": 1,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 493.14
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 325.534
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 301.073
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 81.208
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 36.06
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 27.412
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 16.31
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/pt-br",
+        "duration": 98,
+        "startTime": 524.91
+      },
+      {
+        "url": "/pt-br",
+        "duration": 88.0,
+        "startTime": 352.91
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 67,
+        "startTime": 622.91
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "pt",
+    "pair": 1,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 592.975
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 522.527
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 286.059
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 58.515
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 29.49
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 24.001
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 191,
+        "startTime": 1005.584
+      },
+      {
+        "url": "/pt-br",
+        "duration": 166.0,
+        "startTime": 402.896
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 134,
+        "startTime": 871.584
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "pt",
+    "pair": 2,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 567.252
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 546.032
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 403.586
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 78.694
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 39.828
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 27.367
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 170,
+        "startTime": 1238.798
+      },
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 106,
+        "startTime": 1044.399
+      },
+      {
+        "url": "Unattributable",
+        "duration": 100,
+        "startTime": 319.399
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "pt",
+    "pair": 2,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 705.318
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 603.998
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 409.183
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 76.519
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 64.373
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 20.792
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 15.35
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/pt-br",
+        "duration": 183.0,
+        "startTime": 502.781
+      },
+      {
+        "url": "Unattributable",
+        "duration": 174,
+        "startTime": 316.781
+      },
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 147,
+        "startTime": 1308.781
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "pt",
+    "pair": 3,
+    "key": "base",
+    "mainthread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 429.268
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 370.098
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 226.525
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 44.841
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 38.099
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 24.639
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 15.388
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/pt-br",
+        "duration": 148.0,
+        "startTime": 342.724
+      },
+      {
+        "url": "/_next/static/chunks/0mxql26rgyoya.js",
+        "duration": 126,
+        "startTime": 757.172
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "locale": "pt",
+    "pair": 3,
+    "key": "change",
+    "mainthread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 577.611
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 464.097
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 376.721
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 262.247
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 61.265
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 38.284
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 26.262
+      }
+    ],
+    "longestTasks": [
+      {
+        "url": "/_next/static/chunks/1gyf99v0xm-hn.js",
+        "duration": 262,
+        "startTime": 871.338
+      },
+      {
+        "url": "/pt-br",
+        "duration": 96.0,
+        "startTime": 611.338
+      },
+      {
+        "url": "/pt-br",
+        "duration": 93,
+        "startTime": 1290.338
+      }
+    ]
+  }
+]
