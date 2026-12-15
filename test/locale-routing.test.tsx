@@ -34,7 +34,7 @@ it("links back to English and carries the current section on activation", () => 
       <LanguageToggle />
     </LanguageProvider>
   );
-  const link = screen.getByRole("link", { name: /inglês/i });
+  const link = screen.getByRole("link", { name: /^EN .*inglês$/i });
   expect(link).toHaveAttribute("href", "/");
   expect(link).toHaveAttribute("hreflang", "en");
 

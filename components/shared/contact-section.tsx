@@ -68,17 +68,12 @@ export function ContactSection({
                   .replace(/^https:\/\/(?:www\.)?/i, "")
                   .replace(/\/$/, "");
                 const label = t(`contact.${key}`);
-                const ariaLabel =
-                  key === "instagram"
-                    ? `${label} — ${value.split("/").at(-1)}`
-                    : undefined;
                 return (
                   <a
                     key={key}
                     href={preview ? undefined : href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={ariaLabel}
                     className="group flex min-h-14 items-center gap-space-md border-b border-border/60 transition-colors hover:border-primary"
                   >
                     <span className="flex size-11 shrink-0 items-center justify-center text-primary">
@@ -87,7 +82,7 @@ export function ContactSection({
                     <span className="min-w-0 flex-1">
                       <span className="block text-label-md font-semibold text-foreground">
                         {label}
-                      </span>
+                      </span>{" "}
                       <span className="block w-full truncate text-body-sm text-muted-foreground transition-colors group-hover:text-primary">
                         {value}
                       </span>

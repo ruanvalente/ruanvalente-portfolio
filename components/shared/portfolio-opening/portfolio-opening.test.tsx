@@ -85,6 +85,18 @@ it("does not open when the first-paint deadline is already over", () => {
   expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
 });
 
+it("does not admit the panel if the boot marker expires before the queued admission", async () => {
+  const { container } = renderOpening();
+  container
+    .querySelector("[data-home-hero]")
+    ?.removeAttribute("data-opening-boot");
+
+  await act(async () => {});
+  expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(container.querySelector("video")).toBeNull();
+});
+
 it("does not open at a deep link even if a marker is present", () => {
   history.replaceState(null, "", "/#experience");
   renderOpening();
