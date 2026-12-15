@@ -29,7 +29,7 @@ describe("Header language toggle", () => {
     );
     const mobileMenu = within(document.getElementById("mobile-menu")!);
     expect(
-      mobileMenu.getByRole("link", { name: "Change language: Portuguese" })
+      mobileMenu.getByRole("link", { name: "PT — Change language: Portuguese" })
     ).toHaveAttribute("href", "/pt-br");
   });
 

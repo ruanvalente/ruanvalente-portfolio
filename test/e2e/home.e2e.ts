@@ -153,7 +153,9 @@ test("keeps the theme and uses the correct resume after switching languages", as
   await page.getByRole("menuitemradio", { name: "Dark" }).click();
   await expect(root).toHaveAttribute("data-theme", "dark");
 
-  await page.getByRole("link", { name: "Change language: Portuguese" }).click();
+  await page
+    .getByRole("link", { name: "PT — Change language: Portuguese" })
+    .click();
   await expect(page).toHaveURL("/pt-br");
   await expect(root).toHaveAttribute("lang", "pt-BR");
   await expect(root).toHaveAttribute("data-theme", "dark");
@@ -168,3 +170,64 @@ test("keeps the theme and uses the correct resume after switching languages", as
     "ruanvalente-resume.pdf"
   );
 });
+
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`keeps visible link labels and anchor navigation at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/#contact");
+
+    const instagramUrl = copyData.contact.instagram;
+    const instagramAddress = instagramUrl
+      .replace(/^https:\/\/(?:www\.)?/i, "")
+      .replace(/\/$/, "");
+
+    for (const locale of ["en", "pt-BR"] as const) {
+      const link = page.locator("#contact").getByRole("link", {
+        name: `${copyLabels[locale]["contact.instagram"]} ${instagramAddress}`,
+        exact: true,
+      });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", instagramUrl);
+      await link.focus();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+
+      const menu = page.getByRole("button", {
+        name: copyLabels[locale]["nav.menu"],
+      });
+      if (await menu.isVisible()) {
+        await menu.focus();
+        await page.keyboard.press("Enter");
+        await expect(
+          page.getByRole("button", { name: copyLabels[locale]["nav.close"] })
+        ).toHaveAttribute("aria-expanded", "true");
+      }
+
+      const toPortuguese = locale === "en";
+      const shortLabel = toPortuguese ? "PT" : "EN";
+      const name = toPortuguese ? /^PT .*Portuguese$/ : /^EN .*Inglês$/;
+      const languageLink = page.getByRole("link", { name });
+      await expect(languageLink).toHaveText(shortLabel);
+      await expect(languageLink).toHaveAttribute(
+        "hreflang",
+        toPortuguese ? "pt-BR" : "en"
+      );
+      await languageLink.focus();
+      await expect(languageLink).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(
+        toPortuguese ? "/pt-br#contact" : "/#contact"
+      );
+      await expect(page.locator("html")).toHaveAttribute(
+        "lang",
+        toPortuguese ? "pt-BR" : "en"
+      );
+    }
+  });
+}
