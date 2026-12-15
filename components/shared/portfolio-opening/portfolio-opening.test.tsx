@@ -85,6 +85,18 @@ it("does not open when the first-paint deadline is already over", () => {
   expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
 });
 
+it("does not admit the panel if the boot marker expires before the queued admission", async () => {
+  const { container } = renderOpening();
+  container
+    .querySelector("[data-home-hero]")
+    ?.removeAttribute("data-opening-boot");
+
+  await act(async () => {});
+  expect(screen.getByRole("heading", { name: "Home" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  expect(container.querySelector("video")).toBeNull();
+});
+
 it("does not open at a deep link even if a marker is present", () => {
   history.replaceState(null, "", "/#experience");
   renderOpening();
@@ -169,6 +181,43 @@ it("waits 250 ms after the ribbon finishes, with a timeout if playback never end
   expect(dismiss).toHaveBeenCalledWith(true);
 });
 
+it("reveals the Home without waiting for the timeout when the ribbon stalls before its first frame", () => {
+  vi.useFakeTimers();
+  const dismiss = vi.fn();
+  const { container } = render(
+    <ThemeProvider initialTheme="light">
+      <OpeningPanel lang="en" quoteIndex={1} onDismiss={dismiss} />
+    </ThemeProvider>
+  );
+
+  const video = container.querySelector("video")!;
+  fireEvent.stalled(video);
+  expect(dismiss).toHaveBeenCalledExactlyOnceWith(true);
+
+  fireEvent.error(video);
+  act(() => vi.advanceTimersByTime(4200));
+  expect(dismiss).toHaveBeenCalledTimes(1);
+});
+
+it("keeps the ribbon on screen if loading stalls after the first frame", () => {
+  vi.useFakeTimers();
+  const dismiss = vi.fn();
+  const { container } = render(
+    <ThemeProvider initialTheme="light">
+      <OpeningPanel lang="en" quoteIndex={1} onDismiss={dismiss} />
+    </ThemeProvider>
+  );
+
+  const video = container.querySelector("video")!;
+  fireEvent.loadedData(video);
+  fireEvent.stalled(video);
+  expect(dismiss).not.toHaveBeenCalled();
+
+  fireEvent.ended(video);
+  act(() => vi.advanceTimersByTime(250));
+  expect(dismiss).toHaveBeenCalledExactlyOnceWith(true);
+});
+
 it("keeps the same source focused through the deadline when the visitor is reading", () => {
   vi.useFakeTimers();
   const dismiss = vi.fn();
@@ -179,7 +228,10 @@ it("keeps the same source focused through the deadline when the visitor is readi
   );
   const source = screen.getByRole("link", { name: /Source/ });
   act(() => source.focus());
-  fireEvent.ended(container.querySelector("video")!);
+  const video = container.querySelector("video")!;
+  fireEvent.stalled(video);
+  fireEvent.error(video);
+  fireEvent.ended(video);
   act(() => vi.advanceTimersByTime(5000));
   expect(source).toHaveFocus();
   expect(screen.getByText("Tim Berners-Lee")).toBeInTheDocument();

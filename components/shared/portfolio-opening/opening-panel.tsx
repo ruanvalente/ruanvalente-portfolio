@@ -87,6 +87,8 @@ export function OpeningPanel({
     const video = player.current;
     const startingScroll = window.scrollY;
     let held = false;
+    let mediaReady =
+      (video?.readyState ?? 0) >= HTMLMediaElement.HAVE_CURRENT_DATA;
     let timer = window.setTimeout(() => onDismiss(true), 4200);
 
     function onEnded() {
@@ -99,6 +101,20 @@ export function OpeningPanel({
     function keepOpen() {
       held = true;
       window.clearTimeout(timer);
+    }
+
+    function onMediaReady() {
+      mediaReady = true;
+    }
+
+    function onMediaFailure() {
+      if (held) return;
+      keepOpen();
+      onDismiss(true);
+    }
+
+    function onStartupStall() {
+      if (!mediaReady) onMediaFailure();
     }
 
     function onScroll() {
@@ -122,7 +138,12 @@ export function OpeningPanel({
         keepOpen();
     }
 
+    video?.addEventListener("loadeddata", onMediaReady, { once: true });
+    video?.addEventListener("playing", onMediaReady, { once: true });
+    video?.addEventListener("stalled", onStartupStall);
+    video?.addEventListener("error", onMediaFailure);
     video?.addEventListener("ended", onEnded);
+    if (video?.error) onMediaFailure();
     element.addEventListener("pointerdown", onPointer, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("focusin", onFocus);
@@ -131,6 +152,10 @@ export function OpeningPanel({
 
     return () => {
       keepOpen();
+      video?.removeEventListener("loadeddata", onMediaReady);
+      video?.removeEventListener("playing", onMediaReady);
+      video?.removeEventListener("stalled", onStartupStall);
+      video?.removeEventListener("error", onMediaFailure);
       video?.removeEventListener("ended", onEnded);
       element.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("scroll", onScroll);
@@ -185,7 +210,6 @@ export function OpeningPanel({
           autoPlay
           playsInline
           preload="none"
-          onError={() => onDismiss(true)}
           aria-hidden="true"
           disablePictureInPicture
           tabIndex={-1}

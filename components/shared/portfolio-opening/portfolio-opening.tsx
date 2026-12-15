@@ -9,12 +9,7 @@ import {
 } from "@/lib/portfolio-opening";
 import type { Language } from "@/types";
 
-import type { OpeningPanel } from "./opening-panel";
-
-type ActiveOpening = {
-  Panel: typeof OpeningPanel;
-  quoteIndex: number;
-};
+import { OpeningPanel, openingQuoteCount } from "./opening-panel";
 
 function openingHero() {
   return document.querySelector<HTMLElement>("[data-home-hero]");
@@ -47,7 +42,7 @@ function rememberQuote(quoteIndex: number) {
 }
 
 export function PortfolioOpening({ lang }: { lang: Language }) {
-  const [opening, setOpening] = useState<ActiveOpening | null>(null);
+  const [quoteIndex, setQuoteIndex] = useState<number | null>(null);
 
   const dismiss = useCallback((restore: boolean) => {
     const hero = openingHero();
@@ -55,7 +50,7 @@ export function PortfolioOpening({ lang }: { lang: Language }) {
     const focusInside = document.activeElement?.closest(
       "[data-portfolio-opening]"
     );
-    setOpening(null);
+    setQuoteIndex(null);
     if (restore && focusInside) {
       requestAnimationFrame(() => {
         if (document.activeElement === document.body) {
@@ -71,34 +66,26 @@ export function PortfolioOpening({ lang }: { lang: Language }) {
     if (!autoEligible()) return;
 
     let running = true;
-    void import("./opening-panel")
-      .then(({ OpeningPanel, openingQuoteCount }) => {
-        if (!running || !autoEligible()) return;
+    queueMicrotask(() => {
+      if (!running || !autoEligible()) return;
 
-        const quoteIndex = pickOpeningQuote(
-          openingQuoteCount,
-          previousQuote(),
-          Math.random()
-        );
-        rememberQuote(quoteIndex);
-        setOpening({ Panel: OpeningPanel, quoteIndex });
-      })
-      .catch(() => {
-        if (running) openingHero()?.removeAttribute("data-opening-boot");
-      });
+      const nextQuote = pickOpeningQuote(
+        openingQuoteCount,
+        previousQuote(),
+        Math.random()
+      );
+      rememberQuote(nextQuote);
+      setQuoteIndex(nextQuote);
+    });
 
     return () => {
       running = false;
     };
   }, []);
 
-  if (!opening) return null;
+  if (quoteIndex === null) return null;
 
   return (
-    <opening.Panel
-      lang={lang}
-      quoteIndex={opening.quoteIndex}
-      onDismiss={dismiss}
-    />
+    <OpeningPanel lang={lang} quoteIndex={quoteIndex} onDismiss={dismiss} />
   );
 }
