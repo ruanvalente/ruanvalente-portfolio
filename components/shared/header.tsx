@@ -6,7 +6,6 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
@@ -15,6 +14,8 @@ import { LanguageToggle } from "@/components/ui/language-toggle";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { navigationLinks } from "@/lib/copy-navigation";
 import { getResumePath } from "@/lib/getResume";
+
+import styles from "./header.module.css";
 
 function NavList({
   onNavigate,
@@ -55,10 +56,10 @@ function NavList({
 export function Header() {
   const { t, language } = useLanguage();
   const resumePath = getResumePath(language);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menu, setMenu] = useState<"initial" | "open" | "closed">("initial");
+  const menuOpen = menu === "open";
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
 
   function handleMobileNavigate(event: ReactMouseEvent<HTMLAnchorElement>) {
     if (
@@ -79,18 +80,21 @@ export function Header() {
     if (href?.startsWith("#") && target) {
       event.preventDefault();
       window.location.hash = href;
-      setMenuOpen(false);
+      setMenu("closed");
+      const reduceMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
       // Let the menu's exit animation finish before scrolling the page.
       window.setTimeout(
         () => {
           target.scrollIntoView({ behavior: "auto", block: "start" });
         },
-        shouldReduceMotion ? 0 : 200
+        reduceMotion ? 0 : 200
       );
       return;
     }
 
-    setMenuOpen(false);
+    setMenu("closed");
   }
 
   useEffect(() => {
@@ -98,7 +102,7 @@ export function Header() {
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        setMenu("closed");
         triggerRef.current?.focus();
       }
     }
@@ -115,7 +119,7 @@ export function Header() {
         !triggerRef.current.contains(target) &&
         !clickedDropdownMenu
       ) {
-        setMenuOpen(false);
+        setMenu("closed");
       }
     }
 
@@ -174,7 +178,7 @@ export function Header() {
           aria-label={menuOpen ? t("nav.close") : t("nav.menu")}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMenu(menuOpen ? "closed" : "open")}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground wide:hidden"
         >
           {menuOpen ? (
@@ -192,21 +196,10 @@ export function Header() {
         inert={!menuOpen}
         className="absolute inset-x-0 top-full wide:hidden"
       >
-        <AnimatePresence initial={false}>
-          {menuOpen ? (
-            <m.div
-              key="mobile-menu-panel"
-              initial={{ height: 0, opacity: 0, y: -4 }}
-              animate={{ height: "auto", opacity: 1, y: 0 }}
-              exit={{ height: 0, opacity: 0, y: -4 }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : { duration: 0.18, ease: "easeOut" }
-              }
-              className="overflow-hidden border-b border-border/60 bg-surface-dim"
-            >
-              <div className="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-y-contain scroll-py-2">
+        {menu !== "initial" && (
+          <div className={styles.mobilePanel} data-open={menuOpen}>
+            <div className="min-h-0 overflow-hidden">
+              <div className="max-h-[calc(100dvh-var(--header-height))] overflow-y-auto overscroll-y-contain scroll-py-2 border-b border-border/60 bg-surface-dim">
                 <div className="wrap py-space-md">
                   <div className="flex flex-wrap items-center gap-3">
                     <ThemeToggle />
@@ -218,9 +211,9 @@ export function Header() {
                   </nav>
                 </div>
               </div>
-            </m.div>
-          ) : null}
-        </AnimatePresence>
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );

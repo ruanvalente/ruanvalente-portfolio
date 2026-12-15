@@ -33,6 +33,28 @@ describe("Header language toggle", () => {
     ).toHaveAttribute("href", "/pt-br");
   });
 
+  it("defers mobile navigation markup and restores focus when Escape closes it", async () => {
+    const user = userEvent.setup();
+    renderHeader();
+
+    const trigger = screen.getByRole("button", {
+      name: copyLabels.en["nav.menu"],
+    });
+    const menu = document.getElementById("mobile-menu")!;
+    expect(menu).toBeEmptyDOMElement();
+    expect(menu).toHaveAttribute("inert");
+
+    await user.click(trigger);
+    const navigation = within(menu).getByRole("navigation");
+    within(navigation).getAllByRole("link")[0].focus();
+    await user.keyboard("{Escape}");
+
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(menu).toHaveAttribute("aria-hidden", "true");
+    expect(menu).toHaveAttribute("inert");
+  });
+
   it("changes theme from the mobile menu", async () => {
     const user = userEvent.setup();
     renderHeader();
