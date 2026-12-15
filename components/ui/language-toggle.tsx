@@ -9,6 +9,7 @@ import { getLanguageHref } from "@/lib/locale";
 export function LanguageToggle() {
   const { language, t } = useLanguage();
   const destination = language === "en" ? "pt-BR" : "en";
+  const shortLabel = destination === "en" ? "EN" : "PT";
   const labelKey =
     destination === "en" ? "language.english" : "language.portuguese";
 
@@ -27,9 +28,9 @@ export function LanguageToggle() {
       href={getLanguageHref(destination)}
       hrefLang={destination}
       onClick={preserveSection}
-      aria-label={`${t("toggle.language")}: ${t(labelKey)}`}
+      aria-label={`${shortLabel} — ${t("toggle.language")}: ${t(labelKey)}`}
     >
-      {destination === "en" ? "EN" : "PT"}
+      {shortLabel}
     </a>
   );
 }

@@ -222,32 +222,23 @@ describe("CTA triangle pattern", () => {
 });
 
 describe("Instagram in contact", () => {
-  it("renders Instagram as the third channel with its aria-label", () => {
-    renderWithLanguage(<ContactSection t={createTranslator("en")} />);
-    const link = screen.getByRole("link", {
-      name: `${copyLabels.en["contact.instagram"]} — ${copyData.contact.instagram.replace(/\/$/, "").split("/").at(-1)}`,
-    });
-    expect(link).toHaveAttribute("href", copyData.contact.instagram);
-    expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    expect(
-      screen.getByText(
-        copyData.contact.instagram
-          .replace(/^https:\/\/(?:www\.)?/i, "")
-          .replace(/\/$/, "")
-      )
-    ).toBeInTheDocument();
-  });
-
-  it("renders the Instagram label in pt-BR too", () => {
-    renderWithLanguage(
-      <ContactSection t={createTranslator("pt-BR")} />,
-      "pt-BR"
-    );
-    expect(
-      screen.getByRole("link", {
-        name: `${copyLabels["pt-BR"]["contact.instagram"]} — ${copyData.contact.instagram.replace(/\/$/, "").split("/").at(-1)}`,
-      })
-    ).toBeInTheDocument();
-  });
+  it.each(["en", "pt-BR"] as const)(
+    "includes the full visible label in the accessible name in %s",
+    (language) => {
+      renderWithLanguage(
+        <ContactSection t={createTranslator(language)} />,
+        language
+      );
+      const href = copyData.contact.instagram;
+      const visibleAddress = href
+        .replace(/^https:\/\/(?:www\.)?/i, "")
+        .replace(/\/$/, "");
+      const link = screen.getByRole("link", {
+        name: `${copyLabels[language]["contact.instagram"]} ${visibleAddress}`,
+      });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  );
 });
