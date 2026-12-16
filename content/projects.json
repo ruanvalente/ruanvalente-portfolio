@@ -333,10 +333,7 @@
           "description": "Aplicativo Flutter em desenvolvimento para ajudar você a terminar um texto no seu ritmo. Propõe leitura adaptativa com voz em português do Brasil e destaque palavra a palavra, sessões curtas de foco e atividades leves de compreensão. As funções principais são gratuitas, com foco no uso offline e sem login."
         }
       },
-      "technologies": [
-        "flutter",
-        "dart"
-      ],
+      "technologies": ["flutter", "dart"],
       "links": [
         {
           "kind": "repository",
