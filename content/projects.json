@@ -344,10 +344,11 @@
           "href": "https://meu-ritmo-eight.vercel.app/"
         }
       ],
-      "mock": null
+      "mock": "meu-ritmo"
     }
   ],
   "featured": [
+    "meu-ritmo",
     "vero-preco",
     "ninho",
     "diabem",

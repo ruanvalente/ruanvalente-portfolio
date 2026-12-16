@@ -1,5 +1,5 @@
 import type React from "react";
-import { Check, Circle, Search, Star, Upload } from "lucide-react";
+import { Check, Circle, Play, Search, Star, Upload } from "lucide-react";
 
 import type { ShowcaseTemplate } from "@/lib/project-catalog";
 import { useLanguage } from "@/context/language-context";
@@ -19,6 +19,34 @@ function Phone({
         {label}
       </p>
       <div className="mt-2">{children}</div>
+    </div>
+  );
+}
+
+function MeuRitmoMock() {
+  const { t } = useLanguage();
+
+  return (
+    <div className="w-full max-w-64 rounded-2xl border border-border/80 bg-[#f4f1ec] p-4 text-[#2e211b]">
+      <p className="text-xs font-semibold text-[#803c22]">
+        {t("showcase.mock.meuRitmo.reading")} · PT-BR
+      </p>
+      <p lang="pt-BR" className="mt-3 font-serif text-sm leading-relaxed">
+        A chuva caiu de{" "}
+        <mark className="rounded-sm bg-[#f1cb99] px-0.5 text-[#422213]">
+          mansinho
+        </mark>{" "}
+        sobre a cidade. Pela janela, Lia viu as gotas dançarem.
+      </p>
+      <div className="mt-4 flex items-center gap-3 border-t border-[#2e211b]/15 pt-3">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#803c22] text-white">
+          <Play size={12} fill="currentColor" />
+        </span>
+        <span className="h-1.5 min-w-0 flex-1 rounded-full bg-[#2e211b]/15">
+          <span className="block h-full w-1/3 rounded-full bg-[#803c22]" />
+        </span>
+        <span className="text-[10px] font-medium">1×</span>
+      </div>
     </div>
   );
 }
@@ -254,6 +282,7 @@ function CompressorMock() {
 }
 
 export function ShowcaseMock({ mock }: { mock: ShowcaseTemplate }) {
+  if (mock === "meu-ritmo") return <MeuRitmoMock />;
   if (mock === "veropreco") return <VeroprecoMock />;
   if (mock === "ninho") return <NinhoMock />;
   if (mock === "diabem") return <DiabemMock />;
