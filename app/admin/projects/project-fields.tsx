@@ -22,6 +22,7 @@ const t = createTranslator("pt-BR");
 const fieldButton =
   "h-auto min-h-11 max-w-full whitespace-normal wrap-anywhere";
 const models = {
+  "meu-ritmo": "Meu Ritmo",
   veropreco: "Ver-o-Preço",
   ninho: "Ninho",
   diabem: "DiaBem Web",

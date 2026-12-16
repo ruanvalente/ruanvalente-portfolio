@@ -9,6 +9,7 @@ export const projectDomains = [
   "tools",
 ] as const;
 export const showcaseMocks = [
+  "meu-ritmo",
   "veropreco",
   "ninho",
   "diabem",
