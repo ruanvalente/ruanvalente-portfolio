@@ -318,6 +318,36 @@
         }
       ],
       "mock": "image-compressor"
+    },
+    {
+      "id": "meu-ritmo",
+      "domain": "mobile",
+      "hidden": false,
+      "translations": {
+        "en": {
+          "title": "Meu Ritmo",
+          "description": "A Flutter app in development to help you finish a text at your own pace. It brings together adaptive reading with Brazilian Portuguese text-to-speech, word-by-word highlighting, short focus sessions, and light comprehension activities. Core features are free, designed for offline use, and require no account."
+        },
+        "pt-BR": {
+          "title": "Meu Ritmo",
+          "description": "Aplicativo Flutter em desenvolvimento para ajudar você a terminar um texto no seu ritmo. Propõe leitura adaptativa com voz em português do Brasil e destaque palavra a palavra, sessões curtas de foco e atividades leves de compreensão. As funções principais são gratuitas, com foco no uso offline e sem login."
+        }
+      },
+      "technologies": [
+        "flutter",
+        "dart"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "href": "https://github.com/ruanvalente/meu-ritmo"
+        },
+        {
+          "kind": "demo",
+          "href": "https://meu-ritmo-eight.vercel.app/"
+        }
+      ],
+      "mock": null
     }
   ],
   "featured": [
