@@ -51,13 +51,20 @@ function renderOpening(pending = true) {
   );
 }
 
+async function waitForOpeningReady(container: HTMLElement) {
+  const skip = await screen.findByRole("button", { name: "Pular abertura" });
+  await waitFor(() =>
+    expect(container.querySelector("[data-home-hero]")).not.toHaveAttribute(
+      "data-opening-boot"
+    )
+  );
+  return skip;
+}
+
 it("shows the dark ribbon only while the first-paint gate is open and removes the gate", async () => {
   const { container } = renderOpening();
-  const skip = await screen.findByRole("button", { name: "Pular abertura" });
+  const skip = await waitForOpeningReady(container);
   expect(skip).not.toHaveFocus();
-  expect(container.querySelector("[data-home-hero]")).not.toHaveAttribute(
-    "data-opening-boot"
-  );
   expect(container.querySelector("video")).toHaveAttribute(
     "src",
     "/opening/copper-dark.mp4"
@@ -105,14 +112,14 @@ it("does not open at a deep link even if a marker is present", () => {
 
 it("chooses a different quote on the next opening when storage keeps the previous one", async () => {
   localStorage.setItem(openingQuoteKey, "0");
-  renderOpening();
-  await screen.findByRole("button", { name: "Pular abertura" });
+  const { container } = renderOpening();
+  await waitForOpeningReady(container);
   expect(localStorage.getItem(openingQuoteKey)).not.toBe("0");
 });
 
 it("leaves the Home available when focus moves outside or media fails", async () => {
   const view = renderOpening();
-  await screen.findByRole("button", { name: "Pular abertura" });
+  await waitForOpeningReady(view.container);
   const other = screen.getByRole("button", { name: "Outro controle" });
   act(() => other.focus());
   expect(other).toHaveFocus();
@@ -120,12 +127,7 @@ it("leaves the Home available when focus moves outside or media fails", async ()
   view.unmount();
 
   const { container } = renderOpening();
-  await screen.findByRole("button", { name: "Pular abertura" });
-  await waitFor(() =>
-    expect(container.querySelector("[data-home-hero]")).not.toHaveAttribute(
-      "data-opening-boot"
-    )
-  );
+  await waitForOpeningReady(container);
   fireEvent.error(container.querySelector("video")!);
   await waitFor(() =>
     expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull()
@@ -139,8 +141,8 @@ it("does not open with reduced motion, and closes on a mid-opening preference ch
   view.unmount();
 
   shouldReduce = false;
-  renderOpening();
-  await screen.findByRole("button", { name: "Pular abertura" });
+  const { container } = renderOpening();
+  await waitForOpeningReady(container);
   shouldReduce = true;
   act(() =>
     preference.dispatchEvent(
@@ -157,8 +159,8 @@ it("opens when quote history storage is unavailable", async () => {
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
     throw new Error("Storage disabled");
   });
-  renderOpening();
-  await screen.findByRole("button", { name: "Pular abertura" });
+  const { container } = renderOpening();
+  await waitForOpeningReady(container);
 });
 
 it("waits 250 ms after the ribbon finishes, with a timeout if playback never ends", () => {
@@ -248,8 +250,8 @@ it("keeps the same source focused through the deadline when the visitor is readi
 });
 
 it("releases the opening on scroll without taking focus from the visitor", async () => {
-  renderOpening();
-  await screen.findByRole("button", { name: "Pular abertura" });
+  const { container } = renderOpening();
+  await waitForOpeningReady(container);
   vi.spyOn(window, "scrollY", "get").mockReturnValue(160);
   fireEvent.scroll(window);
   expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
