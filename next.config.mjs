@@ -1,5 +1,24 @@
+// Vercel builds Node functions on Linux with glibc. Keep musl binaries
+// available for other deployments (for example, Alpine containers).
+const isVercelGlibc =
+  process.env.VERCEL === "1" &&
+  process.platform === "linux" &&
+  process.arch === "x64" &&
+  Boolean(process.report.getReport().header.glibcVersionRuntime);
+
+const unusedMuslBinaries = [
+  "./node_modules/@img/sharp-linuxmusl-x64/**/*",
+  "./node_modules/@img/sharp-libvips-linuxmusl-x64/**/*",
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(isVercelGlibc && {
+    outputFileTracingExcludes: {
+      "/*": unusedMuslBinaries,
+      "next-server": unusedMuslBinaries,
+    },
+  }),
   outputFileTracingIncludes: {
     "/api/admin/**/resumes/**": ["./node_modules/pdf-lib/dist/pdf-lib.min.js"],
   },
