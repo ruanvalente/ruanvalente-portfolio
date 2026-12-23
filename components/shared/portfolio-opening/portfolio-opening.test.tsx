@@ -121,8 +121,15 @@ it("leaves the Home available when focus moves outside or media fails", async ()
 
   const { container } = renderOpening();
   await screen.findByRole("button", { name: "Pular abertura" });
+  await waitFor(() =>
+    expect(container.querySelector("[data-home-hero]")).not.toHaveAttribute(
+      "data-opening-boot"
+    )
+  );
   fireEvent.error(container.querySelector("video")!);
-  expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull();
+  await waitFor(() =>
+    expect(screen.queryByRole("button", { name: "Pular abertura" })).toBeNull()
+  );
 });
 
 it("does not open with reduced motion, and closes on a mid-opening preference change", async () => {

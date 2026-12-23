@@ -2,6 +2,7 @@
 // available for other deployments (for example, Alpine containers).
 const isVercelGlibc =
   process.env.VERCEL === "1" &&
+  process.env.VERCEL_ENV === "preview" &&
   process.platform === "linux" &&
   process.arch === "x64" &&
   Boolean(process.report.getReport().header.glibcVersionRuntime);
